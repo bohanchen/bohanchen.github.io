@@ -1,53 +1,63 @@
-const navMenu = document.getElementById("nav-menu");
-const navToggle = document.getElementById("nav-toggle");
+// One-click email copy: shows "✓ Copied!" for 2s, or selects the address if the clipboard is unavailable.
+document.querySelectorAll(".pf-copy").forEach((btn) => {
+  const label = btn.querySelector(".pf-copy__action");
+  const addr = btn.querySelector(".pf-copy__addr");
+  let timer;
 
-// Mobile menu toggle
-navToggle.addEventListener("click", () => {
-    navMenu.classList.toggle("open");
+  const reset = () => {
+    btn.dataset.state = "idle";
+    label.textContent = "Copy";
+  };
+
+  const copied = () => {
+    btn.dataset.state = "copied";
+    label.textContent = "✓ Copied!";
+    clearTimeout(timer);
+    timer = setTimeout(reset, 2000);
+  };
+
+  const selectAddress = () => {
+    const range = document.createRange();
+    range.selectNodeContents(addr);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    label.textContent = "Selected";
+    clearTimeout(timer);
+    timer = setTimeout(reset, 2000);
+  };
+
+  btn.addEventListener("click", () => {
+    const email = btn.dataset.email;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(copied, selectAddress);
+    } else {
+      selectAddress();
+    }
+  });
 });
 
-// Smooth scroll with adjustable duration
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener("click", function(e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute("href"));
-        if (!target) return;
+// Mark the nav link for the section in view as current.
+const navLinks = [...document.querySelectorAll('.pf-nav__link[href^="#"]')];
+const sections = navLinks
+  .map((link) => document.querySelector(link.getAttribute("href")))
+  .filter(Boolean);
 
-        const targetPosition = target.offsetTop;
-        const startPosition = window.scrollY;
-        const distance = targetPosition - startPosition;
-        const duration = 1000; // scroll duration in milliseconds (1000ms = 1s)
-        let start = null;
-
-        function step(timestamp) {
-            if (!start) start = timestamp;
-            const progress = timestamp - start;
-            const ease = easeInOutCubic(progress / duration); // easing function
-            window.scrollTo(0, startPosition + distance * ease);
-            if (progress < duration) {
-                window.requestAnimationFrame(step);
-            }
-        }
-
-        window.requestAnimationFrame(step);
-
-        // Close mobile menu after click
-        if(navMenu.classList.contains("open")){
-            navMenu.classList.remove("open");
-        }
-    });
-});
-
-// Easing function for smooth animation
-function easeInOutCubic(t) {
-    return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2;
+if (sections.length && "IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((link) => {
+          if (link.getAttribute("href") === `#${entry.target.id}`) {
+            link.setAttribute("aria-current", "true");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+      });
+    },
+    { rootMargin: "-40% 0px -55% 0px" }
+  );
+  sections.forEach((section) => observer.observe(section));
 }
-
-const navClose = document.getElementById("nav-close");
-
-if (navClose) {
-    navClose.addEventListener("click", () => {
-        navMenu.classList.remove("open");
-    });
-}
-
