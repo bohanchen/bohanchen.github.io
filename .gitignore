@@ -1,0 +1,9 @@
+# macOS folder metadata
+.DS_Store
+
+# Local Claude Code / preview settings
+.claude/
+
+# Source exports from the design canvas (10 MB). The site uses optimized
+# copies in assets/ibm/; keep the originals locally, don't publish them.
+assets/ibm/V2/

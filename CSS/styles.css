@@ -16,6 +16,17 @@
   --hairline-strong: #bdbdbd;
   --placeholder: #f0f0f0;
   --on-ink: #ffffff;
+  --device-bezel: #161616;      /* laptop lid and phone body */
+  --device-camera: #3a3a3a;
+  --device-statusbar: #161616; /* matches the IBM screens' top nav */
+  --device-shell: #d4d4d4;      /* laptop base */
+  --device-shell-edge: #b8b8b8;
+  /* Carbon v11 palette, IBM case study diagrams only */
+  --carbon-blue-60: #0f62fe;
+  --carbon-gray-10: #f4f4f4;
+  --carbon-gray-20: #e0e0e0;
+  --carbon-gray-70: #525252;
+  --carbon-gray-100: #161616;
 
   /* type */
   --font-sans: "Work Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -55,6 +66,7 @@
   --focus-ring: 2px;
   --tap-target: 44px;
   --nav-height: 56px;
+  --section-nav-height: 45px;
   --measure: 68ch;
   --content-max: 1200px;
 
@@ -344,7 +356,8 @@ a { color: inherit; }
 }
 
 /* ---------- 10. Case study ---------- */
-.case-header { padding-block: var(--space-7) var(--space-6); }
+.case-header { padding-block: var(--space-7) var(--space-6); scroll-margin-top: calc(var(--nav-height) + var(--section-nav-height)); }
+.case-header__eyebrow { margin-bottom: var(--space-3); }
 .case-header__back { margin-bottom: var(--space-4); }
 .case-header__title {
   max-width: 20ch;
@@ -364,15 +377,110 @@ a { color: inherit; }
   border-bottom: var(--hairline-width) solid var(--hairline);
 }
 .meta-strip__item { min-width: 0; }
+.meta-strip__line { display: block; }
 .meta-strip dd { margin-top: var(--space-1); font-size: var(--text-meta); line-height: 1.5; }
 @media (min-width: 768px) {
   .meta-strip { grid-template-columns: repeat(3, 1fr); }
 }
 @media (min-width: 1024px) {
-  .meta-strip { grid-template-columns: repeat(6, auto); justify-content: start; column-gap: var(--space-8); }
+  .meta-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--space-8); }
 }
 
 .case-hero { margin-top: var(--space-6); }
+
+/* DevicePair: one screen shown on a laptop and a phone, side by side.
+   Each screen has a fixed ratio: laptop 1440x960 (3:2), phone 390x844.
+   The pair's height comes from the devices; the 0.28fr phone column makes
+   the phone about 90% as tall as the laptop. Bezels, corners and the camera
+   are sized in container units (cqw), so each device keeps its
+   proportions from a 375px phone up to a wide monitor. */
+.device-pair {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.28fr); gap: var(--space-4);
+  align-items: end;
+  padding: var(--space-6) var(--space-4); overflow: hidden;
+  background: var(--placeholder); border-radius: var(--radius-md);
+}
+.device-pair img, .device-phone img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Laptop: black lid with a camera dot, aluminium base with a thumb notch */
+.device-laptop {
+  container-type: inline-size;
+  display: flex; flex-direction: column; align-items: center;
+}
+.device-laptop__lid {
+  position: relative; width: 86%;
+  padding: 2.4cqw 1.6cqw 1.6cqw;
+  background: var(--device-bezel);
+  border-radius: 2.2cqw 2.2cqw 0 0;
+}
+.device-laptop__lid::before { /* camera */
+  content: ""; position: absolute; top: 0.8cqw; left: 50%; transform: translateX(-50%);
+  width: 0.8cqw; height: 0.8cqw; border-radius: 50%; background: var(--device-camera);
+}
+.device-laptop__screen { aspect-ratio: 1440 / 960; overflow: hidden; background: var(--surface); border-radius: 0.4cqw; }
+.device-laptop__base {
+  position: relative; flex: none; width: 100%; height: 2.6cqw;
+  background: var(--device-shell);
+  border-radius: 0 0 2.4cqw 2.4cqw / 0 0 1.6cqw 1.6cqw;
+  box-shadow: inset 0 0.4cqw 0 var(--device-shell-edge);
+}
+.device-laptop__base::before { /* thumb notch */
+  content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 14cqw; height: 0.9cqw; border-radius: 0 0 1cqw 1cqw; background: var(--device-shell-edge);
+}
+
+/* Phone: thick black bezel, rounded corners, camera pill.
+   The outer box is the size container; the body inside measures from it. */
+.device-phone { container-type: inline-size; }
+.device-phone__body {
+  position: relative;
+  padding: 4cqw;
+  background: var(--device-bezel);
+  border-radius: 16cqw;
+}
+.device-phone__body::before { /* camera pill */
+  content: ""; position: absolute; z-index: 1; top: 7cqw; left: 50%; transform: translateX(-50%);
+  width: 30cqw; height: 8cqw; border-radius: 4cqw; background: var(--device-bezel);
+  pointer-events: none;
+}
+/* The top inset is the status bar, so the pill never covers app content.
+   It takes the app header colour (Carbon shell, near-black). */
+.device-phone__screen {
+  aspect-ratio: 390 / 844; overflow: hidden; border-radius: 12cqw;
+  padding-top: 15cqw; background: var(--device-statusbar);
+}
+.device-phone__screen > * { height: 100%; background: var(--surface); }
+
+@media (min-width: 768px) {
+  .device-pair { gap: var(--space-7); padding: var(--space-8); }
+}
+
+/* Screen content: a still, top-cropped image by default (phones, tablets, touch).
+   On wide screens with a mouse it becomes a scroll area showing the full-length
+   screen. The page takes over scrolling once a screen reaches its end.
+   Keep this query in sync with DEVICE_SCROLL_QUERY in JS/projects.js. */
+.device-scroll, .device-still { height: 100%; overflow: hidden; }
+
+/* Card variant: the same pair, centred inside the 16:10 card frame.
+   Padding and gap are % of the card width so the pair scales with the card
+   and always fits the frame (laptop 3:2 + phone leaves room top and bottom). */
+.pf-card__media > .device-pair--card {
+  height: 100%; align-content: center;
+  gap: 4%; padding: 0 7%;
+  background: none; border-radius: 0;
+}
+.device-pair__hint { display: none; }
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  /* No visible scrollbar: it reads as part of the UI and its gutter would
+     leave a strip down the right edge. The caption hint carries the cue. */
+  .device-scroll { overflow-y: auto; overscroll-behavior-y: auto; scrollbar-width: none; }
+  .device-scroll::-webkit-scrollbar { display: none; }
+  .device-scroll:focus-visible { outline: var(--focus-ring) solid var(--ink); outline-offset: -2px; }
+  .device-scroll .pf-zoom { height: auto; }
+  .device-pair .device-scroll img, .device-phone .device-scroll img { height: auto; object-fit: fill; }
+  .device-scroll .pf-zoom:hover img { transform: none; }
+  .device-pair__hint { display: inline; }
+}
 
 /* TLDRBox */
 .pf-tldr {
@@ -399,10 +507,9 @@ a { color: inherit; }
 }
 
 /* Narrative sections */
-.case-section { padding-top: var(--space-9); scroll-margin-top: var(--nav-height); }
+.case-section { padding-top: var(--space-9); scroll-margin-top: calc(var(--nav-height) + var(--section-nav-height)); }
 .case-section__num { display: block; margin-bottom: var(--space-2); }
 .case-section .heading { margin-bottom: var(--space-5); }
-.case-section .pf-figure { margin-top: var(--space-7); }
 
 /* AnnotatedFigure */
 .pf-figure__frame {
@@ -411,7 +518,12 @@ a { color: inherit; }
   background: var(--placeholder);
 }
 .pf-figure__frame--4x3 { aspect-ratio: 4 / 3; }
-.pf-figure__frame > img { width: 100%; height: 100%; object-fit: cover; }
+/* Diagrams keep their own shape so nothing is cropped; width/height attributes
+   on the img reserve the space, so there's no layout shift. */
+.pf-figure__frame--auto { aspect-ratio: auto; background: var(--surface); }
+.pf-figure__frame--auto img { height: auto; }
+.pf-figure__frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+img.is-top { object-position: top; }
 .pf-marker {
   position: absolute; transform: translate(-50%, -50%);
   width: 24px; height: 24px; border-radius: 50%;
@@ -446,3 +558,442 @@ a { color: inherit; }
   .case-switcher { grid-template-columns: 1fr 1fr; gap: var(--space-8); }
   .case-switcher__link--next { text-align: right; }
 }
+
+/* ---------- 11. Case study blocks ---------- */
+/* Sticky section nav: plain text links in one scrolling row (no pills) */
+.cs-nav {
+  position: sticky; top: var(--nav-height); z-index: 9;
+  margin-inline: calc(-1 * var(--fluid-gutter));
+  background: rgb(250 250 250 / 0.92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: var(--hairline-width) solid var(--hairline);
+}
+.cs-nav ul {
+  display: flex; gap: var(--space-2);
+  margin: 0; padding: 0 var(--fluid-gutter); list-style: none;
+  overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.cs-nav ul::-webkit-scrollbar { display: none; }
+.cs-nav a {
+  flex-shrink: 0;
+  min-height: var(--tap-target);
+  display: inline-flex; align-items: center;
+  padding: 0 var(--space-2);
+  font-size: var(--text-meta); font-weight: 500; white-space: nowrap;
+  color: var(--ink-muted); text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition-base), border-color var(--transition-base);
+}
+.cs-nav a:hover { color: var(--ink); }
+.cs-nav a[aria-current] { color: var(--ink); border-bottom-color: var(--ink); }
+.cs-nav a:focus-visible { outline-offset: -2px; }
+@media (min-width: 768px) {
+  .cs-nav ul { gap: var(--space-4); }
+}
+
+.cs-blocks > * + * { margin-top: var(--space-7); }
+.cs-blocks > .cs-step { margin-top: var(--space-9); }
+.cs-blocks > .cs-step:first-child { margin-top: 0; }
+.cs-blocks > .cs-step + * { margin-top: var(--space-4); }
+
+/* Numbered sub-heading */
+.cs-step {
+  display: flex; align-items: baseline; gap: var(--space-3);
+  font-size: var(--fluid-card-title); line-height: 1.3; font-weight: 600; letter-spacing: -0.01em;
+  scroll-margin-top: calc(var(--nav-height) + var(--section-nav-height) + var(--space-4));
+}
+.cs-step__num { flex-shrink: 0; }
+
+/* Text beside an image */
+.cs-split { display: grid; gap: var(--space-6); }
+.cs-split .pf-figure { margin: 0; }
+@media (min-width: 1024px) {
+  .cs-split { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-8); align-items: start; }
+}
+
+/* Zoomable image trigger */
+.pf-zoom {
+  appearance: none; display: block; width: 100%; height: 100%;
+  padding: 0; border: 0; background: none; cursor: zoom-in;
+}
+.pf-zoom img { transition: transform var(--transition-base); }
+.pf-zoom:hover img { transform: scale(var(--hover-scale)); }
+.pf-zoom:focus-visible { outline-offset: -4px; }
+
+/* Photo grid / mosaic */
+.cs-grid { margin: 0; }
+/* .cs-grid resets the figure margin, which would also cancel the 40px block rhythm
+   from .cs-blocks; restore it when a grid follows anything but a step heading. */
+.cs-blocks > :not(.cs-step) + .cs-grid { margin-top: var(--space-7); }
+.cs-grid__items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+@media (min-width: 1024px) {
+  /* Mosaic: one large tile, two small, one wide */
+  .cs-grid__items { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+  .cs-grid__items > :first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+  .cs-grid__items > :nth-child(4):last-child { grid-column: span 2; aspect-ratio: auto; }
+}
+
+/* Bento (4 tiles): two rows that alternate narrow/wide, so the eye zig-zags
+   from the people (tile 1) to the artefacts. In each row one tile sets the
+   height with its ratio and its partner stretches to match.
+   Mobile: one column, every tile 3:2. Tap any tile for the full photo. */
+.cs-grid--bento .cs-grid__items { grid-template-columns: minmax(0, 1fr); }
+.cs-grid--bento .cs-grid__items > * { aspect-ratio: 3 / 2; }
+/* Fill the tile without letting the photo's own height size the row. */
+.cs-grid--bento .cs-grid__items > * > * { position: absolute; inset: 0; }
+@media (min-width: 768px) {
+  .cs-grid--bento .cs-grid__items { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-4); }
+  .cs-grid--bento .cs-grid__items > :nth-child(1) { grid-column: 1 / 6; grid-row: auto; aspect-ratio: 4 / 3; }
+  .cs-grid--bento .cs-grid__items > :nth-child(2) { grid-column: 6 / 13; aspect-ratio: auto; }
+  .cs-grid--bento .cs-grid__items > :nth-child(3) { grid-column: 1 / 8; aspect-ratio: 16 / 9; }
+  .cs-grid--bento .cs-grid__items > :nth-child(4) { grid-column: 8 / 13; aspect-ratio: auto; }
+}
+/* Pair grid: slides and diagrams shown whole (contain, never cropped), each
+   under a short title. One column on phones, two from 768px. */
+.cs-grid--pair .cs-grid__items { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+.cs-grid--pair .cs-grid__items > * { grid-column: auto; grid-row: auto; aspect-ratio: auto; }
+.cs-grid__cell { display: grid; gap: var(--space-2); align-content: start; min-width: 0; }
+.cs-grid__title { font-size: var(--text-meta); font-weight: 600; line-height: 1.4; }
+.cs-grid--pair .pf-figure__frame {
+  aspect-ratio: 2 / 1;
+  background: var(--surface);
+  border: var(--hairline-width) solid var(--hairline);
+}
+.cs-grid--pair .pf-figure__frame img { object-fit: contain; padding: var(--space-2); }
+@media (min-width: 768px) {
+  .cs-grid--pair .cs-grid__items { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+}
+
+/* Award grid: certificate (portrait) left, product screens stacked right.
+   Every image keeps its own shape. Phones: one column, certificate kept small. */
+.cs-grid--award .cs-grid__items { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+.cs-grid--award .cs-grid__items > * { grid-column: auto; grid-row: auto; aspect-ratio: auto; }
+.cs-grid--award .pf-figure__frame {
+  aspect-ratio: auto;
+  background: var(--surface);
+  border: var(--hairline-width) solid var(--hairline);
+}
+.cs-grid--award .pf-figure__frame img { height: auto; }
+.cs-grid--award .cs-grid__cell:first-child { max-width: 320px; }
+@media (min-width: 768px) {
+  .cs-grid--award .cs-grid__items { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-6) var(--space-5); }
+  .cs-grid--award .cs-grid__cell:first-child { max-width: none; grid-column: 1 / 5; grid-row: 1 / 3; }
+  .cs-grid--award .cs-grid__cell:not(:first-child) { grid-column: 5 / 13; }
+}
+
+.cs-grid__body { font-size: var(--text-meta); line-height: 1.5; color: var(--ink-muted); }
+
+/* Phones: the standard device phone (devicePhone) on the same grey panel as
+   the hero pair. Phone: a swipeable strip that scrolls inside itself (the page
+   never scrolls sideways). 768px+: three across, capped so each phone stays
+   about one screen tall. Screens scroll on desktop with a mouse, like the hero. */
+.cs-grid--phones .cs-grid__items {
+  grid-template-columns: none;
+  grid-auto-flow: column; grid-auto-columns: 64%;
+  gap: var(--space-5);
+  padding: var(--space-6) var(--space-4);
+  background: var(--placeholder); border-radius: var(--radius-md);
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.cs-grid--phones .cs-grid__items::-webkit-scrollbar { display: none; }
+.cs-grid--phones .cs-grid__items > * { grid-column: auto; grid-row: auto; aspect-ratio: auto; scroll-snap-align: center; }
+.cs-grid--phones .cs-grid__title { text-align: center; }
+@media (min-width: 768px) {
+  .cs-grid--phones .cs-grid__items {
+    grid-auto-flow: row; grid-auto-columns: auto;
+    grid-template-columns: repeat(3, minmax(0, 220px));
+    justify-content: center; gap: var(--space-8);
+    padding: var(--space-8); overflow: visible;
+  }
+}
+
+/* Screens: desktop screens in a 3:2 window, top of the page, with a short note. */
+.cs-grid--screens .cs-grid__items { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+.cs-grid--screens .cs-grid__items > * { grid-column: auto; grid-row: auto; aspect-ratio: auto; }
+.cs-grid--screens .pf-figure__frame {
+  aspect-ratio: 3 / 2;
+  border: var(--hairline-width) solid var(--hairline); border-radius: var(--radius-md);
+}
+@media (min-width: 768px) {
+  .cs-grid--screens .cs-grid__items { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+}
+
+/* Stakeholder map: Carbon v11 tiles. Phone: one column with vertical
+   connectors under the icons. 1024px+: inputs | primary user | report readers. */
+.sh-map { margin: 0; }
+.sh-map__grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+.sh-node {
+  padding: var(--space-4);
+  background: var(--carbon-gray-10);
+  color: var(--carbon-gray-100);
+}
+.sh-node + .sh-node { margin-top: var(--space-2); }
+.sh-node--core { background: var(--carbon-blue-60); color: var(--on-ink); }
+.sh-node__head { display: flex; align-items: center; gap: var(--space-3); }
+.sh-node__icon { flex: none; width: 32px; height: 32px; fill: currentColor; }
+.sh-node__tag {
+  margin: 0;
+  font-size: var(--text-label); font-weight: 500;
+  letter-spacing: 0.02em;
+  opacity: 0.85;
+}
+.sh-node__name { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.3; }
+.sh-node__tasks {
+  margin: var(--space-3) 0 0; padding: 0; list-style: none;
+  font-size: var(--text-meta); line-height: 1.4;
+  color: var(--carbon-gray-70);
+}
+.sh-node__tasks li { padding: var(--space-2) 0; border-top: var(--hairline-width) solid var(--carbon-gray-20); }
+.sh-node--core .sh-node__tasks { color: var(--on-ink); }
+.sh-node--core .sh-node__tasks li { border-top-color: rgba(255, 255, 255, 0.32); }
+
+.sh-edge {
+  position: relative;
+  display: flex; align-items: center; gap: var(--space-3);
+  min-height: 56px;
+  padding-left: calc(var(--space-4) + 15px); /* line sits under the icon's center */
+}
+.sh-edge--desktop { display: none; }
+.sh-edge__line {
+  position: relative; align-self: stretch;
+  width: 2px; flex: none;
+  background: var(--carbon-gray-70);
+}
+.sh-edge__line::before,
+.sh-edge__line::after {
+  content: ""; position: absolute; left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+}
+.sh-edge__line::after { bottom: 0; border-top: 7px solid var(--carbon-gray-70); border-bottom: 0; }
+.sh-edge--both .sh-edge__line::before { top: 0; border-bottom: 7px solid var(--carbon-gray-70); border-top: 0; }
+.sh-edge__label { font-size: var(--text-label); font-weight: 500; color: var(--carbon-gray-70); }
+
+@media (min-width: 1024px) {
+  .sh-map__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(112px, 0.55fr) minmax(0, 1.1fr) minmax(112px, 0.55fr) minmax(0, 1fr);
+    grid-template-areas:
+      "in1 e1 core e3 out1"
+      "in2 e2 core e4 out2";
+    row-gap: var(--space-6);
+    align-items: center;
+  }
+  .sh-map__grid > * { grid-area: var(--area); } /* set per item in JS; phones keep DOM order */
+  .sh-node + .sh-node { margin-top: 0; }
+  .sh-node--core { align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding: var(--space-5); }
+  .sh-edge, .sh-edge--desktop { display: block; min-height: 0; height: 2px; padding: 0; }
+  .sh-edge__line { position: absolute; inset: 0; width: auto; }
+  .sh-edge__line::before, .sh-edge__line::after { left: auto; top: 50%; transform: translateY(-50%); }
+  .sh-edge__line::after { right: 0; bottom: auto; border: 5px solid transparent; border-left: 7px solid var(--carbon-gray-70); border-right: 0; }
+  .sh-edge--both .sh-edge__line::before { left: 0; border: 5px solid transparent; border-right: 7px solid var(--carbon-gray-70); border-left: 0; }
+  .sh-edge__label {
+    position: absolute; left: var(--space-2); right: var(--space-2); bottom: var(--space-2);
+    text-align: center; line-height: 1.3;
+  }
+}
+.cs-badge {
+  display: inline-flex; align-items: center;
+  min-height: 32px; margin-bottom: var(--space-4); padding: 0 var(--space-3);
+  background: var(--ink); color: var(--on-ink);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-meta); font-weight: 600;
+}
+
+/* Big-number stat cards */
+.cs-stats { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.cs-stat {
+  display: grid; gap: var(--space-2); align-content: start;
+  padding: var(--space-5);
+  background: var(--surface);
+  border: var(--hairline-width) solid var(--hairline); border-radius: var(--radius-md);
+}
+.cs-stat__value { font-size: var(--fluid-heading); line-height: 1.15; font-weight: 600; letter-spacing: var(--tracking-display); }
+.cs-stat__label { font-size: var(--text-meta); line-height: 1.5; color: var(--ink-muted); }
+.cs-stats[data-count="1"] { max-width: 28rem; }
+@media (min-width: 768px) {
+  .cs-stats:not([data-count="1"]) { grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: var(--space-4); }
+  .cs-stat__value { font-size: clamp(2rem, 1.4rem + 1.6vw, 2.75rem); }
+}
+
+/* Numbered jump links for sub-steps */
+.cs-process ol {
+  display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5);
+  margin: 0; padding: 0; list-style: none;
+}
+.cs-process a {
+  min-height: var(--tap-target);
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  font-size: var(--text-meta); font-weight: 500;
+  text-decoration: underline; text-decoration-color: var(--hairline-strong); text-underline-offset: 5px;
+  transition: text-decoration-color var(--transition-base);
+}
+.cs-process a:hover { text-decoration-color: var(--ink); }
+.cs-process__num { font-size: var(--text-label); font-weight: 600; letter-spacing: var(--tracking-label); color: var(--ink-muted); }
+
+/* Lists used in persona, columns */
+.cs-list { list-style: disc; display: grid; gap: var(--space-1); margin: var(--space-2) 0 0; padding: 0 0 0 1.1em; font-size: var(--text-meta); line-height: 1.5; }
+.cs-list li::marker { color: var(--ink-muted); }
+
+/* Persona card */
+.cs-persona {
+  display: grid; gap: var(--space-5);
+  max-width: calc(var(--measure) + 2 * var(--space-6));
+  padding: var(--space-5);
+  background: var(--surface);
+  border: var(--hairline-width) solid var(--hairline); border-radius: var(--radius-md);
+}
+.cs-persona__body { display: grid; gap: var(--space-5); min-width: 0; }
+.cs-persona__bio { font-size: var(--text-meta); line-height: 1.5; color: var(--ink-muted); }
+/* With a photo: phone puts a small square beside the name; bio and body run full width. */
+.cs-persona--photo {
+  grid-template-columns: 88px minmax(0, 1fr);
+  grid-template-areas: "photo head" "bio bio" "body body";
+  column-gap: var(--space-4);
+  align-items: center;
+}
+.cs-persona__photo { grid-area: photo; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-sm); background: var(--placeholder); }
+.cs-persona__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+.cs-persona--photo .cs-persona__head { grid-area: head; }
+.cs-persona--photo .cs-persona__bio { grid-area: bio; }
+.cs-persona--photo .cs-persona__body { grid-area: body; }
+.cs-persona__name { font-size: var(--fluid-card-title); line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; }
+.cs-persona__quote { margin: 0; padding-left: var(--space-4); border-left: 2px solid var(--ink); }
+.cs-persona__quote p { font-size: var(--fluid-body); line-height: 1.5; }
+.cs-persona__groups { display: grid; gap: var(--space-5); }
+.cs-details { border-top: var(--hairline-width) solid var(--hairline); padding-top: var(--space-2); }
+.cs-details summary {
+  min-height: var(--tap-target);
+  display: flex; align-items: center;
+  font-size: var(--text-meta); font-weight: 600; cursor: pointer;
+}
+@media (min-width: 640px) {
+  .cs-persona { padding: var(--space-6); }
+  .cs-persona__groups { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 768px) {
+  /* Photo column | content. Full content width so the card lines up with the pain point cards. */
+  .cs-persona--photo {
+    max-width: none;
+    grid-template-columns: 200px minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas: "photo body" "head body" "bio body";
+    column-gap: var(--space-8); row-gap: var(--space-3);
+    align-items: start;
+  }
+  .cs-persona--photo .cs-persona__head { margin-top: var(--space-2); }
+  .cs-persona--photo .cs-persona__quote p { font-size: var(--fluid-heading); line-height: 1.35; letter-spacing: -0.01em; }
+}
+
+/* Title + body cards (pain points, takeaways) */
+.cs-cards { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.cs-card {
+  display: grid; gap: var(--space-2); align-content: start;
+  padding: var(--space-5);
+  border: var(--hairline-width) solid var(--hairline); border-radius: var(--radius-md);
+  background: var(--surface);
+}
+.cs-card__num { position: static; transform: none; outline: 0; margin-bottom: var(--space-1); }
+.cs-card__title { font-size: 1.0625rem; line-height: 1.35; font-weight: 600; }
+.cs-card__body { font-size: var(--text-meta); line-height: 1.55; color: var(--ink-muted); }
+@media (min-width: 768px) {
+  .cs-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+}
+@media (min-width: 1024px) {
+  .cs-cards[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cs-cards[data-count="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Three-column framework */
+.cs-columns { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.cs-column { padding: var(--space-5); border-top: 2px solid var(--ink); background: var(--surface); border-radius: 0 0 var(--radius-md) var(--radius-md); }
+.cs-column__title { font-size: var(--fluid-card-title); line-height: 1.3; font-weight: 600; }
+.cs-column__question { margin-top: var(--space-1); color: var(--ink-muted); font-style: italic; }
+@media (min-width: 768px) {
+  .cs-columns { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+}
+
+/* Journey: vertical timeline on mobile, horizontal stepper on desktop */
+.cs-journey { position: relative; display: grid; gap: var(--space-5); margin: 0; padding: 0; list-style: none; }
+.cs-journey::before {
+  content: ""; position: absolute; left: 11.5px; top: 12px; bottom: 12px;
+  border-left: var(--hairline-width) solid var(--hairline-strong);
+}
+.cs-journey__step { position: relative; display: flex; align-items: center; gap: var(--space-4); }
+.cs-journey .pf-marker { position: static; transform: none; flex-shrink: 0; outline-color: var(--canvas); }
+.cs-journey__label { font-weight: 500; line-height: 1.35; }
+@media (min-width: 1024px) {
+  .cs-journey { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-4); }
+  .cs-journey::before { left: 12px; right: 12px; top: 11.5px; bottom: auto; border-left: 0; border-top: var(--hairline-width) solid var(--hairline-strong); }
+  .cs-journey__step { flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+}
+
+/* Screen gallery: stacked on mobile, alternating on desktop */
+.cs-screens { display: grid; gap: var(--space-9); margin: 0; padding: 0; list-style: none; }
+.cs-screen { display: grid; gap: var(--space-4); }
+.cs-screen__text { display: grid; gap: var(--space-2); max-width: 44ch; }
+.cs-screen__title { font-size: var(--fluid-card-title); line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; }
+@media (min-width: 1024px) {
+  .cs-screen { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--space-8); align-items: center; }
+  .cs-screen:nth-child(even) { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+  .cs-screen:nth-child(even) .pf-figure__frame { order: 2; }
+}
+
+/* User flow: index of steps, then one full-width screen per step.
+   The screen viewport is 3:2 (1440x960), the same ratio as the laptop
+   mockup, with a hairline border instead of a device frame.
+   Scrolling inside it follows the .device-scroll rule (desktop + mouse only). */
+.cs-flow__steps { display: grid; gap: var(--space-9); margin: var(--space-4) 0 0; padding: 0; list-style: none; }
+.cs-flow__step { display: grid; gap: var(--space-4); scroll-margin-top: var(--space-10); }
+.cs-flow__head { display: grid; gap: var(--space-2); }
+.cs-flow__title { font-size: var(--fluid-card-title); line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; }
+.cs-flow__body { max-width: var(--measure); color: var(--ink-muted); }
+.cs-flow__screen {
+  aspect-ratio: 1440 / 960; overflow: hidden;
+  border: var(--hairline-width) solid var(--hairline); border-radius: var(--radius-md);
+  background: var(--placeholder);
+}
+.cs-flow__screen img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cs-flow__next {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-3);
+  font-size: var(--text-meta); line-height: 1.5;
+}
+.cs-flow__next .label::after { content: " ↓"; }
+@media (min-width: 1024px) {
+  .cs-flow__head { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-8); align-items: baseline; }
+  .cs-flow__head .label { grid-column: 1 / -1; }
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .cs-flow .device-scroll img { height: auto; object-fit: fill; }
+  /* Keep the whole viewport on screen under the sticky nav while scrolling inside it. */
+  .cs-flow__screen { max-width: calc((100svh - 10rem) * 1.5); }
+}
+
+.cs-note { max-width: var(--measure); font-size: var(--text-meta); line-height: 1.5; color: var(--ink-muted); }
+
+/* Lightbox */
+.pf-lightbox {
+  width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: var(--canvas); color: var(--ink);
+  overflow: auto;
+}
+.pf-lightbox::backdrop { background: rgb(17 17 17 / 0.6); }
+.pf-lightbox__bar {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; justify-content: flex-end;
+  padding: var(--space-2) var(--fluid-gutter);
+  background: rgb(250 250 250 / 0.92);
+  border-bottom: var(--hairline-width) solid var(--hairline);
+}
+.pf-lightbox__close {
+  appearance: none; cursor: pointer;
+  min-height: var(--tap-target); min-width: var(--tap-target);
+  padding: 0 var(--space-4);
+  background: var(--surface); color: var(--ink);
+  border: var(--hairline-width) solid var(--hairline); border-radius: var(--radius-sm);
+  font: 500 var(--text-nav)/1.2 var(--font-sans);
+}
+.pf-lightbox__close:hover { border-color: var(--hairline-strong); }
+.pf-lightbox__img { display: block; width: 100%; max-width: 1440px; height: auto; margin: 0 auto; padding: var(--space-4) var(--fluid-gutter) var(--space-8); }
+html.has-lightbox { overflow: hidden; }
