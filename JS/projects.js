@@ -5,12 +5,19 @@
 (function () {
   const ALL_PROJECTS = window.PROJECTS || [];
   // Published projects only: drafts stay out of cards, the count and the switcher.
-  const PROJECTS = ALL_PROJECTS.filter((p) => !p.draft);
+  // Exception: on a local preview (localhost or file://) drafts marked
+  // `preview: true` show, labelled "Draft", so they can be reviewed from the
+  // homepage. bohanchen.github.io never lists them.
+  const IS_LOCAL = location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  const PROJECTS = ALL_PROJECTS.filter((p) => !p.draft || (IS_LOCAL && p.preview));
 
   const esc = (value) =>
     String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  // Escaped text with **bold** support.
-  const rich = (value) => esc(value).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  // Escaped text with **bold** and `code` support.
+  const rich = (value) =>
+    esc(value)
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/`([^`]+)`/g, "<code>$1</code>");
 
   // Asset paths in the data are relative to the site root; `base` is "" on the homepage, "../" in /projects/.
   const asset = (base, src) => (/^(https?:)?\/\//.test(src) ? src : base + src);
@@ -71,9 +78,44 @@
   }
   const hasDevices = (p) => Boolean(p.heroDevices && p.heroDevices.desktop && p.heroDevices.mobile);
 
-  // Case study hero: a desktop + mobile pair when the project has heroDevices,
-  // otherwise the single heroImage in a 16:10 frame.
+  // Component specimen: a 16:10 thumbnail of a design system rendered in HTML
+  // from its token values (ramp, Button variants and sizes, light and dark
+  // surface). Sized in container units, so the homepage card and the case
+  // hero are the same picture at different widths. Read as one image.
+  function specimen(s) {
+    const btn = (b) => {
+      const cls = ["pm-btn", `pm-btn--variant-${b.variant || "default"}`, `pm-btn--size-${b.size || "default"}`, `pm-btn--state-${b.state || "default"}`];
+      return `<span class="${cls.map(esc).join(" ")}"><span class="pm-btn__icon"></span>${b.size === "icon" ? "" : `<span class="pm-btn__text">${esc(b.label)}</span>`}</span>`;
+    };
+    const panel = (pn, dark) => `
+      <div class="spec__panel${dark ? " spec__panel--dark" : ""}">
+        <p class="spec__label">${esc(pn.label)}</p>
+        ${pn.rows.map((r) => `<div class="spec__row">${r.map(btn).join("")}</div>`).join("")}
+      </div>`;
+    return `
+      <div class="spec" role="img" aria-label="${esc(s.alt)}">
+        <div class="spec__inner" aria-hidden="true">
+          <div class="spec__ramp">
+            <div class="spec__swatches">${s.ramp.map(([, hex]) => `<span style="background:${/^#[0-9a-f]{6}$/i.test(hex) ? hex : "transparent"}"></span>`).join("")}</div>
+            <p class="spec__rampLabel">${esc(s.rampLabel)}</p>
+          </div>
+          ${panel(s.light, false)}
+          ${panel(s.dark, true)}
+          <div class="spec__chips">${(s.chips || []).map((c) => `<code>${esc(c)}</code>`).join("")}</div>
+        </div>
+      </div>`;
+  }
+
+  // Case study hero: the specimen when the project has heroSpecimen, a
+  // desktop + mobile pair when it has heroDevices, otherwise the single
+  // heroImage in a 16:10 frame.
   function caseHero(base, p) {
+    if (p.heroSpecimen) {
+      return `<figure class="case-hero">
+          ${specimen(p.heroSpecimen)}
+          ${p.heroSpecimen.caption ? `<figcaption class="pf-figure__caption">${rich(p.heroSpecimen.caption)}</figcaption>` : ""}
+        </figure>`;
+    }
     if (!hasDevices(p)) {
       return `<figure class="case-hero">
           <div class="pf-figure__frame">${media(base, p.heroImage, "[TODO: add 16:10 hero visual]", { eager: true })}</div>
@@ -88,12 +130,21 @@
         </figure>`;
   }
 
+  // Frame ratio: "4/3", "auto" (image keeps its own shape) or any "W/H", e.g.
+  // "16/9" for a placeholder whose final export size is already known.
+  function frameRatio(ratio) {
+    if (ratio === "4/3") return { cls: " pf-figure__frame--4x3", style: "" };
+    if (ratio === "auto") return { cls: " pf-figure__frame--auto", style: "" };
+    const m = /^(\d+)\/(\d+)$/.exec(ratio || "");
+    return m ? { cls: " pf-figure__frame--ratio", style: ` style="--ratio: ${m[1]} / ${m[2]}"` } : { cls: "", style: "" };
+  }
+
   function figure(base, f, { ratio = "", extraClass = "" } = {}) {
-    const frameClass = ratio === "4/3" ? " pf-figure__frame--4x3" : ratio === "auto" ? " pf-figure__frame--auto" : "";
+    const r = frameRatio(ratio);
     const caption = f.caption ? `<figcaption class="pf-figure__caption">${rich(f.caption)}</figcaption>` : "";
     return `
       <figure class="pf-figure${extraClass}">
-        <div class="pf-figure__frame${frameClass}">${media(base, f, "[TODO: add visual]")}</div>
+        <div class="pf-figure__frame${r.cls}"${r.style}>${media(base, f, "[TODO: add visual]")}</div>
         ${caption}
       </figure>`;
   }
@@ -104,10 +155,10 @@
       (p) => `
       <li>
         <a class="pf-card" href="${esc(caseUrl(base, p.slug))}">
-          <div class="pf-card__media">${hasDevices(p) ? devicePair(base, p.heroDevices, { extraClass: " device-pair--card" }) : media(base, p.heroImage && { ...p.heroImage, zoom: false }, "[TODO: add 16:10 hero visual]")}</div>
+          <div class="pf-card__media">${p.heroSpecimen ? specimen(p.heroSpecimen) : hasDevices(p) ? devicePair(base, p.heroDevices, { extraClass: " device-pair--card" }) : media(base, p.heroImage && { ...p.heroImage, zoom: false }, "[TODO: add 16:10 hero visual]")}</div>
           <div class="pf-card__body">
             <h3 class="pf-card__title">${esc(p.title)}</h3>
-            <p class="pf-card__meta">${[p.year, p.company, statusText(p)].map(esc).join(" · ")}</p>
+            <p class="pf-card__meta">${[p.draft ? "Draft" : null, p.year, p.company, statusText(p)].filter(Boolean).map(esc).join(" · ")}</p>
             <p class="pf-card__hook">${esc(p.oneLineHook)}</p>
             <p class="pf-card__tags">${(p.tags || []).slice(0, 3).map(esc).join(" · ")}</p>
           </div>
@@ -148,7 +199,11 @@
               const frame =
                 b.layout === "phones"
                   ? devicePhone(base, f, { interactive: true, label: `${f.title || "Mobile"} screen, scrollable` })
-                  : `<div class="pf-figure__frame pf-figure__frame--4x3">${media(base, f, "[TODO: add photo]")}</div>`;
+                  : (() => {
+                      // Per-figure ratio (e.g. "4/3") overrides the layout's default shape.
+                      const r = frameRatio(f.ratio);
+                      return `<div class="pf-figure__frame pf-figure__frame--4x3${r.cls}"${r.style}>${media(base, f, "[TODO: add photo]")}</div>`;
+                    })();
               // Titled tiles (pair, award, phones, screens): title above, optional body below.
               if (!f.title && !f.body) return frame;
               return `<div class="cs-grid__cell">${f.title ? `<p class="cs-grid__title">${esc(f.title)}</p>` : ""}${frame}${f.body ? `<p class="cs-grid__body">${rich(f.body)}</p>` : ""}</div>`;
@@ -306,6 +361,296 @@
         </ol>
       </div>`,
 
+    // Data table (token mapping, before/after diff). Phones: each row becomes a
+    // stacked card, every cell labelled with its column name, so nothing
+    // scrolls sideways. 768px+: a normal table. Cells support **bold** and `code`.
+    table: (b) => {
+      const cell = (v) => rich(v).replace(/`([^`]+)`/g, "<code>$1</code>");
+      return `
+      <figure class="cs-table">
+        <table>
+          ${b.caption ? `<caption class="pf-figure__caption">${rich(b.caption)}</caption>` : ""}
+          <thead><tr>${b.columns.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead>
+          <tbody>
+            ${b.rows
+              .map(
+                (row) =>
+                  `<tr>${row
+                    .map((v, i) =>
+                      i === 0
+                        ? `<th scope="row" data-label="${esc(b.columns[0])}">${cell(v)}</th>`
+                        : `<td data-label="${esc(b.columns[i])}">${cell(v)}</td>`
+                    )
+                    .join("")}</tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>
+      </figure>`;
+    },
+
+    // Token flow: each row traces one token Primitive → Semantic → Code →
+    // On screen. Values that differ by surface are rendered twice
+    // (data-show="light|dark"); the toggle (setupTokenFlow) flips data-mode
+    // on the figure. Rows sit in titled groups (b.groups, or b.rows alone).
+    // Preview = a colour block plus a text label on the surface: "fill" fills
+    // the block, "text" colours the label, "ring" outlines the block.
+    // "surface" (background-type tokens) drops the block and fills the whole
+    // canvas with the token, so it reads as a background, not a swatch.
+    // Under 1024px a row is a compact card (labelled lines + preview on the
+    // right); 1024px+: four columns with → under one shared header row.
+    tokenFlow: (b) => {
+      const hex = (v) => (/^#[0-9a-f]{3,8}$/i.test(v || "") ? v : "transparent");
+      const both = (pair, fmt) =>
+        ["light", "dark"].map((m) => `<span data-show="${m}">${fmt(pair[m], m)}</span>`).join("");
+      const vars = (name, pair) => (pair ? `--${name}-l:${hex(pair.light)};--${name}-d:${hex(pair.dark)};` : "");
+      const stage = (i) => `<p class="tf__stage label">${esc(b.stages[i].title)}</p>`;
+      const arrow = `<span class="tf__arrow" aria-hidden="true"></span>`;
+      const surface = vars("surface", b.surface) + vars("ink", b.ink);
+      const row = (r) => {
+        const p = r.primitive;
+        const tok = { light: p.light[1], dark: p.dark[1] };
+        const stock = r.semantic.stock;
+        const changed = stock.light !== p.light[0] || stock.dark !== p.dark[0];
+        const stockText = (v, m) => (v === p[m][0] ? "same as shadcn" : `was <code>${esc(v)}</code> in shadcn`);
+        const pv = r.preview || { kind: "fill", label: r.semantic.name };
+        return `<li class="tf__row">
+          <div class="tf__cell tf__cell--prim">${stage(0)}
+            <p class="tf__token"><span class="tf__swatch" style="${vars("sw", tok)}" aria-hidden="true"></span><code>${both({ light: p.light[0], dark: p.dark[0] }, esc)}</code></p>
+            <p class="tf__meta">${both(tok, esc)}</p>
+          </div>${arrow}
+          <div class="tf__cell tf__cell--sem">${stage(1)}
+            <p class="tf__token"><code class="tf__name">${esc(r.semantic.name)}</code></p>
+            <p class="tf__meta${changed ? " tf__meta--changed" : ""}">${both(stock, stockText)}</p>
+          </div>${arrow}
+          <div class="tf__cell tf__cell--code">${stage(2)}
+            <p class="tf__token tf__token--stack">${r.code.map((c) => `<code>${esc(c)}</code>`).join("")}</p>
+          </div>${arrow}
+          <div class="tf__cell tf__cell--view">
+            <div class="tf__canvas tf__canvas--${esc(pv.kind)}" style="${surface}${vars("tok", tok)}">
+              ${pv.kind === "surface" ? "" : `<span class="tf__block" aria-hidden="true"></span>`}
+              <span class="tf__sample">${esc(pv.label)}</span>
+            </div>
+          </div>
+        </li>`;
+      };
+      const groups = b.groups || [{ rows: b.rows }];
+      const body = groups
+        .map(
+          (g) => `
+        ${g.title ? `<p class="tf__group"><span class="tf__group-title">${esc(g.title)}</span>${g.note ? `<span class="tf__group-note">${esc(g.note)}</span>` : ""}</p>` : ""}
+        <ol class="tf__rows">${g.rows.map(row).join("")}</ol>`
+        )
+        .join("");
+      return `
+      <figure class="tf" data-mode="light" aria-label="${esc(b.label || "Token flow")}">
+        <div class="tf__bar">
+          <p class="tf__title">${esc(b.title || "")}</p>
+          <div class="tf__toggle" role="group" aria-label="${esc((b.modes && b.modes.label) || "Colour mode")}">
+            <button type="button" data-set-mode="light" aria-pressed="true">${esc((b.modes && b.modes.light) || "Light")}</button>
+            <button type="button" data-set-mode="dark" aria-pressed="false">${esc((b.modes && b.modes.dark) || "Dark")}</button>
+          </div>
+        </div>
+        <div class="tf__head" aria-hidden="true">
+          ${b.stages.map((s, i) => `<div><span class="label">${String(i + 1).padStart(2, "0")} · ${esc(s.title)}</span><span class="tf__note">${esc(s.note)}</span></div>`).join("")}
+        </div>
+        ${body}
+        ${b.caption ? `<figcaption class="pf-figure__caption">${rich(b.caption)}</figcaption>` : ""}
+      </figure>`;
+    },
+
+    // Prop mirror: a redrawn Figma properties panel, the rendered component and
+    // its code, driven by one shared state (setupPropMirror). Each prop lists
+    // { label (Figma), value (code) } options; a prop with code: null (State)
+    // maps to classes/attributes instead of a prop. Phone: panel, preview and
+    // code stack; 1024px+: three columns.
+    propMirror: (b) => {
+      const uid = `pm-${esc(b.id || "mirror")}`;
+      const groups = b.props
+        .map(
+          (p, gi) => `
+          <fieldset class="pm__group">
+            <legend class="pm__legend">${esc(p.figma)}${p.code ? ` <code>${esc(p.code)}</code>` : ' <span class="pm__nocode">no prop in code</span>'}</legend>
+            <div class="pm__options">
+              ${p.options
+                .map(
+                  (o, oi) => `<label class="pm__option">
+                    <input type="radio" name="${uid}-${gi}" value="${esc(o.value)}" data-prop="${esc(p.key)}"${oi === 0 ? " checked" : ""} />
+                    <span>${esc(o.label)}</span>
+                  </label>`
+                )
+                .join("")}
+            </div>
+          </fieldset>`
+        )
+        .join("");
+      return `
+      <figure class="pm" data-mirror='${esc(JSON.stringify({ component: b.component, text: b.text, props: b.props }))}' aria-label="${esc(b.label || "Figma properties mirrored in code")}">
+        <div class="pm__grid">
+          <div class="pm__panel">
+            <p class="pm__head label">Figma · properties</p>
+            ${groups}
+          </div>
+          <div class="pm__preview">
+            <p class="pm__head label">Rendered</p>
+            <div class="pm__stage"><span class="pm-btn" aria-hidden="true"></span></div>
+          </div>
+          <div class="pm__code">
+            <p class="pm__head label">Code · shadcn/ui</p>
+            <pre><code aria-live="polite"></code></pre>
+          </div>
+        </div>
+        ${b.caption ? `<figcaption class="pf-figure__caption">${rich(b.caption)}</figcaption>` : ""}
+      </figure>`;
+    },
+
+    // Type specimen: weights strip, then the responsive scale (role | desktop |
+    // mobile & tablet). Samples use the project's own font stack (b.family),
+    // which falls back to the site font where that font isn't installed.
+    // Phone: each role stacks; 768px+: three columns.
+    typeScale: (b) => {
+      const fam = esc(b.family || "inherit");
+      const entry = ([token, px, weight, name]) => `
+        <li class="ts__entry">
+          <span class="ts__sample" style="font-size:${Number(px)}px;font-weight:${Number(weight)}" aria-hidden="true">Ag</span>
+          <span class="ts__meta"><code>${esc(token)}</code> ${Number(px)}px${name ? ` · ${esc(name)}` : ""}</span>
+        </li>`;
+      const list = (items) => `<ul class="ts__list">${items.map(entry).join("")}</ul>`;
+      return `
+      <figure class="ts" style="--ts-family:${fam}" aria-label="${esc(b.label || "Type scale")}">
+        <ul class="ts__weights">
+          ${b.weights
+            .map(
+              (w) => `<li class="ts__weight">
+                <span class="ts__aa" style="font-weight:${Number(w.value)}" aria-hidden="true">Aa</span>
+                <span class="ts__wname">${esc(w.name)} <code>${esc(w.token)}</code> ${Number(w.value)}</span>
+                <span class="ts__use">${esc(w.use)}</span>
+              </li>`
+            )
+            .join("")}
+        </ul>
+        <div class="ts__scale">
+          <div class="ts__head" aria-hidden="true"><span class="label">Role</span><span class="label">Desktop</span><span class="label">Mobile &amp; tablet</span></div>
+          ${b.rows
+            .map(
+              (r) => `<div class="ts__row">
+                <p class="ts__role">${esc(r.role)}</p>
+                <div class="ts__col"><p class="ts__colLabel label">Desktop</p>${list(r.desktop)}</div>
+                <div class="ts__col"><p class="ts__colLabel label">Mobile &amp; tablet</p>${r.mobile ? list(r.mobile) : '<p class="ts__same">Same as desktop</p>'}</div>
+              </div>`
+            )
+            .join("")}
+        </div>
+        ${b.caption ? `<figcaption class="pf-figure__caption">${rich(b.caption)}</figcaption>` : ""}
+      </figure>`;
+    },
+
+    // Architecture before/after: two panels of stacked tiers (top → bottom,
+    // ↓ between tiers), each tier a row of nodes. Node kind: "future"
+    // (dashed), "out" (out of scope, struck), "flag" (where it broke).
+    // Phone: panels stack; 1024px+: side by side.
+    archDiff: (b) => `
+      <figure class="arch" aria-label="${esc(b.label || "Architecture before and after")}">
+        <div class="arch__panels">
+          ${b.panels
+            .map(
+              (pn) => `<section class="arch__panel${pn.current ? " arch__panel--current" : ""}" aria-label="${esc(pn.title)}">
+                <p class="arch__title label">${esc(pn.title)}</p>
+                <ol class="arch__tiers">
+                  ${pn.tiers
+                    .map(
+                      (t) => `<li class="arch__tier">
+                        ${t.label ? `<p class="arch__tierLabel">${esc(t.label)}</p>` : ""}
+                        <ul class="arch__nodes">
+                          ${t.nodes
+                            .map(
+                              (n) => `<li class="arch__node${n.kind ? ` arch__node--${esc(n.kind)}` : ""}">
+                                <span class="arch__name">${esc(n.name)}</span>
+                                ${n.note ? `<span class="arch__note">${esc(n.note)}</span>` : ""}
+                              </li>`
+                            )
+                            .join("")}
+                        </ul>
+                      </li>`
+                    )
+                    .join("")}
+                </ol>
+                ${pn.footnote ? `<p class="arch__foot"><span class="label">${esc(pn.footnoteLabel || "Update path")}</span><span>${rich(pn.footnote)}</span></p>` : ""}
+              </section>`
+            )
+            .join("")}
+        </div>
+        ${b.caption ? `<figcaption class="pf-figure__caption">${rich(b.caption)}</figcaption>` : ""}
+      </figure>`,
+
+    // Super Card: a CMS component rendered from its fields, with the author
+    // controls (Figma boolean props = Sitecore fields = Storybook controls)
+    // above it. Controls only set data-* on the figure; CSS does the rest
+    // (setupSuperCard). Numbered marks on the first card key into the legend.
+    // Phone: controls wrap, desktop view scrolls sideways inside its stage.
+    superCard: (b) => {
+      const uid = `sc-${esc(b.id || "card")}`;
+      const ICONS = {
+        truck: '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+        percent: '<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m15 9-6 6"/><path d="M9 9h.01"/><path d="M15 15h.01"/>',
+        check: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+        gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C9.5 3 11 5 12 8c1-3 2.5-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+        phone: '<rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/>',
+      };
+      const icon = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[k] || ""}</svg>`;
+      const mark = (n, first) => (first ? `<span class="sc-mark">${n}</span>` : "");
+      const h = b.header;
+      const card = (c, i) => {
+        const m = i === 0;
+        return `<article class="sc-card${c.flag ? " sc-card--flagged" : ""}">
+          <div class="sc-card__in">
+            ${c.flag ? `<span class="sc-card__flag">${esc(c.flag)}</span>` : ""}
+            <div class="sc-card__img sc-field">${mark(3, m)}</div>
+            <p class="sc-card__eyebrow">${esc(c.eyebrow)}</p>
+            <h3 class="sc-card__title sc-field">${mark(4, m)}${esc(c.title)}</h3>
+            <p class="sc-card__desc sc-field">${mark(5, m)}${esc(c.description)}</p>
+            <ul class="sc-card__features sc-field">${mark(6, m)}${c.features.map(([k, t, sup]) => `<li>${icon(k)}<span>${esc(t)}${sup ? `<sup>${esc(sup)}</sup>` : ""}</span></li>`).join("")}</ul>
+            <p class="sc-card__price sc-field">${mark(7, m)}<span class="sc-p__cur">$</span><span class="sc-p__int">${esc(c.price[0])}</span>${c.price[1] ? `<span class="sc-p__dec">${esc(c.price[1])}</span>` : ""}<span class="sc-p__term">${esc(c.price[2])}</span></p>
+            ${c.priceNote ? `<p class="sc-card__pnote">${esc(c.priceNote)}</p>` : ""}
+            <span class="sc-card__cta sc-field">${mark(8, m)}${esc(c.cta)}</span>
+            <span class="sc-card__terms">${esc(c.terms)}</span>
+          </div>
+        </article>`;
+      };
+      const chip = (type, name, value, label, checked) =>
+        `<label class="pm__option"><input type="${type}" name="${name}" value="${esc(value)}"${checked ? " checked" : ""} /><span>${esc(label)}</span></label>`;
+      const radios = (key, legend, opts) => `
+        <fieldset class="pm__group" data-key="${key}">
+          <legend class="pm__legend">${esc(legend)}</legend>
+          <div class="pm__options">${opts.map(([v, l], i) => chip("radio", `${uid}-${key}`, v, l, i === 0)).join("")}</div>
+        </fieldset>`;
+      const views = [["desktop", "Desktop"], ["stack", "Mobile · stacked"], ["scroll", "Mobile · scroll"]];
+      return `
+      <figure class="sc" data-style="default" data-view="desktop" ${b.toggles.map((t) => `data-${esc(t.key)}="on"`).join(" ")} aria-label="${esc(b.label || "CMS component with author controls")}">
+        <div class="sc__controls">
+          ${radios("style", "Card style", b.styles.map((s) => [s.value, s.label]))}
+          <fieldset class="pm__group">
+            <legend class="pm__legend">Fields</legend>
+            <div class="pm__options">${b.toggles.map((t) => chip("checkbox", `${uid}-${t.key}`, t.key, t.label, true)).join("")}</div>
+          </fieldset>
+          ${radios("view", "View", views)}
+        </div>
+        <div class="sc__stage" aria-hidden="true">
+          <div class="sc__frame">
+            <header class="sc-head">
+              <p class="sc-head__eyebrow">${mark(1, true)}${esc(h.eyebrow)}</p>
+              <p class="sc-head__title">${esc(h.title)}</p>
+              <p class="sc-head__body">${mark(2, true)}${esc(h.body)}</p>
+            </header>
+            <div class="sc__cards">${b.cards.map(card).join("")}</div>
+            <div class="sc__dots"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+        <ol class="sc__legend">${b.legend.map((l) => `<li>${rich(l)}</li>`).join("")}</ol>
+        ${b.caption ? `<figcaption class="pf-figure__caption">${rich(b.caption)}</figcaption>` : ""}
+      </figure>`;
+    },
+
     note: (b) => `<p class="cs-note">${rich(b.text)}</p>`,
   };
 
@@ -370,14 +715,29 @@
         </ul>
       </nav>`;
 
+    // TL;DR: three cards (Problem → Key decision → Outcome), Lucide icons.
+    // Unshipped work swaps "Outcome" for "Success metrics" with a target icon.
+    const TLDR_ICONS = {
+      problem: '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>',
+      decision: '<path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/>',
+      outcome: '<path d="M21.8 10A10 10 0 1 1 17 3.33"/><path d="m9 11 3 3L22 4"/>',
+      metrics: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+    };
+    const tldrCard = (icon, key, text) => `
+          <li class="pf-tldr__card">
+            <span class="pf-tldr__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${TLDR_ICONS[icon]}</svg></span>
+            <h3 class="pf-tldr__key">${key}</h3>
+            <p class="pf-tldr__text">${esc(text)}</p>
+          </li>`;
+    const unshipped = p.status && p.status !== "Shipped";
     const tldr = p.tldr
       ? `
       <section class="pf-tldr" aria-labelledby="tldr-title">
         <h2 class="pf-tldr__label label" id="tldr-title">TL;DR</h2>
         <ul class="pf-tldr__list">
-          <li class="pf-tldr__item"><span class="pf-tldr__key">Problem</span><span>${esc(p.tldr.problem)}</span></li>
-          <li class="pf-tldr__item"><span class="pf-tldr__key">Key decision</span><span>${esc(p.tldr.decision)}</span></li>
-          <li class="pf-tldr__item"><span class="pf-tldr__key">${p.status && p.status !== "Shipped" ? "Success metrics" : "Outcome"}</span><span>${esc(p.tldr.outcome)}</span></li>
+          ${tldrCard("problem", "Problem", p.tldr.problem)}
+          ${tldrCard("decision", "Key decision", p.tldr.decision)}
+          ${tldrCard(unshipped ? "metrics" : "outcome", unshipped ? "Success metrics" : "Outcome", p.tldr.outcome)}
         </ul>
       </section>`
       : "";
@@ -400,6 +760,7 @@
         <p class="case-header__eyebrow label">${esc(eyebrow)}</p>
         <h1 class="case-header__title">${esc(p.headline || p.title)}</h1>
         <p class="case-header__summary">${esc(p.oneLineHook)}</p>
+        ${p.thesis ? `<p class="case-header__thesis">${rich(p.thesis)}</p>` : ""}
         <dl class="meta-strip">
           ${meta.map(([k, v]) => `<div class="meta-strip__item"><dt class="label">${esc(k)}</dt><dd>${metaValue(v)}</dd></div>`).join("")}
           ${links ? `<div class="meta-strip__item"><dt class="label">Links</dt><dd>${links}</dd></div>` : ""}
@@ -426,6 +787,9 @@
       }`;
 
     setupSectionNav(root);
+    setupTokenFlow(root);
+    setupPropMirror(root);
+    setupSuperCard(root);
     setupLightbox(root);
     setupDeviceScroll(root);
   }
@@ -463,6 +827,81 @@
     };
     window.addEventListener("scroll", update, { passive: true });
     update();
+  }
+
+  /* ---------- Token flow: Light / Dark toggle ---------- */
+  function setupTokenFlow(root) {
+    root.querySelectorAll(".tf").forEach((fig) => {
+      const buttons = fig.querySelectorAll("[data-set-mode]");
+      buttons.forEach((btn) =>
+        btn.addEventListener("click", () => {
+          fig.dataset.mode = btn.dataset.setMode;
+          buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        })
+      );
+    });
+  }
+
+  /* ---------- Super Card: controls → data-* on the figure; CSS renders ---------- */
+  function setupSuperCard(root) {
+    root.querySelectorAll(".sc").forEach((fig) => {
+      const cards = fig.querySelector(".sc__cards");
+      const dots = [...fig.querySelectorAll(".sc__dots span")];
+      const setDot = () => {
+        const w = cards.firstElementChild ? cards.firstElementChild.offsetWidth : 1;
+        const i = Math.min(dots.length - 1, Math.round(cards.scrollLeft / w));
+        dots.forEach((d, j) => d.classList.toggle("is-on", j === i));
+      };
+      fig.addEventListener("change", (e) => {
+        const input = e.target;
+        if (input.type === "checkbox") fig.dataset[input.value] = input.checked ? "on" : "off";
+        else fig.dataset[input.closest("[data-key]").dataset.key] = input.value;
+        cards.scrollLeft = 0;
+        setDot();
+      });
+      cards.addEventListener("scroll", setDot, { passive: true });
+      // Phones open on the mobile view the reader is actually using.
+      if (!matchMedia("(min-width: 1024px)").matches) {
+        const scroll = fig.querySelector('[data-key="view"] input[value="scroll"]');
+        scroll.checked = true;
+        fig.dataset.view = "scroll";
+      }
+      setDot();
+    });
+  }
+
+  /* ---------- Prop mirror: one state drives panel, preview and code ---------- */
+  function setupPropMirror(root) {
+    root.querySelectorAll(".pm").forEach((fig) => {
+      let cfg;
+      try {
+        cfg = JSON.parse(fig.dataset.mirror);
+      } catch (e) {
+        return;
+      }
+      const btn = fig.querySelector(".pm-btn");
+      const code = fig.querySelector(".pm__code code");
+      const render = () => {
+        const state = {};
+        fig.querySelectorAll("input:checked").forEach((i) => (state[i.dataset.prop] = i.value));
+        const attrs = [];
+        const notes = [];
+        cfg.props.forEach((p) => {
+          const opt = p.options.find((o) => o.value === state[p.key]) || p.options[0];
+          if (p.code) attrs.push(`${p.code}="${opt.value}"`);
+          if (opt.attr) attrs.push(opt.attr);
+          if (opt.note) notes.push(`{/* ${opt.note} */}`);
+        });
+        const iconOnly = state.size === "icon";
+        if (iconOnly) attrs.push(`aria-label="${cfg.text}"`);
+        const child = iconOnly ? "<Icon />" : `<Icon /> ${cfg.text}`;
+        code.textContent = [`<${cfg.component}`, ...attrs.map((a) => `  ${a}`), `>`, `  ${child}`, `</${cfg.component}>`, ...notes].join("\n");
+        btn.className = ["pm-btn", ...Object.entries(state).map(([k, v]) => `pm-btn--${k}-${v}`)].join(" ");
+        btn.innerHTML = `<span class="pm-btn__icon"></span>${iconOnly ? "" : `<span class="pm-btn__text">${esc(cfg.text)}</span>`}`;
+      };
+      fig.addEventListener("change", render);
+      render();
+    });
   }
 
   /* ---------- Lightbox (native <dialog>: Esc, focus trap and focus return built in) ---------- */

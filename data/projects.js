@@ -665,11 +665,552 @@
     ],
   };
 
-  const mobile = todoProject("mobile-app-redesign", 2);
-  Object.assign(mobile, {
-    title: "Mobile App Redesign",
-    oneLineHook: "Revamped the mobile experience to improve engagement and retention.",
-  });
+  /* ── Sparklight Design System ───────────────────────────────────────── */
+  // 4-part story: inherit → align with engineering → design for Sitecore
+  // (Super Card) → migration impact. Governance removed for now (Bohan).
+  // Facts confirmed so far: 3-person design team, agency hand-over, Tailwind CSS
+  // + shadcn/ui chosen by engineering, Sitecore, and the SDS variable exports
+  // (4 collections; counts below come from diffing them against stock shadcn).
+  // Every "[TODO: …]" still needs a real fact (CLAUDE.md §5). Remove `draft`
+  // once they're gone; until then the page opens only by URL:
+  //   projects/case-study.html?p=sparklight-design-system
+  // Assets go in assets/sparklight/ (desktop: crop the scrollbar strip, 2000px
+  // wide; mobile: 780px wide; PNG). Never Figma screenshots: rebuild diagrams
+  // or use production screens from sparklight.com.
+  const sparklight = {
+    slug: "sparklight-design-system",
+    draft: true,
+    preview: true, // listed on the homepage on localhost only, labelled "Draft"
+    title: "Sparklight Design System",
+    headline: "One design system for designers, engineers and Sitecore authors",
+    company: "Sparklight",
+    year: "2025 – present",
+    status: "Shipped",
+    oneLineHook:
+      "I took over an agency system that ran but didn't scale, and rebuilt it mid-migration with a three-person design team.",
+    thesis:
+      "On a lean team, the best design system is the one engineering already uses. I kept shadcn's structure, changed only what makes it Sparklight, and built custom only where stock components fell short.",
+    tags: ["Design systems", "CMS"],
+    role: "Product Designer, design system owner",
+    timeline: "May 2025 – present",
+    teamScope: "3 designers, including the design manager · 5 engineers · 3 content authors",
+    meta: [
+      { label: "Stack", value: "Sitecore · Tailwind CSS · shadcn/ui · Figma" },
+      { label: "Platform", value: "sparklight.com website and buyflow" },
+      { label: "My contributions", value: "Audit, token architecture, Sparklight theme, responsive modes, components, Sitecore specs" },
+    ],
+    links: [{ label: "sparklight.com", href: "https://www.sparklight.com/" }],
+    // Cover composed by Bohan in Figma from real SDS components and exported
+    // as artwork (no Figma UI). 3600×2250 WebP = the 16:10 card/hero frame.
+    // (The HTML heroSpecimen renderer in JS/projects.js is still available.)
+    heroImage: {
+      src: "assets/sparklight/Cover.webp",
+      alt: "Sparklight Design System components in use: site navigation with an address search, a home-internet hero with a price lockup and offer badge, fiber plan cards with prices, a buyflow package summary and install-date calendar, a coverage card, a CTA section, form controls, buttons, icons, the brand palette and the Effra type scale.",
+      width: 3600,
+      height: 2250,
+      zoom: true,
+    },
+    // Draft by Claude for review: no invented numbers. Migration scope from
+    // Bohan + the live sitemap (45 linked pages counted from a screenshot).
+    tldr: {
+      problem:
+        "The agency's system was mostly stock shadcn in brand colors. Its few custom components locked marketing out of basic changes, and its files were so tangled that every fix took several republishes. Sparklight.com and the buyflow were moving to Sitecore, and three designers had to own it.",
+      decision:
+        "Mirror shadcn/ui instead of inventing a parallel library: same token names and props, Sparklight values. Build custom only where stock components fell short, and spec each one for Sitecore's fields and mobile before it's built.",
+      outcome:
+        "The entire residential site and buyflow now run in Sitecore on the system: 45 sitemap pages plus 138 location pages. The brand lives in 98 palette values and 11 of 161 semantic tokens, so Figma and code share one vocabulary and shadcn upgrades stay cheap.",
+    },
+    sections: [
+      /* 1 ─ The inheritance & audit */
+      {
+        id: "inheritance",
+        nav: "Inheritance",
+        title: "The inheritance: a system that ran, but didn't scale",
+        blocks: [
+          {
+            type: "prose",
+            paragraphs: [
+              "An agency had set up the foundation and components before I joined, then handed the system over. I took ownership while sparklight.com and the buyflow were moving into Sitecore.",
+              "It did the minimum to get running: mostly stock shadcn components in Sparklight colors. The few custom components were too rigid for marketing. The hero used plain text fields, so authors couldn't change font size or color, swap the background color or image, or add terms and disclaimers to the price. Behind it sat a file structure that made every update expensive. **I rebuilt it rather than patching it.**",
+            ],
+          },
+          {
+            type: "cards",
+            items: [
+              {
+                title: "Lean team",
+                body: "Three designers, including the manager, covering the whole website and buyflow. Every hour on the system came out of product work, so it had to pay for itself fast.",
+              },
+              {
+                title: "Engineering's stack",
+                body: "Engineering chose Tailwind CSS and shadcn/ui. The system had to speak their language, not ask them to learn a new one.",
+              },
+              {
+                title: "Sitecore CMS reality",
+                body: "Content authors, not designers, assemble pages from renderings. Every module had to survive real copy, missing images and small screens.",
+              },
+            ],
+          },
+          {
+            // Redrawn from the agency's file diagram and the current library
+            // (no Figma screenshots). After-state confirmed: three files.
+            type: "archDiff",
+            label: "Figma library architecture, before and after",
+            panels: [
+              {
+                title: "Before · agency",
+                tiers: [
+                  { label: "Tokens", nodes: [{ name: "Variables" }] },
+                  { label: "Base", nodes: [{ name: "Foundation", note: "shadcn/ui components" }] },
+                  {
+                    label: "Brand libraries",
+                    nodes: [
+                      { name: "Residential", note: "nested shadcn instances", kind: "flag" },
+                      { name: "Marketing" },
+                      { name: "Business", note: "not in scope", kind: "out" },
+                    ],
+                  },
+                  { label: "Design files", nodes: [{ name: "Product files", note: "linked to brand libraries only" }] },
+                ],
+                footnote: "Change a component in Foundation, publish, accept and **republish** the brand library, then accept again in every product file. Nesting meant one fix travelled through several files.",
+              },
+              {
+                title: "After · in-house",
+                current: true,
+                tiers: [
+                  { label: "Tokens", nodes: [{ name: "Variables", note: "4 collections" }] },
+                  {
+                    label: "Libraries",
+                    nodes: [
+                      { name: "Components", note: "website + buyflow, Atomic Design folders" },
+                      { name: "Icons", note: "Lucide, as in shadcn/ui" },
+                      { name: "Portal", note: "reserved for later", kind: "future" },
+                    ],
+                  },
+                  { label: "Design files", nodes: [{ name: "Product files" }] },
+                ],
+                footnote: "Change a component once, publish, accept in product files. **No nested instances**, and folders follow Atomic Design so designers find components by size, not by file. Icons use Lucide, the set shadcn/ui ships with, so engineering imports them unchanged.",
+              },
+            ],
+            caption: "The agency's structure promised automatic shadcn updates; in practice every fix had to be republished down a chain of libraries. I cut it to three files with one job each: variables, components and icons.",
+          },
+          {
+            type: "table",
+            columns: ["Area", "What I inherited", "What I did"],
+            rows: [
+              ["Components", "Mostly stock shadcn in brand colors; a few rigid custom components, like a hero built on plain text fields", "Built flexible marketing components: hero, feature section, plan card, carousel card, price lockup"],
+              ["File structure", "Variables → Foundation → brand libraries, with nested components", "Three files (variables, components, icons), no nesting, Atomic Design folders"],
+              ["Dark mode", "Applied inconsistently", "A dark-surface token set, used only on dark brand sections"],
+              ["Responsive", "Missing", "A Responsive variable collection: Mobile, Tablet, Small and Large Desktop"],
+              ["Sitecore parity", "Built renderings didn't match the Figma file", "Annotated build specs (field types, image ratios, mobile layout), and QA in Storybook before release"],
+            ],
+            caption: "The audit in one view. Scope stayed tight: the Business site on the agency's diagram was out of scope, and Portal is reserved for later.",
+          },
+          {
+            // Sticky compare: the agency hero (2 layouts, ~square) stays put
+            // while the in-house hero (5 layouts, 2.3x taller) scrolls beside
+            // it. The height difference is the point: same field, more range.
+            type: "grid",
+            layout: "compare",
+            figures: [
+              {
+                title: "Agency hero · 2 layouts",
+                ratio: "2400/2148",
+                src: "assets/sparklight/Agency%20hero.webp",
+                alt: "The agency hero in its two layouts: white text on a fixed purple panel with a photo on the right, or mirrored with the photo on the left. Both show an eyebrow, headline, one line of body copy, a $50 per month price and a Shop now button.",
+                width: 2400,
+                height: 2148,
+                zoom: true,
+              },
+              {
+                title: "In-house hero · 5 layouts",
+                ratio: "2400/5009",
+                src: "assets/sparklight/In-house-hero.webp",
+                alt: "The in-house hero in five layouts: split with a product image and a Free Install badge on a light background; centered on seasonal artwork; split on white; centered with an address search; and a headline beside two plan cards. Headlines highlight key words in purple, and the price lockup adds the plan name, regular price and a savings badge.",
+                width: 2400,
+                height: 5009,
+                zoom: true,
+              },
+            ],
+            caption: "Same content, more range. Authors can now highlight words in the headline, swap the background and imagery, choose split or centered layouts, and show the regular price and savings next to the offer.",
+          },
+        ],
+      },
+
+      /* 2 ─ Strategic alignment with engineering */
+      {
+        id: "alignment",
+        nav: "Engineering",
+        title: "Strategic alignment with engineering",
+        blocks: [
+          {
+            type: "prose",
+            paragraphs: [
+              "Engineering had already picked shadcn/ui. Rather than design a parallel system, I made Figma a mirror of it: **same token names, same component props, different values.** A designer's choice in Figma maps to exactly one class or prop in code.",
+              "shadcn components sit on accessible Radix primitives, so keyboard support and ARIA came built in. Using their props meant engineering didn't rebuild that work, and both teams reviewed builds using the same names.",
+            ],
+          },
+          {
+            // Counted from the SDS variable exports vs. stock shadcn/Tailwind.
+            type: "stats",
+            items: [
+              { value: "11 of 161", label: "semantic tokens re-mapped. The other 150 stayed stock shadcn, so upgrades stay cheap" },
+              { value: "98", label: "palette values re-tuned to the Sparklight brand, across 9 Tailwind color ramps" },
+              { value: "4", label: "variable collections: Tailwind primitives, Theme, light/dark surface, Responsive" },
+            ],
+          },
+          {
+            type: "process",
+            items: [
+              { id: "variables", label: "Variables → utilities" },
+              { id: "typography", label: "Type → Tailwind scale" },
+              { id: "props", label: "Props → shadcn" },
+            ],
+          },
+          { type: "step", id: "variables", num: "01", title: "Figma variables map to Tailwind utilities" },
+          {
+            type: "table",
+            columns: ["Figma collection", "What it holds", "Lands in code as"],
+            rows: [
+              ["1. TailwindCSS", "Primitives: color ramps, spacing, type, radius, breakpoints", "Tailwind scale and `--next-*` CSS variables, e.g. `--next-purple-700`"],
+              ["2. Theme", "shadcn semantic tokens: `primary`, `secondary`, `foreground`, `ring`…", "`--primary` → utilities like `bg-primary`, `ring-ring`"],
+              ["3. Mode", "Light (default) and Dark surface, aliasing Theme. Dark is applied per section on dark brand backgrounds, not as a site-wide dark mode", "`:root` by default; a section-level theme class re-maps the same tokens [TODO: the class name authors pick in Sitecore]"],
+              ["4. Responsive", "Frame width and padding: Mobile 393 · Tablet 768 · Small Desktop 1280 · Large Desktop 1440", "Breakpoint prefixes `sm:` `md:` `xl:` `2xl:` and padding utilities, e.g. `px-6` → `px-36`"],
+            ],
+            caption: "Four collections, each aliasing the one above. A designer switches a frame's mode instead of detaching or redrawing it.",
+          },
+          {
+            // Every value below is from the SDS exports (TailwindCSS + Theme,
+            // Sparklight mode; Mode collection for light/dark). "stock" is the
+            // alias the same token had in the Default (stock shadcn) Theme.
+            // Neutral rows came from the former token table (same sources).
+            type: "tokenFlow",
+            label: "Token flow from Figma variable to Tailwind utility, previewed on light and dark surfaces",
+            title: "Eight tokens, traced from Figma to the screen",
+            // Not a dark mode: "Dark" is a surface for sections on dark brand backgrounds.
+            modes: { label: "Surface", light: "Light surface", dark: "Dark surface" },
+            stages: [
+              { title: "Primitive", note: "Figma · 1. TailwindCSS" },
+              { title: "Semantic", note: "Figma · 2. Theme + 3. Mode" },
+              { title: "Code", note: "Tailwind utility" },
+              { title: "On screen", note: "Token on the current surface" },
+            ],
+            // Dark canvas = purple/900, the brand background dark sections sit on.
+            // Contrast on it: foreground 9.37, ring 4.96, primary 7.74;
+            // secondary fill #414649 only 1.06 against it (parked item 5).
+            surface: { light: "#FFFFFF", dark: "#622D62" },
+            // Text on the preview canvas for fill/ring rows = foreground's values.
+            ink: { light: "#393D40", dark: "#F5F6F6" },
+            groups: [
+              {
+                title: "Brand colors",
+                note: "New values and new mappings",
+                rows: [
+                  {
+                    primitive: { light: ["purple/700", "#8D3B90"], dark: ["purple/200", "#F0DAF4"] },
+                    semantic: { name: "primary", stock: { light: "zinc/900", dark: "zinc/50" } },
+                    code: ["bg-primary"],
+                    preview: { kind: "fill", label: "Primary actions" },
+                  },
+                  {
+                    // Secondary brand color. Light text on it: 9.65.
+                    primitive: { light: ["purple/100", "#F8EDFA"], dark: ["zinc/800", "#414649"] },
+                    semantic: { name: "secondary", stock: { light: "zinc/100", dark: "zinc/800" } },
+                    code: ["bg-secondary"],
+                    preview: { kind: "fill", label: "Secondary fills" },
+                  },
+                  {
+                    primitive: { light: ["fuchsia/900", "#353091"], dark: ["fuchsia/300", "#A2B1FF"] },
+                    semantic: { name: "ring", stock: { light: "zinc/900", dark: "zinc/300" } },
+                    code: ["ring-ring"],
+                    preview: { kind: "ring", label: "Focus outline" },
+                  },
+                ],
+              },
+              {
+                title: "Neutrals",
+                note: "shadcn's mappings on a re-tuned grey ramp",
+                rows: [
+                  {
+                    primitive: { light: ["white", "#FFFFFF"], dark: ["zinc/950", "#232629"] },
+                    semantic: { name: "background", stock: { light: "white", dark: "zinc/950" } },
+                    code: ["bg-background"],
+                    preview: { kind: "surface", label: "Page background" },
+                  },
+                  {
+                    primitive: { light: ["zinc/900", "#393D40"], dark: ["zinc/50", "#F5F6F6"] },
+                    semantic: { name: "foreground", stock: { light: "zinc/950", dark: "zinc/50" } },
+                    code: ["text-foreground"],
+                    preview: { kind: "text", label: "Body text" },
+                  },
+                  {
+                    primitive: { light: ["zinc/950", "#232629"], dark: ["zinc/50", "#F5F6F6"] },
+                    semantic: { name: "card-foreground", stock: { light: "zinc/950", dark: "zinc/50" } },
+                    code: ["text-card-foreground"],
+                    preview: { kind: "text", label: "Card text" },
+                  },
+                  {
+                    primitive: { light: ["zinc/500", "#647176"], dark: ["zinc/50", "#F5F6F6"] },
+                    semantic: { name: "muted-foreground", stock: { light: "zinc/500", dark: "zinc/400" } },
+                    code: ["text-muted-foreground"],
+                    preview: { kind: "text", label: "Helper text" },
+                  },
+                  {
+                    primitive: { light: ["zinc/50", "#F5F6F6"], dark: ["zinc/900", "#393D40"] },
+                    semantic: { name: "sidebar-background", stock: { light: "zinc/50", dark: "zinc/900" } },
+                    code: ["bg-sidebar"],
+                    preview: { kind: "surface", label: "Sidebar" },
+                  },
+                ],
+              },
+            ],
+            caption:
+              "**Brand colors** are where Sparklight changed both the value and the mapping. **Neutrals** keep shadcn's mappings, apart from the two tweaks marked above; the look comes from the re-tuned grey ramp underneath, so engineers write the classes they already know. **Dark surface isn't a dark mode:** it applies only to sections on a dark brand background, and the same components re-map without a second version.",
+          },
+          { type: "step", id: "typography", num: "02", title: "Typography: Effra on Tailwind's type scale" },
+          {
+            type: "prose",
+            paragraphs: [
+              "Sparklight's typeface is **Effra**, licensed through Adobe Fonts. I kept Tailwind's size scale untouched and named the Figma styles after it, so \"heading 6x large\" in a spec is `text-6xl` in code. The only type token I changed was one line height, `leading-11`, from 40 to 48px.",
+            ],
+          },
+          {
+            // From the SDS Typography guidelines; sizes verified against the
+            // TailwindCSS collection (stock Tailwind values). Headings are Heavy
+            // per the weights table ("page titles, section titles, hero headers").
+            // [TODO: confirm Medium = 500 (font-medium); the guideline table says 600,
+            // the best-practice note says 500]
+            type: "typeScale",
+            label: "Sparklight type scale in Effra",
+            family: '"Effra", ui-sans-serif, system-ui, sans-serif',
+            weights: [
+              { name: "Regular", token: "font-normal", value: 400, use: "Body copy, UI labels, captions, secondary metadata" },
+              { name: "Medium", token: "font-medium", value: 500, use: "Eyebrows, category tags, section markers" },
+              { name: "Bold", token: "font-bold", value: 700, use: "Sub-headers, emphasis, buttons, active states" },
+              { name: "Heavy", token: "font-black", value: 900, use: "Page and section titles, hero headers. Used sparingly" },
+            ],
+            rows: [
+              { role: "Hero", desktop: [["text-6xl", 60, 900], ["text-5xl", 48, 900]], mobile: [["text-4xl", 36, 900]] },
+              { role: "Feature sections & cards", desktop: [["text-4xl", 36, 900], ["text-3xl", 30, 900], ["text-2xl", 24, 900]], mobile: [["text-3xl", 30, 900], ["text-2xl", 24, 900]] },
+              { role: "Eyebrow", desktop: [["text-base", 16, 500, "Medium"]] },
+              { role: "Subtitle", desktop: [["text-lg", 18, 700], ["text-base", 16, 700], ["text-sm", 14, 700], ["text-xs", 12, 700]] },
+              { role: "Body", desktop: [["text-lg", 18, 400, "hero text"], ["text-base", 16, 400, "section text"], ["text-sm", 14, 400, "small"]] },
+              { role: "Legal", desktop: [["text-xs", 12, 400]] },
+            ],
+            caption:
+              "Only headings change across breakpoints: the hero steps down from 60 to 36px and feature headings drop one step on mobile and tablet. Body, subtitle and legal sizes hold everywhere. Samples render in Effra where it's installed, otherwise in a fallback sans; Effra's license covers Sparklight's products, not this portfolio.",
+          },
+          {
+            type: "cards",
+            items: [
+              { title: "Sentence case", body: "Headers, component titles and buttons use sentence case, with no closing periods. Product names keep their capitals: \"Get Sparklight Internet\"." },
+              { title: "Explicit line heights", body: "Never auto line height. Every size pairs with a line-height token, so text wraps and localizes without overlapping." },
+              { title: "Heavy is for anchors", body: "900 is reserved for page titles and hero headers so the top of the hierarchy reads instantly. Never for body copy or small UI." },
+              { title: "60–80 character lines", body: "Paragraphs cap at roughly 60–80 characters per line to keep long reads comfortable on every device." },
+            ],
+          },
+          { type: "step", id: "props", num: "03", title: "Figma components use shadcn's props" },
+          {
+            type: "prose",
+            paragraphs: [
+              "One Button, three views. **Variant** and **Size** are props with the same names in Figma and code. **State** isn't a prop: hover and focus are Tailwind state classes, while loading and disabled are HTML attributes. Icon-only buttons add an aria-label automatically, as the documentation requires. Large was added for heroes.",
+            ],
+          },
+          {
+            // From the SDS Button documentation. Orange (A/B-test variant) is
+            // left out on purpose. Option label = Figma name; value = code prop.
+            // Primary → variant="primary" confirmed by Bohan (renamed from shadcn's
+            // stock "default" to match Figma). [TODO: confirm Secondary (purple
+            // outline) → "secondary" vs. shadcn's "outline"]
+            type: "propMirror",
+            id: "button",
+            label: "Button: Figma properties mirrored in shadcn/ui code",
+            component: "Button",
+            text: "Shop internet plans",
+            props: [
+              {
+                key: "variant",
+                figma: "Variant",
+                code: "variant",
+                options: [
+                  { label: "Primary", value: "primary" },
+                  { label: "Secondary", value: "secondary" },
+                  { label: "Destructive", value: "destructive" },
+                  { label: "Ghost", value: "ghost" },
+                  { label: "Link", value: "link" },
+                ],
+              },
+              {
+                key: "size",
+                figma: "Size",
+                code: "size",
+                options: [
+                  { label: "Default", value: "default" },
+                  { label: "Small", value: "sm" },
+                  { label: "Large (hero)", value: "lg" },
+                  { label: "Icon only", value: "icon" },
+                ],
+              },
+              {
+                key: "state",
+                figma: "State",
+                code: null,
+                options: [
+                  { label: "Default", value: "default" },
+                  { label: "Hover", value: "hover", note: "hover: → styled by hover: classes, not a prop" },
+                  { label: "Focus", value: "focus", note: "focus → focus-visible:ring-2 ring-ring, never removed" },
+                  { label: "Loading", value: "loading", attr: 'disabled aria-busy="true"', note: "loading → announced to screen readers via aria-busy" },
+                  { label: "Disabled", value: "disabled", attr: "disabled" },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+
+      /* 3 ─ Designing for Sitecore (merged with the component deep dive) */
+      {
+        id: "sitecore",
+        nav: "Sitecore",
+        title: "Designing for Sitecore authors",
+        blocks: [
+          {
+            type: "prose",
+            paragraphs: [
+              "In Sitecore, content authors build the pages, not designers. So I design every component as a set of fields authors can switch on and off, and spec each field before it's built. Here's how that works on one of them, the **Super Card**.",
+            ],
+          },
+          {
+            // From the Super Card component and its Figma properties (Show
+            // Image, Offer Flag, Secondary Button, Show Eyebrow, Style).
+            // Copy is the component's own sample content.
+            // [TODO: confirm (a) Secondary button = the "Important Offer Terms"
+            // link, (b) description is rich text, (c) exact image ratio;
+            // measured ≈ 8:3 from the export]
+            type: "superCard",
+            id: "super-card",
+            label: "Super Card with its author controls: card style, optional fields and mobile layouts",
+            styles: [
+              { value: "default", label: "Default" },
+              { value: "highlight", label: "Highlight" },
+            ],
+            toggles: [
+              { key: "image", label: "Image" },
+              { key: "flag", label: "Offer flag" },
+              { key: "eyebrow", label: "Eyebrow" },
+              { key: "secondary", label: "Secondary button" },
+            ],
+            // Sample content modelled on the live sparklight.com internet plan
+            // cards (Bohan's reference screenshot, 2026-12-06). Feature tuples:
+            // [Lucide icon, text, optional disclaimer mark].
+            header: {
+              eyebrow: "Internet plans",
+              title: "Fast, reliable internet for every home",
+              body: "Every plan comes with free installation and no contracts. Add a free Unlimited Sparklight Mobile line for a year.",
+            },
+            cards: [
+              {
+                eyebrow: "For power users",
+                title: "2 Gig",
+                description: "Push every project, play session and passion to the limit on a fiber-powered network.",
+                features: [
+                  ["truck", "Free Installation", "†"],
+                  ["phone", "FREE Unlimited Sparklight Mobile line for a year", "*"],
+                  ["check", "No Contracts"],
+                  ["gift", "$100 Gift Card included", "§"],
+                ],
+                price: ["65", "", "/mo*"],
+                priceNote: "For 2 years",
+              },
+              {
+                flag: "Most popular",
+                eyebrow: "For busy households",
+                title: "1 Gig",
+                description: "From streaming and gaming to building and creating, get fast, reliable performance.",
+                features: [
+                  ["truck", "Free Installation", "†"],
+                  ["phone", "FREE Unlimited Sparklight Mobile line for a year", "*"],
+                  ["check", "No Contracts"],
+                ],
+                price: ["25", "", "/mo*"],
+                priceNote: "For 1 year",
+              },
+              {
+                eyebrow: "For everyday browsing",
+                title: "300 Mbps",
+                description: "Reliable speeds for a seamless connection.",
+                features: [
+                  ["truck", "Free Installation", "†"],
+                  ["phone", "FREE Unlimited Sparklight Mobile line for a year", "*"],
+                  ["check", "No Contracts"],
+                ],
+                price: ["24", "95", "/mo*"],
+                priceNote: "For 1 year",
+              },
+            ].map((c) => ({ ...c, cta: "Shop now", terms: "Important Offer Terms" })),
+            legend: [
+              "Section eyebrow and title · plain text",
+              "Section body · **rich text**",
+              "Image · fixed ratio, optional",
+              "Card title (and optional eyebrow) · plain text",
+              "Description · **rich text**",
+              "Feature list · Lucide icon + text",
+              "Price lockup · price, term and disclaimer mark",
+              "Button, plus an optional terms link",
+            ],
+          },
+          {
+            type: "cards",
+            items: [
+              { title: "Field types", body: "Every field is specced as plain text, rich text, image or list, so authors get control only where marketing needs it." },
+              { title: "Mobile: stack or scroll", body: "On phones, cards either stack or scroll sideways with dots." },
+              { title: "Storybook QA", body: "Storybook has the same switches as Figma and Sitecore, so QA checks every combination across viewport sizes, content and states before authors can use it." },
+            ],
+          },
+        ],
+      },
+
+      /* 4 ─ Migration & buyflow impact */
+      {
+        id: "impact",
+        nav: "Impact",
+        title: "Migration & buyflow impact",
+        blocks: [
+          {
+            // Real numbers or verifiable proxies only (CLAUDE.md §5). "45" =
+            // linked pages in the live sitemap (product, support, about, legal;
+            // section headers not counted). "138" location pages confirmed by
+            // Bohan. State count left out: 24 (Bohan) vs 21 chips on the live
+            // Communities filter is unresolved.
+            type: "stats",
+            items: [
+              { value: "All", label: "of the residential site and buyflow, rebuilt in Sitecore on system components" },
+              { value: "45", label: "sitemap pages: plans, mobile, TV, support, about and legal" },
+              { value: "138", label: "location pages, one per community, each listing local service areas, offices and plans" },
+            ],
+          },
+          {
+            type: "grid",
+            layout: "screens",
+            figures: [
+              { title: "Communities we serve", src: null, alt: "", placeholder: "[TODO: live Communities page with the state filter · 3:2, export 2000×1333]", body: "[TODO: which modules come from the system, e.g. the state filter chips and location lists]" },
+              { title: "[TODO: buyflow step]", src: null, alt: "", placeholder: "[TODO: live buyflow screen · 3:2, export 2000×1333]", body: "[TODO: which modules come from the system]" },
+            ],
+            caption: "Migrated Sitecore pages in production.",
+          },
+          {
+            type: "cards",
+            level: 3,
+            items: [
+              { title: "[TODO: takeaway 1]", body: "[TODO]" },
+              { title: "[TODO: takeaway 2]", body: "[TODO]" },
+              { title: "[TODO: what's next, e.g. close the two small-text contrast gaps]", body: "[TODO]" },
+            ],
+          },
+        ],
+      },
+    ],
+  };
 
   const designSystem = todoProject("design-system", 3);
   Object.assign(designSystem, {
@@ -679,7 +1220,7 @@
 
   window.PROJECTS = [
     ibm,
-    mobile,
+    sparklight,
     designSystem,
     todoProject("project-4", 4),
     todoProject("project-5", 5),
