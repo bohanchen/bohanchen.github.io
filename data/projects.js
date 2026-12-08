@@ -824,6 +824,7 @@
             // The decision behind "rebuilt rather than patching", in Bohan's
             // words (2026-12-07).
             type: "cards",
+            level: 3, // sits directly under the section H2
             items: [
               {
                 title: "Patch the agency system",
@@ -872,7 +873,7 @@
                   },
                   { label: "Design files", nodes: [{ name: "Product files", note: "linked to brand libraries only" }] },
                 ],
-                footnote: "Change a component in Foundation, publish, accept and **republish** the brand library, then accept again in every product file. Nesting meant one fix travelled through several files.",
+                footnote: "Change a component in Foundation, publish, accept and **republish** the brand library, then accept again in every product file. Nesting meant one fix traveled through several files.",
               },
               {
                 title: "After · in-house",
@@ -949,6 +950,8 @@
           },
           {
             type: "process",
+            label: "Engineering alignment steps",
+            markers: "letters", // A–C, so they don't read as section numbers
             items: [
               { id: "variables", label: "Variables → utilities" },
               { id: "typography", label: "Type → Tailwind scale" },
@@ -1240,6 +1243,7 @@
           },
           {
             type: "cards",
+            level: 3, // the Super Card's own headings are aria-hidden, so these follow the H2
             items: [
               { title: "Field types", body: "Every field is specced as plain text, rich text, image or list, so authors get control only where marketing needs it." },
               { title: "Mobile: stack or scroll", body: "On phones, cards either stack or scroll sideways with dots." },

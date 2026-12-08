@@ -247,10 +247,12 @@
         ${b.items.map((s) => `<li class="cs-stat"><span class="cs-stat__value">${esc(s.value)}</span><span class="cs-stat__label">${esc(s.label)}</span></li>`).join("")}
       </ul>`,
 
+    // markers: "letters" gives A, B, C (use it for sub-steps inside a numbered
+    // section, so they don't read as section numbers); default is 01, 02, 03.
     process: (b) => `
-      <nav class="cs-process" aria-label="Research steps">
+      <nav class="cs-process" aria-label="${esc(b.label || "Research steps")}">
         <ol>
-          ${b.items.map((s, i) => `<li><a href="#${esc(s.id)}"><span class="cs-process__num">${String(i + 1).padStart(2, "0")}</span>${esc(s.label)}</a></li>`).join("")}
+          ${b.items.map((s, i) => `<li><a href="#${esc(s.id)}"><span class="cs-process__num">${b.markers === "letters" ? String.fromCharCode(65 + i) : String(i + 1).padStart(2, "0")}</span>${esc(s.label)}</a></li>`).join("")}
         </ol>
       </nav>`,
 
