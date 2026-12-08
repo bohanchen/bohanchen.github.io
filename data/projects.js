@@ -951,14 +951,13 @@
           {
             type: "process",
             label: "Engineering alignment steps",
-            markers: "letters", // A–C, so they don't read as section numbers
             items: [
               { id: "variables", label: "Variables → utilities" },
               { id: "typography", label: "Type → Tailwind scale" },
               { id: "props", label: "Props → shadcn" },
             ],
           },
-          { type: "step", id: "variables", num: "A", title: "Figma variables map to Tailwind utilities" },
+          { type: "step", id: "variables", num: "01", title: "Figma variables map to Tailwind utilities" },
           {
             type: "table",
             columns: ["Figma collection", "What it holds", "Lands in code as"],
@@ -1058,7 +1057,7 @@
             caption:
               "**Brand colors** changed both value and mapping. **Neutrals** keep shadcn's mappings, apart from the two tweaks marked above. **Dark surface isn't a dark mode:** it applies only to sections on a dark brand background.",
           },
-          { type: "step", id: "typography", num: "B", title: "Typography: Effra on Tailwind's type scale" },
+          { type: "step", id: "typography", num: "02", title: "Typography: Effra on Tailwind's type scale" },
           {
             type: "prose",
             paragraphs: [
@@ -1091,7 +1090,7 @@
             caption:
               "Only headings change across breakpoints: the hero steps down from 60 to 36px and feature headings drop one step on mobile and tablet. Body, subtitle and legal sizes hold everywhere. Samples render in Effra where it's installed, otherwise in a fallback sans; Effra's license covers Sparklight's products, not this portfolio.",
           },
-          { type: "step", id: "props", num: "C", title: "Figma components use shadcn's props" },
+          { type: "step", id: "props", num: "03", title: "Figma components use shadcn's props" },
           {
             type: "prose",
             paragraphs: [
