@@ -16,6 +16,9 @@
   --hairline-strong: #bdbdbd;
   --placeholder: #f0f0f0;
   --annotation: #d32f2f;       /* spec/redline marks on demos; 5.0:1 with white text */
+  --positive: #1d6b42;         /* the recommended option in before/after diagrams */
+  --positive-surface: #edf5ef; /* tint behind it */
+  --positive-line: #b5d3bf;
   --on-ink: #ffffff;
   --device-bezel: #161616;      /* laptop lid and phone body */
   --device-camera: #3a3a3a;
@@ -1367,7 +1370,8 @@ img.is-top { object-position: top; }
    file) cancelled the 40px block rhythm. Re-assert it after any non-step block. */
 .cs-blocks > :not(.cs-step) + :is(.tf, .pm, .ts, .sc, .cs-table, .arch, .cs-cards, .cs-stats, .cs-journey, .cs-columns) { margin-top: var(--space-7); }
 
-/* Architecture before/after. Before: grey panel. After: white, ink top rule. */
+/* Architecture before/after. Before: muted grey panel. After (the recommended
+   direction): green tint, green top bar, "Chosen" badge. */
 .arch { margin: 0; }
 .arch__panels { display: grid; gap: var(--space-4); }
 .arch__panel {
@@ -1375,7 +1379,27 @@ img.is-top { object-position: top; }
   padding: var(--space-5);
   background: var(--placeholder); border-radius: var(--radius-md);
 }
-.arch__panel--current { background: var(--surface); border: var(--hairline-width) solid var(--hairline); border-top: 2px solid var(--ink); }
+.arch__panel--current {
+  background: var(--positive-surface);
+  border: var(--hairline-width) solid var(--positive-line); border-top: 4px solid var(--positive);
+}
+.arch__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); margin: 0; }
+.arch__chosen {
+  padding: 2px var(--space-2); border-radius: var(--radius-sm);
+  background: var(--positive); color: var(--on-ink);
+}
+
+/* Update path: the step count is the headline of each panel */
+.arch__path { display: grid; gap: var(--space-2); padding-bottom: var(--space-4); border-bottom: var(--hairline-width) solid var(--hairline-strong); }
+.arch__panel--current .arch__path { border-bottom-color: var(--positive-line); }
+.arch__count { margin: 0; font-size: var(--text-meta); line-height: 1.3; color: var(--ink-muted); }
+.arch__countNum { display: block; font-size: var(--fluid-title); font-weight: var(--weight-display, 600); line-height: 1; letter-spacing: var(--tracking-display); color: var(--ink); }
+.arch__panel--current .arch__countNum { color: var(--positive); }
+.arch__steps { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); margin: 0; padding: 0; list-style: none; font-size: var(--text-label); line-height: 1.4; }
+.arch__steps li { display: flex; align-items: center; gap: var(--space-2); }
+.arch__steps li + li::before { content: "→"; color: var(--ink-muted); }
+.arch__step { padding: 2px var(--space-2); border: var(--hairline-width) solid var(--hairline-strong); border-radius: var(--radius-sm); background: var(--canvas); }
+.arch__panel--current .arch__step { border-color: var(--positive-line); }
 .arch__tiers { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
 .arch__tier + .arch__tier::before {
   content: "↓"; display: block; padding: var(--space-1) 0 var(--space-1) var(--space-4);
@@ -1395,9 +1419,10 @@ img.is-top { object-position: top; }
 .arch__node--future .arch__name { font-weight: 500; color: var(--ink-muted); }
 .arch__node--out { background: transparent; border-style: dashed; }
 .arch__node--out .arch__name { font-weight: 500; color: var(--ink-muted); text-decoration: line-through; }
-.arch__node--flag { border-color: var(--ink); border-width: 2px; }
+.arch__node--flag { border-color: var(--annotation); border-style: dashed; }
 .arch__foot { display: grid; gap: var(--space-1); margin-top: auto; padding-top: var(--space-4); border-top: var(--hairline-width) solid var(--hairline-strong); font-size: var(--text-meta); line-height: 1.5; }
-.arch__panel--current .arch__foot { border-top-color: var(--hairline); }
+.arch__panel--current .arch__foot { border-top-color: var(--positive-line); }
+.arch__panel--current .arch__node { background: var(--canvas); border-color: var(--positive-line); }
 @media (min-width: 1024px) {
   .arch__panels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
 }

@@ -579,13 +579,24 @@
     // ↓ between tiers), each tier a row of nodes. Node kind: "future"
     // (dashed), "out" (out of scope, struck), "flag" (where it broke).
     // Phone: panels stack; 1024px+: side by side.
+    // Optional per panel: chosen (green "Chosen" badge), steps (the update
+    // path as a chain, with its count shown large so the two panels compare
+    // at a glance), stepsLabel (text after the count).
     archDiff: (b) => `
       <figure class="arch" aria-label="${esc(b.label || "Architecture before and after")}">
         <div class="arch__panels">
           ${b.panels
             .map(
               (pn) => `<section class="arch__panel${pn.current ? " arch__panel--current" : ""}" aria-label="${esc(pn.title)}">
-                <p class="arch__title label">${esc(pn.title)}</p>
+                <p class="arch__head"><span class="arch__title label">${esc(pn.title)}</span>${pn.chosen ? `<span class="arch__chosen label">Chosen</span>` : ""}</p>
+                ${
+                  pn.steps
+                    ? `<div class="arch__path">
+                        <p class="arch__count"><span class="arch__countNum">${pn.steps.length}</span> ${esc(pn.stepsLabel || "steps to ship a fix")}</p>
+                        <ol class="arch__steps">${pn.steps.map((s) => `<li><span class="arch__step">${esc(s)}</span></li>`).join("")}</ol>
+                      </div>`
+                    : ""
+                }
                 <ol class="arch__tiers">
                   ${pn.tiers
                     .map(

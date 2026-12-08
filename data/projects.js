@@ -858,6 +858,9 @@
             panels: [
               {
                 title: "Before · agency",
+                // From the update path Bohan described: publish Foundation,
+                // accept + republish the brand library, accept in product files.
+                steps: ["Publish Foundation", "Accept in brand library", "Republish brand library", "Accept in every product file"],
                 tiers: [
                   { label: "Tokens", nodes: [{ name: "Variables" }] },
                   { label: "Base", nodes: [{ name: "Foundation", note: "shadcn/ui components" }] },
@@ -871,11 +874,14 @@
                   },
                   { label: "Design files", nodes: [{ name: "Product files", note: "linked to brand libraries only" }] },
                 ],
-                footnote: "Change a component in Foundation, publish, accept and **republish** the brand library, then accept again in every product file. Nesting meant one fix traveled through several files.",
+                footnoteLabel: "Why it was slow",
+                footnote: "Brand libraries **nested** shadcn instances from Foundation, so one fix had to travel through several files before designers saw it.",
               },
               {
                 title: "After · in-house",
                 current: true,
+                chosen: true,
+                steps: ["Publish library", "Accept in product files"],
                 tiers: [
                   { label: "Tokens", nodes: [{ name: "Variables", note: "4 collections" }] },
                   {
@@ -883,15 +889,15 @@
                     nodes: [
                       { name: "Components", note: "website + buyflow, Atomic Design folders" },
                       { name: "Icons", note: "Lucide, as in shadcn/ui" },
-                      { name: "Portal", note: "reserved for later", kind: "future" },
                     ],
                   },
                   { label: "Design files", nodes: [{ name: "Product files" }] },
                 ],
-                footnote: "Change a component once, publish, accept in product files. **No nested instances**, and folders follow Atomic Design so designers find components by size, not by file.",
+                footnoteLabel: "Why it's faster",
+                footnote: "**No nested instances**: product files link straight to the library. Folders follow Atomic Design, so designers find components by size, not by file.",
               },
             ],
-            caption: "One job each: variables, components and icons.",
+            caption: "A fix now goes from the library straight to product files, instead of through every library in between.",
           },
           { type: "step", title: "The hero: from two layouts to five" },
           {
