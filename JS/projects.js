@@ -152,13 +152,13 @@
   /* ---------- Homepage cards ---------- */
   function renderCards(list, base) {
     list.innerHTML = PROJECTS.map(
-      (p) => `
+      (p, i) => `
       <li>
         <a class="pf-card" href="${esc(caseUrl(base, p.slug))}">
           <div class="pf-card__media">${p.heroSpecimen ? specimen(p.heroSpecimen) : hasDevices(p) ? devicePair(base, p.heroDevices, { extraClass: " device-pair--card" }) : media(base, p.heroImage && { ...p.heroImage, zoom: false }, "[TODO: add 16:10 hero visual]")}</div>
           <div class="pf-card__body">
             <h3 class="pf-card__title">${esc(p.title)}</h3>
-            <p class="pf-card__meta">${[p.draft ? "Draft" : null, p.year, p.company, statusText(p)].filter(Boolean).map(esc).join(" · ")}</p>
+            <p class="pf-card__meta">${String(i + 1).padStart(2, "0")} / ${[p.draft ? "Draft" : null, p.year, p.company, statusText(p)].filter(Boolean).map(esc).join(" · ")}</p>
             <p class="pf-card__hook">${esc(p.oneLineHook)}</p>
             <p class="pf-card__tags">${(p.tags || []).slice(0, 3).map(esc).join(" · ")}</p>
           </div>
