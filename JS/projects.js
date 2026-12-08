@@ -672,7 +672,13 @@
           ${radios("style", "Card style", b.styles.map((s) => [s.value, s.label]))}
           <fieldset class="pm__group">
             <legend class="pm__legend">Fields</legend>
-            <div class="pm__options">${b.toggles.map((t) => chip("checkbox", `${uid}-${t.key}`, t.key, t.label, true)).join("")}</div>
+            <div class="pm__options sc-switches">${b.toggles
+              .map(
+                // Show/hide fields are on/off switches, not chips: a native
+                // checkbox with role="switch", so screen readers say "on/off".
+                (t) => `<label class="sc-switch"><input type="checkbox" role="switch" name="${uid}-${esc(t.key)}" value="${esc(t.key)}" checked /><span class="sc-switch__track" aria-hidden="true"></span><span class="sc-switch__label">${esc(t.label)}</span></label>`
+              )
+              .join("")}</div>
           </fieldset>
           ${radios("view", "View", views)}
         </div>

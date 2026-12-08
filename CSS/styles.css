@@ -1531,6 +1531,29 @@ html.has-lightbox { overflow: hidden; }
 .sc { margin: 0; }
 .sc__controls { display: flex; flex-wrap: wrap; gap: var(--space-5) var(--space-7); }
 .sc__controls .pm__group + .pm__group { margin-top: 0; }
+
+/* Field switches: on/off for each optional field (show/hide), unlike the
+   chips beside them, which pick one option. Whole row is the 44px target. */
+.sc-switches { gap: 0 var(--space-5); }
+.sc-switch { position: relative; display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-target); cursor: pointer; }
+.sc-switch input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+.sc-switch__track {
+  position: relative; flex-shrink: 0; width: 36px; height: 20px; box-sizing: border-box;
+  background: transparent; border: 1.5px solid var(--ink-muted); border-radius: 999px;
+  transition: background-color var(--transition-base), border-color var(--transition-base);
+}
+.sc-switch__track::after {
+  content: ""; position: absolute; top: 2.5px; left: 2.5px; width: 12px; height: 12px;
+  background: var(--ink-muted); border-radius: 50%;
+  transition: transform var(--transition-base), background-color var(--transition-base);
+}
+.sc-switch input:checked + .sc-switch__track { background: var(--ink); border-color: var(--ink); }
+.sc-switch input:checked + .sc-switch__track::after { transform: translateX(16px); background: var(--canvas); }
+.sc-switch input:focus-visible + .sc-switch__track { outline: var(--focus-ring) solid var(--accent, var(--ink)); outline-offset: 2px; }
+.sc-switch__label { font-size: var(--text-meta); font-weight: 500; }
+@media (prefers-reduced-motion: reduce) {
+  .sc-switch__track, .sc-switch__track::after { transition: none; }
+}
 .sc__stage {
   margin-top: var(--space-5); padding: var(--space-6) var(--space-4);
   overflow-x: auto; background: #ffffff;
