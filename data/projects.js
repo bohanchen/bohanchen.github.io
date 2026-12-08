@@ -679,8 +679,6 @@
   // or use production screens from sparklight.com.
   const sparklight = {
     slug: "sparklight-design-system",
-    draft: true,
-    preview: true, // listed on the homepage on localhost only, labelled "Draft"
     title: "Sparklight Design System",
     headline: "One design system for designers, engineers and Sitecore authors",
     company: "Sparklight",
