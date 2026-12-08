@@ -1006,6 +1006,9 @@ img.is-top { object-position: top; }
 .cs-card__num { position: static; transform: none; outline: 0; margin-bottom: var(--space-1); }
 .cs-card__title { font-size: 1.0625rem; line-height: 1.35; font-weight: 600; }
 .cs-card__body { font-size: var(--text-meta); line-height: 1.55; color: var(--ink-muted); }
+/* Trade-off pairs: the option taken gets an ink border and a "Chosen" label. */
+.cs-card--chosen { border-color: var(--ink); }
+.cs-card__chosen { color: var(--ink); }
 @media (min-width: 768px) {
   .cs-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
 }

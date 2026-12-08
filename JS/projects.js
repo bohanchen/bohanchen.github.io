@@ -255,7 +255,7 @@
       </nav>`,
 
     step: (b) => `
-      <h3 class="cs-step" id="${esc(b.id)}"><span class="cs-step__num label">${esc(b.num)}</span>${esc(b.title)}</h3>`,
+      <h3 class="cs-step"${b.id ? ` id="${esc(b.id)}"` : ""}>${b.num ? `<span class="cs-step__num label">${esc(b.num)}</span>` : ""}${esc(b.title)}</h3>`,
 
     // Stakeholder map in Carbon v11 tiles. DOM order is the phone order (one
     // column, top to bottom); at 1024px+ grid areas put inputs left, the
@@ -320,8 +320,9 @@
       <ul class="cs-cards" data-count="${b.items.length}">
         ${b.items
           .map(
-            (c, i) => `<li class="cs-card">
+            (c, i) => `<li class="cs-card${c.chosen ? " cs-card--chosen" : ""}">
               ${b.numbered ? `<span class="pf-marker cs-card__num" aria-hidden="true">${i + 1}</span>` : ""}
+              ${c.chosen ? `<span class="cs-card__chosen label">Chosen</span>` : ""}
               <h${b.level || 4} class="cs-card__title">${esc(c.title)}</h${b.level || 4}>
               <p class="cs-card__body">${rich(c.body)}</p>
             </li>`

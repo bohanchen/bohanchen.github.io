@@ -687,7 +687,7 @@
     year: "2025 – present",
     status: "Shipped",
     oneLineHook:
-      "I took over an agency system that ran but didn't scale, and rebuilt it mid-migration with a three-person design team.",
+      "I took over an agency starter system that couldn't scale, and rebuilt it mid-migration with a three-person design team.",
     thesis:
       "On a lean team, the best design system is the one engineering already uses. I kept shadcn's structure, changed only what makes it Sparklight, and built custom only where stock components fell short.",
     tags: ["Design systems", "CMS"],
@@ -811,32 +811,46 @@
       {
         id: "inheritance",
         nav: "Inheritance",
-        title: "The inheritance: a system that ran, but didn't scale",
+        title: "The inheritance: a starter system that couldn't scale",
         blocks: [
           {
             type: "prose",
             paragraphs: [
               "An agency had set up the foundation and components before I joined, then handed the system over. I took ownership while sparklight.com and the buyflow were moving into Sitecore.",
-              "It did the minimum to get running: mostly stock shadcn components in Sparklight colors. The few custom components were too rigid for marketing, and the file structure behind them made every update expensive. **I rebuilt it rather than patching it.**",
+              "It covered the basics: mostly stock shadcn components in Sparklight colors. The few custom components were too rigid for marketing, and the file structure behind them made every update expensive. **I rebuilt it rather than patching it.**",
             ],
           },
           {
+            // The decision behind "rebuilt rather than patching", in Bohan's
+            // words (2026-12-07).
             type: "cards",
             items: [
               {
-                title: "Lean team",
-                body: "Three designers, including the manager, covering the whole website and buyflow. Every hour on the system came out of product work, so it had to pay for itself fast.",
+                title: "Patch the agency system",
+                body: "No rework up front. But every fix would still travel down the chain of libraries, and the rigid components would stay rigid.",
               },
               {
-                title: "Engineering's stack",
-                body: "Engineering chose Tailwind CSS and shadcn/ui. The system had to speak their language, not ask them to learn a new one.",
-              },
-              {
-                title: "Sitecore CMS reality",
-                body: "Content authors, not designers, assemble pages from renderings. Every module had to survive real copy, missing images and small screens.",
+                title: "Rebuild the foundation",
+                chosen: true,
+                body: "A few weeks of upfront work. The Sitecore migration meant every page was being rebuilt anyway, so it was the cheapest moment to change the foundation. **I recommended building it right the first time to avoid rework later.**",
               },
             ],
           },
+          // Unnumbered subheads (step without num) so they don't compete with
+          // the section's own "01".
+          { type: "step", title: "What I inherited, and what I did" },
+          {
+            // Audit overview first; the file structure and hero follow as the
+            // two biggest changes, shown in detail.
+            type: "table",
+            columns: ["Area", "What I inherited", "What I did"],
+            rows: [
+              ["Dark mode", "Applied inconsistently", "A dark-surface token set, used only on dark brand sections"],
+              ["Responsive", "Missing", "A Responsive variable collection: Mobile, Tablet, Small and Large Desktop"],
+              ["Sitecore parity", "Built renderings didn't match the Figma file", "Annotated build specs (field types, image ratios, mobile layout), and QA in Storybook before release"],
+            ],
+          },
+          { type: "step", title: "Three files instead of a chain of libraries" },
           {
             // Redrawn from the agency's file diagram and the current library
             // (no Figma screenshots). After-state confirmed: three files.
@@ -878,18 +892,9 @@
                 footnote: "Change a component once, publish, accept in product files. **No nested instances**, and folders follow Atomic Design so designers find components by size, not by file.",
               },
             ],
-            caption: "I cut it to three files with one job each: variables, components and icons.",
+            caption: "One job each: variables, components and icons.",
           },
-          {
-            type: "table",
-            columns: ["Area", "What I inherited", "What I did"],
-            rows: [
-              ["Dark mode", "Applied inconsistently", "A dark-surface token set, used only on dark brand sections"],
-              ["Responsive", "Missing", "A Responsive variable collection: Mobile, Tablet, Small and Large Desktop"],
-              ["Sitecore parity", "Built renderings didn't match the Figma file", "Annotated build specs (field types, image ratios, mobile layout), and QA in Storybook before release"],
-            ],
-            caption: "The audit in one view. Scope stayed tight: the Business site on the agency's diagram was out of scope, and Portal is reserved for later.",
-          },
+          { type: "step", title: "The hero: from two layouts to five" },
           {
             // Sticky compare: the agency hero (2 layouts, ~square) stays put
             // while the in-house hero (5 layouts, 2.3x taller) scrolls beside
@@ -1269,13 +1274,15 @@
             ],
           },
           {
-            // Full-page captures by Bohan: the agency-era homepage (v2, before
-            // the system) and today's sparklight.com homepage built from it.
+            // Full-page captures by Bohan: the old homepage (v2) and today's
+            // sparklight.com homepage built from the system. The old page used
+            // no design system: the agency's system never reached production
+            // (confirmed by Bohan 2026-12-07), hence "no design system".
             type: "grid",
             layout: "pages",
             figures: [
               {
-                title: "Before · agency-era homepage",
+                title: "Before · no design system",
                 src: "assets/sparklight/before-home.webp",
                 alt: "The old sparklight.com homepage: an 'always connected' hero with a laptop, an address form, Work, Play and Stream photo tiles, a call bar, alternating image and text sections, circular photo frames, a US coverage map, testimonials and a Business promo.",
                 width: 1920,
