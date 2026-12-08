@@ -713,9 +713,9 @@
     // Bohan + the live sitemap (45 linked pages counted from a screenshot).
     tldr: {
       problem:
-        "The agency's system was mostly stock shadcn in brand colors. Its few custom components locked marketing out of basic changes, and its files were so tangled that every fix took several republishes. Sparklight.com and the buyflow were moving to Sitecore, and three designers had to own it.",
+        "The agency's system was mostly stock shadcn in brand colors. Its few custom components locked marketing out of basic changes, and its files were so tangled that every fix took several republishes.",
       decision:
-        "Mirror shadcn/ui instead of inventing a parallel library: same token names and props, Sparklight values. Build custom only where stock components fell short, and spec each one for Sitecore's fields and mobile before it's built.",
+        "Mirror shadcn/ui instead of inventing a parallel library: same token names and props, Sparklight values. Spec every custom component for Sitecore's fields and mobile before it's built.",
       outcome:
         "The entire residential site and buyflow now run in Sitecore on the system: 45 sitemap pages plus 138 location pages. The brand lives in 98 palette values and 11 of 161 semantic tokens, so Figma and code share one vocabulary and shadcn upgrades stay cheap.",
     },
@@ -817,7 +817,7 @@
             type: "prose",
             paragraphs: [
               "An agency had set up the foundation and components before I joined, then handed the system over. I took ownership while sparklight.com and the buyflow were moving into Sitecore.",
-              "It did the minimum to get running: mostly stock shadcn components in Sparklight colors. The few custom components were too rigid for marketing. The hero used plain text fields, so authors couldn't change font size or color, swap the background color or image, or add terms and disclaimers to the price. Behind it sat a file structure that made every update expensive. **I rebuilt it rather than patching it.**",
+              "It did the minimum to get running: mostly stock shadcn components in Sparklight colors. The few custom components were too rigid for marketing, and the file structure behind them made every update expensive. **I rebuilt it rather than patching it.**",
             ],
           },
           {
@@ -875,17 +875,15 @@
                   },
                   { label: "Design files", nodes: [{ name: "Product files" }] },
                 ],
-                footnote: "Change a component once, publish, accept in product files. **No nested instances**, and folders follow Atomic Design so designers find components by size, not by file. Icons use Lucide, the set shadcn/ui ships with, so engineering imports them unchanged.",
+                footnote: "Change a component once, publish, accept in product files. **No nested instances**, and folders follow Atomic Design so designers find components by size, not by file.",
               },
             ],
-            caption: "The agency's structure promised automatic shadcn updates; in practice every fix had to be republished down a chain of libraries. I cut it to three files with one job each: variables, components and icons.",
+            caption: "I cut it to three files with one job each: variables, components and icons.",
           },
           {
             type: "table",
             columns: ["Area", "What I inherited", "What I did"],
             rows: [
-              ["Components", "Mostly stock shadcn in brand colors; a few rigid custom components, like a hero built on plain text fields", "Built flexible marketing components: hero, feature section, plan card, carousel card, price lockup"],
-              ["File structure", "Variables → Foundation → brand libraries, with nested components", "Three files (variables, components, icons), no nesting, Atomic Design folders"],
               ["Dark mode", "Applied inconsistently", "A dark-surface token set, used only on dark brand sections"],
               ["Responsive", "Missing", "A Responsive variable collection: Mobile, Tablet, Small and Large Desktop"],
               ["Sitecore parity", "Built renderings didn't match the Figma file", "Annotated build specs (field types, image ratios, mobile layout), and QA in Storybook before release"],
@@ -942,7 +940,6 @@
             items: [
               { value: "11 of 161", label: "semantic tokens re-mapped. The other 150 stayed stock shadcn, so upgrades stay cheap" },
               { value: "98", label: "palette values re-tuned to the Sparklight brand, across 9 Tailwind color ramps" },
-              { value: "4", label: "variable collections: Tailwind primitives, Theme, light/dark surface, Responsive" },
             ],
           },
           {
@@ -960,7 +957,7 @@
             rows: [
               ["1. TailwindCSS", "Primitives: color ramps, spacing, type, radius, breakpoints", "Tailwind scale and `--next-*` CSS variables, e.g. `--next-purple-700`"],
               ["2. Theme", "shadcn semantic tokens: `primary`, `secondary`, `foreground`, `ring`…", "`--primary` → utilities like `bg-primary`, `ring-ring`"],
-              ["3. Mode", "Light (default) and Dark surface, aliasing Theme. Dark is applied per section on dark brand backgrounds, not as a site-wide dark mode", "`:root` by default; a section-level theme class re-maps the same tokens [TODO: the class name authors pick in Sitecore]"],
+              ["3. Mode", "Light (default) and Dark surface, aliasing Theme. Dark is applied per section on dark brand backgrounds, not as a site-wide dark mode", "`:root` by default; on a dark section, a theme class re-maps the same tokens, picked by authors in Sitecore"],
               ["4. Responsive", "Frame width and padding: Mobile 393 · Tablet 768 · Small Desktop 1280 · Large Desktop 1440", "Breakpoint prefixes `sm:` `md:` `xl:` `2xl:` and padding utilities, e.g. `px-6` → `px-36`"],
             ],
             caption: "Four collections, each aliasing the one above. A designer switches a frame's mode instead of detaching or redrawing it.",
@@ -1051,7 +1048,7 @@
               },
             ],
             caption:
-              "**Brand colors** are where Sparklight changed both the value and the mapping. **Neutrals** keep shadcn's mappings, apart from the two tweaks marked above; the look comes from the re-tuned grey ramp underneath, so engineers write the classes they already know. **Dark surface isn't a dark mode:** it applies only to sections on a dark brand background, and the same components re-map without a second version.",
+              "**Brand colors** changed both value and mapping. **Neutrals** keep shadcn's mappings, apart from the two tweaks marked above. **Dark surface isn't a dark mode:** it applies only to sections on a dark brand background.",
           },
           { type: "step", id: "typography", num: "02", title: "Typography: Effra on Tailwind's type scale" },
           {
@@ -1064,8 +1061,8 @@
             // From the SDS Typography guidelines; sizes verified against the
             // TailwindCSS collection (stock Tailwind values). Headings are Heavy
             // per the weights table ("page titles, section titles, hero headers").
-            // [TODO: confirm Medium = 500 (font-medium); the guideline table says 600,
-            // the best-practice note says 500]
+            // Medium = 500 (font-medium), confirmed by Bohan 2026-12-07; the
+            // guideline table's 600 is a doc error.
             type: "typeScale",
             label: "Sparklight type scale in Effra",
             family: '"Effra", ui-sans-serif, system-ui, sans-serif',
@@ -1086,28 +1083,19 @@
             caption:
               "Only headings change across breakpoints: the hero steps down from 60 to 36px and feature headings drop one step on mobile and tablet. Body, subtitle and legal sizes hold everywhere. Samples render in Effra where it's installed, otherwise in a fallback sans; Effra's license covers Sparklight's products, not this portfolio.",
           },
-          {
-            type: "cards",
-            items: [
-              { title: "Sentence case", body: "Headers, component titles and buttons use sentence case, with no closing periods. Product names keep their capitals: \"Get Sparklight Internet\"." },
-              { title: "Explicit line heights", body: "Never auto line height. Every size pairs with a line-height token, so text wraps and localizes without overlapping." },
-              { title: "Heavy is for anchors", body: "900 is reserved for page titles and hero headers so the top of the hierarchy reads instantly. Never for body copy or small UI." },
-              { title: "60–80 character lines", body: "Paragraphs cap at roughly 60–80 characters per line to keep long reads comfortable on every device." },
-            ],
-          },
           { type: "step", id: "props", num: "03", title: "Figma components use shadcn's props" },
           {
             type: "prose",
             paragraphs: [
-              "One Button, three views. **Variant** and **Size** are props with the same names in Figma and code. **State** isn't a prop: hover and focus are Tailwind state classes, while loading and disabled are HTML attributes. Icon-only buttons add an aria-label automatically, as the documentation requires. Large was added for heroes.",
+              "One Button, three views. **Variant** and **Size** are props with the same names in Figma and code. **State** isn't a prop: hover and focus are Tailwind state classes, while loading and disabled are HTML attributes. Icon-only buttons add an aria-label automatically, as the documentation requires.",
             ],
           },
           {
             // From the SDS Button documentation. Orange (A/B-test variant) is
             // left out on purpose. Option label = Figma name; value = code prop.
             // Primary → variant="primary" confirmed by Bohan (renamed from shadcn's
-            // stock "default" to match Figma). [TODO: confirm Secondary (purple
-            // outline) → "secondary" vs. shadcn's "outline"]
+            // stock "default" to match Figma). Secondary (purple outline) →
+            // variant="secondary", confirmed by Bohan 2026-12-07.
             type: "propMirror",
             id: "button",
             label: "Button: Figma properties mirrored in shadcn/ui code",
@@ -1268,8 +1256,13 @@
             // section headers not counted). "138" location pages confirmed by
             // Bohan. State count left out: 24 (Bohan) vs 21 chips on the live
             // Communities filter is unresolved.
+            // Outcomes first (top row), scope below. "70%" is Bohan's estimate
+            // from pages the content team finishes per sprint; no exact timing,
+            // so the label says so. Brand card has no metric (Bohan's call).
             type: "stats",
             items: [
+              { value: "70%", label: "less time for authors to assemble a page, with fewer errors. Estimated from pages finished per sprint" },
+              { value: "Stronger", label: "brand presence: new layouts put brand imagery, highlighted headlines and offers up front" },
               { value: "All", label: "of the residential site and buyflow, rebuilt in Sitecore on system components" },
               { value: "45", label: "sitemap pages: plans, mobile, TV, support, about and legal" },
               { value: "138", label: "location pages, one per community, each listing local service areas, offices and plans" },
@@ -1296,7 +1289,7 @@
                 height: 8103,
               },
             ],
-            caption: "The same homepage before and after. The old page mixed one-off headings, buttons and photo frames; the new one is assembled from library components, with one type scale and one button style throughout. The Wi-Fi plans are a **Super Card** section.",
+            caption: "The same homepage before and after. The old page mixed one-off headings, buttons and photo frames; the new one is assembled from library components.",
             hint: "Scroll inside each page to compare.",
           },
           {
@@ -1321,20 +1314,6 @@
                 height: 3856,
                 body: "The plan cards and price lockups from the marketing site, reused in checkout next to a running package summary.",
               },
-            ],
-            caption: "Two more pages from the migration, both built from the same library as the homepage.",
-            hint: "Scroll inside each page to see all of it.",
-          },
-          {
-            type: "cards",
-            level: 3,
-            items: [
-              // Draft 2026-12-07, built only from claims made earlier on the page.
-              // "1.06:1" = dark-surface secondary/accent (zinc/800) on purple/900,
-              // from the token audit; confirm before publishing.
-              { title: "Borrow the vocabulary, not just the parts", body: "Mirroring shadcn's token and prop names meant designers and engineers argued about decisions, not naming. With three designers, that shared language is what let the system pay for itself." },
-              { title: "The author is the real user", body: "Pages are assembled by content authors, not designers. Speccing every field before build, and checking the same switches in Storybook, moved problems to the design review instead of the live site." },
-              { title: "What's next: close the dark-surface gaps", body: "On dark brand sections, the secondary and accent fills sit at 1.06:1 against the background. Next is re-mapping those two tokens so every component holds 3:1 in both modes, without a second version." },
             ],
           },
         ],
