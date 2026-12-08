@@ -699,7 +699,6 @@
       { label: "Platform", value: "sparklight.com website and buyflow" },
       { label: "My contributions", value: "Audit, token architecture, Sparklight theme, responsive modes, components, Sitecore specs" },
     ],
-    links: [{ label: "sparklight.com", href: "https://www.sparklight.com/" }],
     // Cover composed by Bohan in Figma from real SDS components and exported
     // as artwork (no Figma UI). 3600×2250 WebP = the 16:10 card/hero frame.
     // (The HTML heroSpecimen renderer in JS/projects.js is still available.)
@@ -721,6 +720,93 @@
         "The entire residential site and buyflow now run in Sitecore on the system: 45 sitemap pages plus 138 location pages. The brand lives in 98 palette values and 11 of 161 semantic tokens, so Figma and code share one vocabulary and shadcn upgrades stay cheap.",
     },
     sections: [
+      /* Library ─ unnumbered, right after the overview so a recruiter sees the
+         scope first. Component list and grouping confirmed by Bohan 2026-12-06.
+         Images: one 16:10 artwork per family, composed from real components
+         (no Figma UI), like the cover. */
+      {
+        id: "library",
+        nav: "Library",
+        unnumbered: true,
+        title: "What's in the library",
+        blocks: [
+          {
+            // Loop cut by Bohan (2026-12-07), 0:45, 3.8 MB. Poster = frame at
+            // 0:30 (desktop + mobile, Breakpoint menu open), also the still for
+            // reduced motion. Placed first: shows how the Figma library is set up.
+            type: "video",
+            loop: true,
+            src: "assets/sparklight/drag-and-drop-demo_v2.mp4",
+            poster: "assets/sparklight/drag-and-drop-loop-poster.jpg",
+            width: 1910,
+            height: 1000,
+            label: "Screen recording: building a page in Figma from library components, desktop and mobile",
+            caption: "How the library works in Figma: drag a component into the frame, then set it through its properties instead of editing layers, and switch its breakpoint for mobile. It's the same pick-and-configure flow authors use in Sitecore.",
+          },
+          {
+            type: "library",
+            summary: "**{total} custom components** for the site and buyflow, built where stock shadcn/ui fell short.",
+            // Scrolling strip of curated examples (the strongest first: most
+            // readers only see the first three). Each image: 16:10, export
+            // 1600×1000 WebP, component on the same plain background.
+            // file: in assets/sparklight/; desktop frame left, mobile right.
+            // Not in the strip yet (no image): CTA section with background
+            // image, Feature section with video and script.
+            slides: [
+              { name: "Hero with background and foreground image", family: "Hero", note: "Content left, right or center", file: "Hero-with-background-and-foreground-image.webp", w: 3236, h: 2022, alt: "Hero with background and foreground image: eyebrow, title, body, price lockup, two buttons and offer terms over a background image, shown at desktop and mobile widths" },
+              { name: "Super Card", family: "Conversion", note: "Interactive demo in 03", href: "#sitecore", file: "Supercard.webp", w: 3236, h: 2022, alt: "Super Card section: a centered header over three plan cards with image, eyebrow, plan name, features, price and Shop now button, one flagged Most popular, at desktop and mobile widths" },
+              { name: "Price lockup", family: "Conversion", note: "Regular price, savings and terms", file: "Price-lockup.webp", w: 1860, h: 1163, alt: "Two price lockups, large and compact, each with plan name, price, term, struck-through regular price, savings badge and perks, beside the component's property panel" },
+              { name: "Hero section", family: "Hero", note: "Image left, right or center", file: "Hero-Section.webp", w: 3236, h: 2022, alt: "Hero section with text and price lockup on the left and an image on the right, stacking text above the image on mobile" },
+              { name: "Container hero", family: "Hero", note: "Foreground image can turn off on mobile", file: "Container-Hero.webp", w: 3236, h: 2022, alt: "Container hero: the hero content inside a rounded container with a background image, and the mobile version stacked" },
+              { name: "Carousel feature section", family: "Content", note: "Foreground and background image, or foreground only", file: "Carousel-feature-section.webp", w: 3236, h: 2022, alt: "Carousel feature section: a centered header over offer slides with price and buttons, page dots and arrow controls, at desktop and mobile widths" },
+              { name: "Dynamic bento grid", family: "Content", file: "dynamic-bento-grid-1.webp", w: 3236, h: 2022, alt: "Bento grid section with one tall and two short feature blocks, beside the property panel set to three blocks" },
+              { name: "Hero with serviceability bar", family: "Hero", note: "Address check with suggestions and errors", file: "Hero-with-serviceability-bar.webp", w: 3342, h: 2088, alt: "Hero with an address bar and Check availability button, plus the bar's states: empty, filled, address suggestions and error, in wide and compact versions" },
+            ].map(({ file, w, h, alt, ...sl }) => ({ ...sl, image: { src: `assets/sparklight/${file}`, width: w, height: h, alt, zoom: true } })),
+            // Full inventory, shown under "See all" (the total is counted here).
+            families: [
+              {
+                title: "Heroes",
+                items: [
+                  { name: "Hero with background and foreground image", note: "Content left, right or center · mobile: content on top or bottom" },
+                  { name: "Hero section", note: "Image left, right or center" },
+                  { name: "Container hero", note: "Content left, right or center · mobile: foreground image can turn off to center the text" },
+                  { name: "Secondary hero" },
+                  { name: "Article hero" },
+                  { name: "Div hero" },
+                  { name: "Blog hero" },
+                  { name: "Hero with serviceability bar" },
+                  { name: "Hero with iframe" },
+                ],
+              },
+              {
+                title: "Content sections",
+                items: [
+                  { name: "Carousel feature section", note: "Foreground and background image, or foreground only" },
+                  { name: "Dynamic bento grid" },
+                  { name: "CTA section with image" },
+                  { name: "CTA section with background image" },
+                  { name: "Feature section with video and script" },
+                  { name: "Data table" },
+                ],
+              },
+              {
+                title: "Conversion",
+                items: [
+                  { name: "Price lockup", note: "Adds regular price, savings and terms · before/after in 01" },
+                  { name: "Super Card", note: "Interactive demo in 03", href: "#sitecore" },
+                  { name: "Serviceability modal" },
+                  { name: "Announcement countdown timer" },
+                ],
+              },
+            ],
+            stock: {
+              label: "Built on shadcn/ui",
+              items: ["Accordion", "Alert", "Button", "Dropdown menu", "Input", "Pagination", "Switch", "Tabs", "Feature section", "and more"],
+            },
+          },
+        ],
+      },
+
       /* 1 ─ The inheritance & audit */
       {
         id: "inheritance",
@@ -1190,21 +1276,65 @@
             ],
           },
           {
+            // Full-page captures by Bohan: the agency-era homepage (v2, before
+            // the system) and today's sparklight.com homepage built from it.
             type: "grid",
-            layout: "screens",
+            layout: "pages",
             figures: [
-              { title: "Communities we serve", src: null, alt: "", placeholder: "[TODO: live Communities page with the state filter · 3:2, export 2000×1333]", body: "[TODO: which modules come from the system, e.g. the state filter chips and location lists]" },
-              { title: "[TODO: buyflow step]", src: null, alt: "", placeholder: "[TODO: live buyflow screen · 3:2, export 2000×1333]", body: "[TODO: which modules come from the system]" },
+              {
+                title: "Before · agency-era homepage",
+                src: "assets/sparklight/before-home.webp",
+                alt: "The old sparklight.com homepage: an 'always connected' hero with a laptop, an address form, Work, Play and Stream photo tiles, a call bar, alternating image and text sections, circular photo frames, a US coverage map, testimonials and a Business promo.",
+                width: 1920,
+                height: 8929,
+              },
+              {
+                title: "After · built from the system",
+                src: "assets/sparklight/after-home.webp",
+                alt: "Today's sparklight.com homepage: a holiday hero with a $24.95 price lockup, an image and text section for Sparklight Mobile, Wi-Fi plan cards with a Most popular flag, two account and store cards, a TechAssist section, a Contact Sparklight band, a Business section, footnotes and the footer.",
+                width: 2214,
+                height: 8103,
+              },
             ],
-            caption: "Migrated Sitecore pages in production.",
+            caption: "The same homepage before and after. The old page mixed one-off headings, buttons and photo frames; the new one is assembled from library components, with one type scale and one button style throughout. The Wi-Fi plans are a **Super Card** section.",
+            hint: "Scroll inside each page to compare.",
+          },
+          {
+            // Full-page captures by Bohan (2026-12-07): one of the 138 location
+            // pages and the buyflow's package step, both built on the system.
+            type: "grid",
+            layout: "pages",
+            figures: [
+              {
+                title: "Location page · Anniston, AL",
+                src: "assets/sparklight/after-location.webp",
+                alt: "Sparklight's Anniston, Alabama location page: a local hero with Shop now and View store details buttons, a speed claim banner, the nearest store with hours and a map, a latest deals carousel, local plan cards with feature lists, service cards for internet, mobile and TV, customer quotes, footnotes and the footer.",
+                width: 1920,
+                height: 5966,
+                body: "One template, 138 pages: store details, local plans and deals change per community.",
+              },
+              {
+                title: "Buyflow · Build your package",
+                src: "assets/sparklight/after-buyflow.webp",
+                alt: "The buyflow's Build your package step: internet plan cards with feature lists and price lockups, an equipment card with a quantity stepper, add-on and tech support cards, and a Your Package summary with monthly charges, the total due today and a Continue checkout button.",
+                width: 1920,
+                height: 3856,
+                body: "The plan cards and price lockups from the marketing site, reused in checkout next to a running package summary.",
+              },
+            ],
+            caption: "Two more pages from the migration, both built from the same library as the homepage.",
+            hint: "Scroll inside each page to see all of it.",
           },
           {
             type: "cards",
             level: 3,
             items: [
-              { title: "[TODO: takeaway 1]", body: "[TODO]" },
-              { title: "[TODO: takeaway 2]", body: "[TODO]" },
-              { title: "[TODO: what's next, e.g. close the two small-text contrast gaps]", body: "[TODO]" },
+              // Draft 2026-12-07, built only from claims made earlier on the page.
+              // "1.06:1" = dark-surface secondary/accent (zinc/800) on purple/900,
+              // from the token audit; confirm before publishing.
+              { title: "Borrow the vocabulary, not just the parts", body: "Mirroring shadcn's token and prop names meant designers and engineers argued about decisions, not naming. With three designers, that shared language is what let the system pay for itself." },
+              { title: "The author is the real user", body: "Pages are assembled by content authors, not designers. Speccing every field before build, and checking the same switches in Storybook, moved problems to the design review instead of the live site." },
+              { title: "What's next: close the dark-surface gaps", body: "On dark brand sections, the secondary and accent fills sit at 1.06:1 against the background. Next is re-mapping those two tokens so every component holds 3:1 in both modes, without a second version." },
             ],
           },
         ],

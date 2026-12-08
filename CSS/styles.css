@@ -528,6 +528,79 @@ a { color: inherit; }
   .pf-tldr__icon { margin-bottom: var(--space-2); }
 }
 
+/* Library: component inventory right after the overview.
+   A native horizontal scroll strip with snap; the next slide always peeks
+   in so it reads as scrollable. Phone: ~1.2 slides, swipe. 640px+: ~2.2
+   slides. 1024px+: ~3.1 slides. Arrow buttons show from 640px. */
+.lib__summary { max-width: var(--measure); font-size: var(--fluid-body); line-height: 1.55; }
+.lib-strip__head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-5); margin-bottom: var(--space-6); }
+.lib-strip__track {
+  display: flex; gap: var(--space-4);
+  margin: 0; padding: 0 0 var(--space-2); list-style: none;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.lib-strip__track::-webkit-scrollbar { display: none; }
+.lib-strip__track:focus-visible { outline: var(--focus-ring) solid var(--ink); outline-offset: 4px; }
+.lib-slide { flex: 0 0 82%; min-width: 0; scroll-snap-align: start; }
+.lib-slide:last-child { scroll-snap-align: end; }
+.lib-slide .pf-figure__frame { border: var(--hairline-width) solid var(--hairline); border-radius: var(--radius-md); }
+.lib-slide__family { margin-top: var(--space-3); color: var(--ink-muted); }
+.lib-slide__name { margin-top: var(--space-1); font-size: var(--fluid-card-title); line-height: 1.3; font-weight: 600; }
+.lib-slide__name .text-link { display: inline-flex; align-items: center; min-height: var(--tap-target); margin-block: calc((var(--tap-target) - 1.3em) / -2); }
+.lib-slide__note { margin-top: var(--space-1); font-size: var(--text-meta); line-height: 1.45; color: var(--ink-muted); }
+
+.lib-strip__nav { display: none; flex: none; gap: var(--space-2); }
+.lib-strip__btn {
+  appearance: none; cursor: pointer;
+  width: var(--tap-target); height: var(--tap-target);
+  background: var(--surface); color: var(--ink);
+  border: var(--hairline-width) solid var(--hairline-strong); border-radius: 9999px;
+  font: 500 1.125rem/1 var(--font-sans);
+  transition: border-color var(--transition-base), background-color var(--transition-base);
+}
+.lib-strip__btn:hover:not(:disabled) { border-color: var(--ink); }
+.lib-strip__btn:disabled { cursor: default; color: var(--hairline-strong); border-color: var(--hairline); }
+
+/* See all: native disclosure, no JS. */
+.lib-all { margin-top: var(--space-4); }
+.lib-all .text-link { display: inline-flex; align-items: center; min-height: var(--tap-target); margin-block: calc((var(--tap-target) - 1.45em) / -2); }
+.lib-all > summary {
+  display: inline-flex; align-items: center; min-height: var(--tap-target);
+  cursor: pointer; font-weight: 500; text-decoration: underline; text-underline-offset: 3px;
+}
+.lib-all > summary::marker, .lib-all > summary::-webkit-details-marker { display: none; content: ""; }
+.lib-all > summary::after { content: "+"; margin-left: var(--space-2); text-decoration: none; display: inline-block; }
+.lib-all[open] > summary::after { content: "−"; }
+.lib-all__grid { display: grid; gap: var(--space-5); margin-top: var(--space-3); padding-top: var(--space-4); border-top: var(--hairline-width) solid var(--hairline); }
+.lib-all__title { display: flex; align-items: baseline; gap: var(--space-2); font-size: 1rem; font-weight: 600; }
+.lib-all__count { font-size: var(--text-meta); font-weight: 500; color: var(--ink-muted); }
+.lib-all ul { display: grid; gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0 0 0 1.1em; list-style: disc outside; font-size: var(--text-meta); line-height: 1.45; }
+.lib-all li { padding-left: 0.2em; }
+.lib-all li::marker { color: var(--ink-muted); }
+.lib-all__note { display: block; color: var(--ink-muted); }
+
+.lib__stock {
+  display: grid; gap: var(--space-1);
+  margin-top: var(--space-5); padding-top: var(--space-4);
+  border-top: var(--hairline-width) solid var(--hairline);
+  font-size: var(--text-meta); line-height: 1.6; color: var(--ink-muted);
+}
+.lib__stock .label { color: var(--ink); }
+@media (min-width: 640px) {
+  .lib-slide { flex-basis: 46%; }
+  .lib-strip__nav { display: flex; }
+  .lib__stock { grid-template-columns: max-content 1fr; column-gap: var(--space-4); align-items: baseline; }
+}
+@media (min-width: 768px) {
+  .lib-all__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .lib-strip__track { gap: var(--space-5); }
+  /* Two slides plus a sliver of the third, so the thumbnails stay readable. */
+  .lib-slide { flex-basis: calc((100% - var(--space-5)) / 2.1); }
+}
+
 /* Narrative sections */
 .case-section { padding-top: var(--space-9); scroll-margin-top: calc(var(--nav-height) + var(--section-nav-height)); }
 .case-section__num { display: block; margin-bottom: var(--space-2); }
@@ -545,6 +618,17 @@ a { color: inherit; }
 .pf-figure__frame--auto { aspect-ratio: auto; background: var(--surface); }
 .pf-figure__frame--auto img { height: auto; }
 .pf-figure__frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cs-video video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--ink); }
+.cs-video .pf-figure__frame { position: relative; }
+.cs-video__toggle {
+  position: absolute; right: var(--space-2); bottom: var(--space-2);
+  min-width: var(--tap-target); min-height: var(--tap-target); padding: 0 var(--space-3);
+  border: 0; border-radius: 999px; background: rgb(17 17 17 / 0.82); color: #fff;
+  font: inherit; font-size: var(--text-meta); font-weight: 600; cursor: pointer;
+  transition: background-color 180ms ease-out;
+}
+.cs-video__toggle:hover { background: var(--ink); }
+.cs-video__toggle:focus-visible { outline: 2px solid #fff; outline-offset: -4px; box-shadow: 0 0 0 2px var(--ink); }
 img.is-top { object-position: top; }
 .pf-marker {
   position: absolute; transform: translate(-50%, -50%);
@@ -1576,6 +1660,21 @@ html.has-lightbox { overflow: hidden; }
 }
 .sc__legend li { display: flex; gap: var(--space-2); counter-increment: sc; }
 .sc__legend li::before { content: counter(sc); margin-top: 1px; }
+
+/* Pages grid: two full-length page captures side by side (before/after).
+   Phone: stacked windows showing the top of each page; tap to enlarge.
+   768px+: two columns. Desktop with a mouse: each window scrolls inside
+   (the .device-scroll query, kept in sync with DEVICE_SCROLL_QUERY). */
+.cs-grid--pages .cs-grid__items { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+.cs-grid--pages .cs-grid__items > * { grid-column: auto; grid-row: auto; aspect-ratio: auto; }
+.cs-page { aspect-ratio: 4 / 5; border: var(--hairline-width) solid var(--hairline); }
+.cs-page .pf-zoom { display: block; width: 100%; height: 100%; }
+@media (min-width: 768px) {
+  .cs-grid--pages .cs-grid__items { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .cs-page .device-scroll img { height: auto; object-fit: fill; }
+}
 
 /* Compare grid: before/after of different heights. Phone: stacked.
    768px+: two columns; the shorter "before" stays pinned under the sticky

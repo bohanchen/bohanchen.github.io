@@ -190,15 +190,44 @@
     // ratio: "4/3" or "auto" (keep the image's own shape, e.g. wide diagrams); default 16:10.
     figure: (b, base) => figure(base, b, { ratio: b.ratio }),
 
+    // Screen recording. Nothing downloads until needed (preload="none"); the
+    // poster holds the frame's shape meanwhile. muted + playsinline keep iOS
+    // from going full screen.
+    //   loop: false -> click to play, with the browser's controls.
+    //   loop: true  -> a silent loop that plays while on screen (setupLoopVideos)
+    //                  with one Pause/Play button; reduced motion = poster only.
+    video: (b, base) => {
+      if (!b.src) return figure(base, { placeholder: b.placeholder, caption: b.caption }, { ratio: "16/10" });
+      const r = frameRatio(`${b.width}/${b.height}`);
+      const poster = b.poster ? ` poster="${esc(asset(base, b.poster))}"` : "";
+      const mode = b.loop ? " loop data-loop-video" : " controls";
+      const toggle = b.loop ? `<button type="button" class="cs-video__toggle">Play</button>` : "";
+      return `
+      <figure class="pf-figure cs-video">
+        <div class="pf-figure__frame${r.cls}"${r.style}>
+          <video${mode} muted playsinline preload="none"${poster} width="${Number(b.width)}" height="${Number(b.height)}" aria-label="${esc(b.label)}">
+            <source src="${esc(asset(base, b.src))}" type="video/mp4" />
+          </video>
+          ${toggle}
+        </div>
+        ${b.caption ? `<figcaption class="pf-figure__caption">${rich(b.caption)}</figcaption>` : ""}
+      </figure>`;
+    },
+
     grid: (b, base) => `
       <figure class="cs-grid${b.layout ? ` cs-grid--${esc(b.layout)}` : ""}">
         ${b.badge ? `<p class="cs-badge">${esc(b.badge)}</p>` : ""}
         <div class="cs-grid__items">
           ${b.figures
             .map((f) => {
+              // "pages": full-length page captures in a fixed window. A still,
+              // top-cropped image by default; scrolls inside on desktop with a
+              // mouse (same .device-scroll behaviour and query as the mockups).
               const frame =
                 b.layout === "phones"
                   ? devicePhone(base, f, { interactive: true, label: `${f.title || "Mobile"} screen, scrollable` })
+                  : b.layout === "pages"
+                  ? `<div class="pf-figure__frame cs-page"><div class="device-scroll" data-scroll-label="${esc(f.title || "Page")}, scrollable">${media(base, { ...f, fit: "top", zoom: true }, "[TODO: add page capture]")}</div></div>`
                   : (() => {
                       // Per-figure ratio (e.g. "4/3") overrides the layout's default shape.
                       const r = frameRatio(f.ratio);
@@ -210,7 +239,7 @@
             })
             .join("")}
         </div>
-        ${b.caption ? `<figcaption class="pf-figure__caption">${rich(b.caption)}</figcaption>` : ""}
+        ${b.caption ? `<figcaption class="pf-figure__caption">${rich(b.caption)}${b.hint ? ` <span class="device-pair__hint">${esc(b.hint)}</span>` : ""}</figcaption>` : ""}
       </figure>`,
 
     stats: (b) => `
@@ -652,6 +681,48 @@
     },
 
     note: (b) => `<p class="cs-note">${rich(b.text)}</p>`,
+
+    // Library: the component inventory at a glance.
+    //  - A scrolling strip of curated examples (native scroll + snap, the next
+    //    slide peeks in; arrow buttons on wider screens, setupLibStrip). No
+    //    autoplay. Slides: 16:10 image, family label, name, optional note/link.
+    //  - "See all N" (<details>) lists every custom component by family.
+    //  - Stock shadcn/ui components as one plain line.
+    // The custom total is counted from families.
+    library: (b, base) => {
+      const total = b.families.reduce((n, f) => n + f.items.length, 0);
+      const name = (it) => (it.href ? `<a class="text-link" href="${esc(it.href)}">${esc(it.name)}</a>` : esc(it.name));
+      const slide = (sl) => `
+          <li class="lib-slide">
+            <div class="pf-figure__frame pf-figure__frame--ratio" style="--ratio: 16 / 10">${media(base, sl.image, "[TODO: add component image]")}</div>
+            <p class="lib-slide__family label">${esc(sl.family)}</p>
+            <h3 class="lib-slide__name">${name(sl)}</h3>
+            ${sl.note ? `<p class="lib-slide__note">${esc(sl.note)}</p>` : ""}
+          </li>`;
+      const fam = (f) => `
+            <div class="lib-all__fam">
+              <h4 class="lib-all__title">${esc(f.title)} <span class="lib-all__count">${f.items.length}</span></h4>
+              <ul>${f.items.map((it) => `<li>${name(it)}${it.note ? `<span class="lib-all__note">${esc(it.note)}</span>` : ""}</li>`).join("")}</ul>
+            </div>`;
+      return `
+      <div class="lib">
+        <div class="lib-strip">
+          <div class="lib-strip__head">
+            <p class="lib__summary">${rich(b.summary.replace("{total}", String(total)))}</p>
+            <div class="lib-strip__nav">
+              <button type="button" class="lib-strip__btn" data-dir="-1" aria-label="Previous components">←</button>
+              <button type="button" class="lib-strip__btn" data-dir="1" aria-label="Next components">→</button>
+            </div>
+          </div>
+          <ul class="lib-strip__track" tabindex="0" aria-label="Custom component examples, scrollable">${(b.slides || []).map(slide).join("")}</ul>
+          <details class="lib-all">
+            <summary>See all ${total} custom components</summary>
+            <div class="lib-all__grid">${b.families.map(fam).join("")}</div>
+          </details>
+        </div>
+        ${b.stock ? `<p class="lib__stock"><span class="label">${esc(b.stock.label)}</span><span>${b.stock.items.map(esc).join(" · ")}</span></p>` : ""}
+      </div>`;
+    },
   };
 
   function renderBlock(b, base) {
@@ -742,11 +813,13 @@
       </section>`
       : "";
 
+    // Sections with unnumbered: true (e.g. the Library) skip the 01–04 count.
+    let num = 0;
     const body = sections
       .map(
-        (s, i) => `
-        <section class="case-section" id="${esc(s.id)}" aria-labelledby="${esc(s.id)}-title">
-          <span class="case-section__num label">${String(i + 1).padStart(2, "0")}</span>
+        (s) => `
+        <section class="case-section${s.unnumbered ? " case-section--unnumbered" : ""}" id="${esc(s.id)}" aria-labelledby="${esc(s.id)}-title">
+          ${s.unnumbered ? "" : `<span class="case-section__num label">${String(++num).padStart(2, "0")}</span>`}
           <h2 class="heading" id="${esc(s.id)}-title">${esc(s.title)}</h2>
           <div class="cs-blocks">${(s.blocks || []).map((b) => renderBlock(b, base)).join("")}</div>
         </section>`
@@ -790,6 +863,8 @@
     setupTokenFlow(root);
     setupPropMirror(root);
     setupSuperCard(root);
+    setupLibStrip(root);
+    setupLoopVideos(root);
     setupLightbox(root);
     setupDeviceScroll(root);
   }
@@ -839,6 +914,61 @@
           buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
         })
       );
+    });
+  }
+
+  /* ---------- Loop videos: play while on screen, one Pause/Play button ---------- */
+  // Plays only while at least a quarter of it is visible, so it never runs
+  // (or downloads) off screen. Pausing by hand sticks until the reader presses
+  // Play again. With reduced motion it never starts on its own: the poster
+  // shows and the button lets the reader opt in.
+  function setupLoopVideos(root) {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    root.querySelectorAll("video[data-loop-video]").forEach((video) => {
+      const btn = video.parentElement.querySelector(".cs-video__toggle");
+      let heldByUser = reduce;
+      const label = () => (btn.textContent = video.paused ? "Play" : "Pause");
+      video.addEventListener("play", label);
+      video.addEventListener("pause", label);
+      btn.addEventListener("click", () => {
+        heldByUser = !video.paused;
+        if (video.paused) video.play().catch(label);
+        else video.pause();
+      });
+      new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting && !heldByUser) video.play().catch(label);
+          else if (!entry.isIntersecting) video.pause();
+        },
+        { threshold: 0.25 }
+      ).observe(video);
+    });
+  }
+
+  /* ---------- Library strip: arrow buttons scroll by one view; ends disable ---------- */
+  function setupLibStrip(root) {
+    root.querySelectorAll(".lib-strip").forEach((strip) => {
+      const track = strip.querySelector(".lib-strip__track");
+      const [prev, next] = strip.querySelectorAll(".lib-strip__btn");
+      if (!track || !prev || !next) return;
+      const smooth = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+      const step = () => {
+        const first = track.querySelector(".lib-slide");
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        const w = first ? first.offsetWidth + gap : track.clientWidth;
+        return Math.max(w, Math.floor(track.clientWidth / w) * w);
+      };
+      const update = () => {
+        const max = track.scrollWidth - track.clientWidth - 2;
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft >= max;
+      };
+      [prev, next].forEach((btn) =>
+        btn.addEventListener("click", () => track.scrollBy({ left: Number(btn.dataset.dir) * step(), behavior: smooth() }))
+      );
+      track.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      update();
     });
   }
 
