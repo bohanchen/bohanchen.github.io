@@ -7,3 +7,8 @@
 # Source exports from the design canvas (10 MB). The site uses optimized
 # copies in assets/ibm/; keep the originals locally, don't publish them.
 assets/ibm/V2/
+
+# Gamsio handoff from the design canvas (source files, notes, prompt; ~9 MB).
+# The site uses optimized copies in assets/gamsio/ and gamsio/prototype/assets/.
+assets/gamsio/gamsio-handoff/
+assets/gamsio/gamsio-handoff.zip
