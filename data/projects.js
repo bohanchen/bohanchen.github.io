@@ -958,6 +958,7 @@
             items: [
               { id: "variables", label: "Variables → utilities" },
               { id: "typography", label: "Type → Tailwind scale" },
+              { id: "spacing", label: "Sections → spacing" },
               { id: "props", label: "Props → shadcn" },
             ],
           },
@@ -1094,7 +1095,45 @@
             caption:
               "Only headings change across breakpoints: the hero steps down from 60 to 36px and feature headings drop one step on mobile and tablet. Body, subtitle and legal sizes hold everywhere. Samples render in Effra where it's installed, otherwise in a fallback sans; Effra's license covers Sparklight's products, not this portfolio.",
           },
-          { type: "step", id: "props", num: "03", title: "Figma components use shadcn's props" },
+          { type: "step", id: "spacing", num: "03", title: "Spacing: every component sits in a Section" },
+          {
+            type: "prose",
+            paragraphs: [
+              "Every component goes inside a **Section**, and the component fills the Section's slot. The Section holds the spacing from the Responsive collection: 144px left and right on a 1440 desktop, so content stays 1152px wide and lines up from one section to the next. On mobile it's 24px.",
+              "Top and bottom padding is 64px on desktop and 48px on mobile. Designers drop Sections into an auto-layout frame with gap and padding set to 0, and the space between any two sections comes out at **128px on desktop and 96px on mobile** without measuring.",
+            ],
+          },
+          {
+            // Values from Bohan (2026-12-11), matching the Responsive collection:
+            // px-6 = 24px on mobile, px-36 = 144px on Large Desktop. Content
+            // width 1152 = 3 × 368 cards + 2 × 24 gaps. Slot heights are
+            // illustrative only.
+            type: "spacing",
+            label: "Section spacing on desktop and mobile",
+            frames: [
+              { title: "Desktop · 1440", width: 1440, side: 144, block: 64, slot: 260, sections: ["Hero", "Super Card"] },
+              { title: "Mobile · 393", width: 393, side: 24, block: 48, slot: 220, sections: ["Hero", "Super Card"] },
+            ],
+            caption:
+              "Spacing lives on the Section, not on each component, so making the site tighter or airier is one change to the variables, and every component picks it up.",
+          },
+          {
+            type: "prose",
+            paragraphs: [
+              "Inside each component, spacing follows shadcn as-is: Tailwind's 4px scale (`gap-2` is 8px, `p-4` is 16px) and flex layouts instead of a 12-column grid. Figma's auto layout works the same way, so a component's frame translates straight into flex and gap in code.",
+            ],
+          },
+          {
+            // Stock Tailwind spacing (base 4px). px is computed from the step.
+            // Notes tie the Section values above to the same scale.
+            type: "spacingScale",
+            label: "Tailwind spacing scale used inside components",
+            base: 4,
+            steps: [1, 2, 3, 4, 6, 8, 12, 16],
+            notes: { 6: "Section side padding, mobile", 12: "Section top and bottom, mobile", 16: "Section top and bottom, desktop" },
+            caption: "Stock Tailwind steps, as shadcn uses them. The Section paddings sit on the same scale; desktop side padding is step 36, or 144px.",
+          },
+          { type: "step", id: "props", num: "04", title: "Figma components use shadcn's props" },
           {
             type: "prose",
             paragraphs: [
@@ -1285,26 +1324,25 @@
             // sparklight.com homepage built from the system. The old page used
             // no design system: the agency's system never reached production
             // (confirmed by Bohan 2026-12-07), hence "no design system".
-            type: "grid",
-            layout: "pages",
-            figures: [
-              {
-                title: "Before · no design system",
-                src: "assets/sparklight/before-home.webp",
-                alt: "The old sparklight.com homepage: an 'always connected' hero with a laptop, an address form, Work, Play and Stream photo tiles, a call bar, alternating image and text sections, circular photo frames, a US coverage map, testimonials and a Business promo.",
-                width: 1920,
-                height: 8929,
-              },
-              {
-                title: "After · built from the system",
-                src: "assets/sparklight/after-home.webp",
-                alt: "Today's sparklight.com homepage: a holiday hero with a $24.95 price lockup, an image and text section for Sparklight Mobile, Wi-Fi plan cards with a Most popular flag, two account and store cards, a TechAssist section, a Contact Sparklight band, a Business section, footnotes and the footer.",
-                width: 2214,
-                height: 8103,
-              },
-            ],
-            caption: "The same homepage before and after. The old page mixed one-off headings, buttons and photo frames; the new one is assembled from library components.",
-            hint: "Scroll inside each page to compare.",
+            // Before/after slider (2026-12-11, replaces the side-by-side pair).
+            type: "compare",
+            label: "Sparklight homepage before and after",
+            before: {
+              title: "Before · no design system",
+              src: "assets/sparklight/before-home.webp",
+              alt: "The old sparklight.com homepage: an 'always connected' hero with a laptop, an address form, Work, Play and Stream photo tiles, a call bar, alternating image and text sections, circular photo frames, a US coverage map, testimonials and a Business promo.",
+              width: 1920,
+              height: 8929,
+            },
+            after: {
+              title: "After · built from the system",
+              src: "assets/sparklight/after-home.webp",
+              alt: "Today's sparklight.com homepage: a holiday hero with a $24.95 price lockup, an image and text section for Sparklight Mobile, Wi-Fi plan cards with a Most popular flag, two account and store cards, a TechAssist section, a Contact Sparklight band, a Business section, footnotes and the footer.",
+              width: 2214,
+              height: 8103,
+            },
+            caption: "The same homepage before and after. The old page mixed one-off headings, buttons and photo frames; the new one is assembled from library components. Drag the handle to compare.",
+            hint: "Scroll inside to see the full page.",
           },
           {
             // Full-page captures by Bohan (2026-12-07): one of the 138 location

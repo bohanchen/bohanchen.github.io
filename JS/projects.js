@@ -130,6 +130,19 @@
         </figure>`;
   }
 
+  // Spacing specs: the text list under each spacing frame, as [label, value]
+  // pairs, e.g. ["Side padding", "144px"]. fr = { width, side, block, ... }
+  // in design px. Derived values (content width, space between sections)
+  // are computed here so they can never drift from the inputs.
+  function spacingSpecs(fr) {
+    return [
+      ["Side padding", `${fr.side}px`],
+      ["Content width", `${fr.width - 2 * fr.side}px`],
+      ["Top and bottom padding", `${fr.block}px`],
+      ["Between sections", `${2 * fr.block}px`],
+    ];
+  }
+
   // Frame ratio: "4/3", "auto" (image keeps its own shape) or any "W/H", e.g.
   // "16/9" for a placeholder whose final export size is already known.
   function frameRatio(ratio) {
@@ -241,6 +254,32 @@
         </div>
         ${b.caption ? `<figcaption class="pf-figure__caption">${rich(b.caption)}${b.hint ? ` <span class="device-pair__hint">${esc(b.hint)}</span>` : ""}</figcaption>` : ""}
       </figure>`,
+
+    // Before/after slider: both full-page captures stacked in one window, the
+    // "after" clipped at the divider (--pos). Drag the handle (pointer) or use
+    // the range input (keyboard, screen readers); setupCompareSliders wires
+    // both. The window scrolls inside on desktop with a mouse (.device-scroll);
+    // elsewhere it shows the top of both pages.
+    compare: (b, base) => {
+      const img = (f, cls) =>
+        `<img class="${cls}" src="${esc(asset(base, f.src))}" alt="${esc(f.alt || "")}" width="${+f.width}" height="${+f.height}" loading="lazy" decoding="async" />`;
+      return `
+      <figure class="cmp">
+        <div class="cmp__frame" style="--pos: 50%">
+          <div class="device-scroll cmp__scroll" data-scroll-label="${esc(b.label || "Before and after pages")}, scrollable">
+            <div class="cmp__stack">
+              ${img(b.before, "cmp__img")}
+              <div class="cmp__after">${img(b.after, "cmp__img")}</div>
+            </div>
+          </div>
+          <span class="cmp__tag cmp__tag--before label" aria-hidden="true"><span class="cmp__tagShort">Before</span><span class="cmp__tagLong">${esc(b.before.title || "Before")}</span></span>
+          <span class="cmp__tag cmp__tag--after label" aria-hidden="true"><span class="cmp__tagShort">After</span><span class="cmp__tagLong">${esc(b.after.title || "After")}</span></span>
+          <input class="cmp__range" type="range" min="0" max="100" value="50" step="1" aria-label="${esc(b.rangeLabel || "Reveal more of the before or after page")}" aria-valuetext="50% after" />
+          <div class="cmp__line" aria-hidden="true"><span class="cmp__handle"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+        </div>
+        ${b.caption ? `<figcaption class="pf-figure__caption">${rich(b.caption)}${b.hint ? ` <span class="device-pair__hint">${esc(b.hint)}</span>` : ""}</figcaption>` : ""}
+      </figure>`;
+    },
 
     stats: (b) => `
       <ul class="cs-stats" data-count="${b.items.length}">
@@ -698,6 +737,53 @@
       </figure>`;
     },
 
+    // Section spacing, drawn to scale: each frame stacks Sections whose
+    // padding bands (side, block) and slot height are in design px, scaled
+    // by the frame's width in CSS (--u). The seam label shows the two block
+    // paddings adding up. Specs below repeat the numbers as text.
+    spacing: (b) => {
+      const frame = (fr) => {
+        const specs = spacingSpecs(fr);
+        return `<div class="sp__frame" style="--w:${+fr.width};--side:${+fr.side};--block:${+fr.block};--slot:${+fr.slot}">
+          <p class="sp__title label">${esc(fr.title)}</p>
+          <div class="sp__canvas" aria-hidden="true">
+            ${fr.sections
+              .map(
+                (name, i) => `<div class="sp__section">
+                  ${i === 0 ? `<span class="sp__top">${+fr.block}</span>` : `<span class="sp__seam">${+fr.block} + ${+fr.block} = ${2 * fr.block}</span>`}
+                  <div class="sp__slot"><span class="sp__slotName">${esc(name)}</span><span class="sp__slotNote">component slot</span></div>
+                </div>`
+              )
+              .join("")}
+          </div>
+          <dl class="sp__specs">${specs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+        </div>`;
+      };
+      return `<figure class="sp" aria-label="${esc(b.label || "Section spacing")}">
+        <div class="sp__frames">${b.frames.map(frame).join("")}</div>
+        ${b.caption ? `<figcaption class="pf-figure__caption">${rich(b.caption)}</figcaption>` : ""}
+      </figure>`;
+    },
+
+    // Spacing scale (Carbon-style, compact): step, px (base × step) and a
+    // square drawn at true size. Optional notes mark where a step is used.
+    spacingScale: (b) => `
+      <figure class="ss" aria-label="${esc(b.label || "Spacing scale")}">
+        <table class="ss__table">
+          <thead><tr><th scope="col">Step</th><th scope="col">px</th><th scope="col">Example</th><th scope="col">Used for</th></tr></thead>
+          <tbody>
+            ${b.steps
+              .map((s) => {
+                const px = s * (b.base || 4);
+                const note = b.notes && b.notes[s];
+                return `<tr${note ? ' class="ss__row--used"' : ""}><td><code>${esc(s)}</code></td><td>${px}</td><td><span class="ss__swatch" style="--px:${px}" aria-hidden="true"></span></td><td>${note ? esc(note) : ""}</td></tr>`;
+              })
+              .join("")}
+          </tbody>
+        </table>
+        ${b.caption ? `<figcaption class="pf-figure__caption">${rich(b.caption)}</figcaption>` : ""}
+      </figure>`,
+
     note: (b) => `<p class="cs-note">${rich(b.text)}</p>`,
 
     // Library: the component inventory at a glance.
@@ -883,6 +969,7 @@
     setupSuperCard(root);
     setupLibStrip(root);
     setupLoopVideos(root);
+    setupCompareSliders(root);
     setupLightbox(root);
     setupDeviceScroll(root);
   }
@@ -1058,6 +1145,46 @@
   // it with the arrow keys; otherwise it adds no extra tab stop.
   // Keep this query in sync with the one in styles.css.
   const DEVICE_SCROLL_QUERY = "(min-width: 1024px) and (hover: hover) and (pointer: fine)";
+  /* ---------- Before/after slider ---------- */
+  // One position (0–100, % of the window from the left that shows "before")
+  // drives the clip, the line and the range input. Dragging the handle uses
+  // pointer capture so it keeps tracking outside the 44px hit zone; wheel over
+  // the handle still scrolls the window underneath.
+  function setupCompareSliders(root) {
+    root.querySelectorAll(".cmp__frame").forEach((frame) => {
+      const range = frame.querySelector(".cmp__range");
+      const line = frame.querySelector(".cmp__line");
+      const scroller = frame.querySelector(".cmp__scroll");
+      const set = (v) => {
+        const pos = Math.min(100, Math.max(0, v));
+        frame.style.setProperty("--pos", `${pos}%`);
+        range.value = Math.round(pos);
+        range.setAttribute("aria-valuetext", `${100 - Math.round(pos)}% after`);
+      };
+      const fromPointer = (e) => {
+        const r = frame.getBoundingClientRect();
+        set(((e.clientX - r.left) / r.width) * 100);
+      };
+      range.addEventListener("input", () => set(+range.value));
+      line.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        line.setPointerCapture(e.pointerId);
+        frame.classList.add("is-dragging");
+        fromPointer(e);
+      });
+      line.addEventListener("pointermove", (e) => {
+        if (line.hasPointerCapture(e.pointerId)) fromPointer(e);
+      });
+      const end = (e) => {
+        if (line.hasPointerCapture(e.pointerId)) line.releasePointerCapture(e.pointerId);
+        frame.classList.remove("is-dragging");
+      };
+      line.addEventListener("pointerup", end);
+      line.addEventListener("pointercancel", end);
+      line.addEventListener("wheel", (e) => scroller.scrollBy(0, e.deltaY), { passive: true });
+    });
+  }
+
   function setupDeviceScroll(root) {
     const regions = root.querySelectorAll(".device-scroll");
     if (!regions.length) return;
