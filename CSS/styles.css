@@ -835,6 +835,8 @@ img.is-top { object-position: top; }
     justify-content: center; gap: var(--space-8);
     padding: var(--space-8); overflow: visible;
   }
+  /* A before/after pair: two phones, centred. */
+  .cs-grid--phones .cs-grid__items:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 260px)); }
 }
 
 /* Screens: desktop screens in a 3:2 window, top of the page, with a short note. */
@@ -1047,6 +1049,7 @@ img.is-top { object-position: top; }
 .cs-column__question { margin-top: var(--space-1); color: var(--ink-muted); font-style: italic; }
 @media (min-width: 768px) {
   .cs-columns { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+  .cs-columns[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* Journey: vertical timeline on mobile, horizontal stepper on desktop */
@@ -1871,4 +1874,50 @@ html.has-lightbox { overflow: hidden; }
   .cs-grid--compare .cs-grid__cell:first-child {
     position: sticky; top: calc(var(--nav-height) + var(--section-nav-height) + var(--space-4));
   }
+}
+
+/* ---------- Clickable prototype (prototype block) ----------
+   Phones: a still of the first screen in the standard phone mockup, linking
+   to the full-screen prototype. 768px+: the live iframe (added by
+   setupPrototypeEmbed when the block nears the viewport). The iframe is
+   424px of phone frame + Restart; 440 x 950 fits it at full size. */
+.cs-proto__stage {
+  display: flex; justify-content: center;
+  padding: var(--space-6) var(--space-4);
+  background: var(--surface);
+  border-radius: var(--radius-md);
+}
+.cs-proto__poster {
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-5);
+  width: min(100%, 240px);
+  color: var(--ink); text-decoration: none;
+}
+.cs-proto__poster .device-phone { width: 100%; }
+.cs-proto__cta {
+  min-height: var(--tap-target);
+  display: inline-flex; align-items: center;
+  padding: 0 var(--space-4);
+  background: var(--canvas); color: var(--ink);
+  border: var(--hairline-width) solid var(--hairline-strong); border-radius: var(--radius-sm);
+  font: 500 var(--text-nav)/1.2 var(--font-sans);
+  transition: border-color var(--transition-base);
+}
+.cs-proto__poster:hover .cs-proto__cta { border-color: var(--ink); }
+.cs-proto__frame { display: none; }
+@media (min-width: 768px) {
+  .cs-proto.is-live .cs-proto__poster { display: none; }
+  /* Never taller than the window under the two sticky bars; the prototype
+     scales its phone to whatever height it gets. */
+  .cs-proto.is-live .cs-proto__frame {
+    display: block; width: 440px; max-width: 100%; border: 0;
+    height: min(950px, calc(100vh - var(--nav-height) - var(--section-nav-height) - var(--space-8)));
+  }
+}
+
+/* Legal / attribution line at the end of a case study (footnote field). */
+.case-footnote {
+  max-width: var(--measure);
+  margin-top: var(--fluid-section);
+  padding-top: var(--space-5);
+  border-top: var(--hairline-width) solid var(--hairline);
 }

@@ -205,7 +205,7 @@
     split: (b, base) => `
       <div class="cs-split">
         <div class="prose">${paragraphs(b.paragraphs)}</div>
-        ${figure(base, b.figure, { ratio: "4/3" })}
+        ${figure(base, b.figure, { ratio: b.figure.ratio || "4/3" })}
       </div>`,
 
     // ratio: "4/3" or "auto" (keep the image's own shape, e.g. wide diagrams); default 16:10.
@@ -232,6 +232,27 @@
           ${toggle}
         </div>
         ${b.caption ? `<figcaption class="pf-figure__caption">${rich(b.caption)}</figcaption>` : ""}
+      </figure>`;
+    },
+
+    // Clickable prototype in an iframe. 768px+: the iframe is added only when
+    // the block nears the viewport (setupPrototypeEmbed), so nothing loads
+    // up front. Phones: a still of the first screen in the standard phone
+    // mockup, linking to the full-screen prototype (an iframe that scrolls
+    // inside a scrolling page traps touch scrolling).
+    //   src     prototype URL, relative to the site root
+    //   poster  Image of the first screen (390x844)
+    prototype: (b, base) => {
+      const href = asset(base, b.src);
+      return `
+      <figure class="pf-figure cs-proto" data-proto-embed data-src="${esc(href)}${b.src.includes("?") ? "&" : "?"}embed" data-title="${esc(b.title || "Clickable prototype")}">
+        <div class="cs-proto__stage">
+          <a class="cs-proto__poster" href="${esc(href)}">
+            ${devicePhone(base, b.poster, { decorative: true })}
+            <span class="cs-proto__cta">Open the prototype</span>
+          </a>
+        </div>
+        <figcaption class="pf-figure__caption">${rich(b.caption)} <a class="text-link" href="${esc(href)}">Open full screen</a></figcaption>
       </figure>`;
     },
 
@@ -378,7 +399,7 @@
       </ul>`,
 
     columns: (b) => `
-      <ul class="cs-columns">
+      <ul class="cs-columns" data-count="${b.items.length}">
         ${b.items
           .map(
             (c) => `<li class="cs-column">
@@ -899,7 +920,8 @@
       </nav>`;
 
     // TL;DR: three cards (Problem → Key decision → Outcome), Lucide icons.
-    // Unshipped work swaps "Outcome" for "Success metrics" with a target icon.
+    // Unshipped work swaps "Outcome" for "Success metrics" with a target icon,
+    // unless tldr.measured says the outcome was observed (e.g. a playtest).
     const TLDR_ICONS = {
       problem: '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>',
       decision: '<path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/>',
@@ -920,7 +942,11 @@
         <ul class="pf-tldr__list">
           ${tldrCard("problem", "Problem", p.tldr.problem)}
           ${tldrCard("decision", "Key decision", p.tldr.decision)}
-          ${tldrCard(unshipped ? "metrics" : "outcome", unshipped ? "Success metrics" : "Outcome", p.tldr.outcome)}
+          ${(() => {
+            // tldr.measured: the outcome is an observed result (e.g. a playtest), not a target.
+            const target = unshipped && !p.tldr.measured;
+            return tldrCard(target ? "metrics" : "outcome", target ? "Success metrics" : "Outcome", p.tldr.outcome);
+          })()}
         </ul>
       </section>`
       : "";
@@ -956,6 +982,7 @@
 
       ${tldr}
       ${body}
+      ${p.footnote ? `<p class="case-footnote meta">${rich(p.footnote)}</p>` : ""}
 
       ${
         prev && next
@@ -981,6 +1008,40 @@
     setupCompareSliders(root);
     setupLightbox(root);
     setupDeviceScroll(root);
+    setupPrototypeEmbed(root);
+  }
+
+  /* ---------- Prototype embed: lazy iframe at 768px+ ---------- */
+  function setupPrototypeEmbed(root) {
+    const wide = window.matchMedia("(min-width: 768px)");
+    root.querySelectorAll("[data-proto-embed]").forEach((fig) => {
+      const stage = fig.querySelector(".cs-proto__stage");
+      const load = () => {
+        if (!wide.matches || fig.classList.contains("is-live")) return;
+        const frame = document.createElement("iframe");
+        frame.className = "cs-proto__frame";
+        frame.src = fig.dataset.src;
+        frame.title = fig.dataset.title;
+        frame.loading = "lazy";
+        stage.appendChild(frame);
+        fig.classList.add("is-live");
+      };
+      if (!("IntersectionObserver" in window)) return load();
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting) && wide.matches) {
+            load();
+            io.disconnect();
+          }
+        },
+        { rootMargin: "400px 0px" }
+      );
+      io.observe(fig);
+      // A window widened past 768px after the block scrolled by.
+      wide.addEventListener("change", () => {
+        if (wide.matches) io.observe(fig);
+      });
+    });
   }
 
   /* ---------- Sticky section nav: mark the section in view ---------- */

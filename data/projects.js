@@ -19,9 +19,12 @@
    meta         Optional extra metadata rows: [{ label, value }]
    links        [{ label, href }]; href: null shows a TODO
    heroImage    Image | null
-   tldr         { problem, decision, outcome } | null (null hides the TL;DR box)
+   tldr         { problem, decision, outcome, measured? } | null (null hides the TL;DR box)
+                Unshipped work labels the outcome "Success metrics"; measured: true
+                (an observed result, e.g. a playtest) keeps it "Outcome".
    sections     Ordered list: [{ id, nav, title, blocks: [Block] }]
                 `nav` is the label in the sticky section nav.
+   footnote     Optional attribution / legal line after the last section
 
    ── Image ───────────────────────────────────────────────────────────────
    { src: "assets/…" | null, alt, width, height, placeholder, caption, zoom, fit }
@@ -30,7 +33,7 @@
 
    ── Blocks ──────────────────────────────────────────────────────────────
    { type: "prose",   paragraphs: [..] }                         **bold** allowed
-   { type: "split",   paragraphs: [..], figure: Image }          text beside an image
+   { type: "split",   paragraphs: [..], figure: Image }          text beside an image (figure.ratio overrides 4:3)
    { type: "figure",  ...Image }
    { type: "grid",    figures: [Image], caption, badge }         photo grid / mosaic
    { type: "stats",   items: [{ value, label }] }                big-number cards
@@ -42,6 +45,7 @@
    { type: "journey", steps: [..] }                              stepper / timeline
    { type: "screens", items: [Image + { title, body }] }         alternating gallery
    { type: "note",    text }                                     small footnote
+   { type: "prototype", src, title, poster: Image, caption }     clickable prototype: lazy iframe at 768px+, phone still + link below
 
    Rules (CLAUDE.md §5): no invented metrics, companies or copy.
    Anything unknown stays an explicit "[TODO: …]" string.
@@ -1427,16 +1431,454 @@
     ],
   };
 
-  const designSystem = todoProject("design-system", 3);
-  Object.assign(designSystem, {
-    title: "Design System & Component Library",
-    oneLineHook: "A reusable design system for brand consistency and faster development cycles.",
-  });
+  /* ── Gamsio ──────────────────────────────────────────────────────────── */
+  // Copy: assets/gamsio/gamsio-handoff/case-study-notes.md (kept out of git).
+  // Every claim, number and source comes from those notes; the [TODO]s are
+  // Bohan's to fill and stay visible until then.
+  //   projects/case-study.html?p=gamsio   (/gamsio/ redirects here)
+  // Prototype: gamsio/prototype/ (one HTML file, inline CSS and JS).
+  // Images: assets/gamsio/*.webp, from the handoff's process/ folder.
+  const gamsio = {
+    slug: "gamsio",
+    title: "Gamsio",
+    company: "Concept app",
+    year: "2017 · redesigned 2026",
+    status: "Exploration",
+    oneLineHook: "Turning Dota 2 match data into one thing to fix next game.",
+    tags: ["Mobile app", "Data visualization"],
+    role: "Sole UX/UI Designer",
+    timeline: ["2017: Interface Design class project", "2026: Personal project refresh"],
+    teamScope: "Personal project",
+    meta: [
+      { label: "Tools", value: "Figma, Claude" },
+      { label: "Platform", value: "Mobile app" },
+    ],
+    links: [],
+    // Home, Dashboard and Coach summary side by side, padded with the cover's
+    // own navy to 16:10 so the card and hero frames don't crop the phones.
+    heroImage: {
+      src: "assets/gamsio/cover.webp",
+      alt: "Three Gamsio iPhone screens: home, Dota 2 dashboard and coach summary.",
+      width: 2000,
+      height: 1250,
+      zoom: true,
+    },
+    tldr: {
+      problem:
+        "Dota 2 players who want to improve can find their stats in seconds. Turning those stats into a specific change for the next game is the hard part, especially on a phone.",
+      decision:
+        "I built the app around one loop (plan, play, review) and ended the dashboard with a coach summary that names one thing to fix next game.",
+      outcome:
+        "I playtested the prototype with 5 Dota 2 players. All five found the match data easier to understand than the websites they use now, and the AI coach summary was a favourite across the group.",
+      measured: true,
+    },
+    sections: [
+      {
+        id: "prototype",
+        nav: "Prototype",
+        title: "Try the prototype",
+        blocks: [
+          {
+            type: "prototype",
+            src: "gamsio/prototype/",
+            title: "Gamsio clickable prototype",
+            poster: { src: "assets/gamsio/prototype-home.webp", width: 780, height: 1688 },
+            caption: "Tap through onboarding, then switch tabs and try the coach summary filters.",
+          },
+        ],
+      },
+      {
+        id: "context",
+        nav: "Context",
+        title: "Context",
+        blocks: [
+          {
+            type: "prose",
+            paragraphs: [
+              "I first designed Gamsio for an interface design class in 2017. Nine years later, the esports money around Dota 2 has shrunk fast, yet it's still one of the most played games on Steam. The players stayed, so I built this refresh for them.",
+            ],
+          },
+          {
+            type: "stats",
+            items: [
+              { value: "$40.0M → $2.9M", label: "The International prize pool, 2021 to 2025: about 93% smaller" },
+              { value: "1.78M", label: "peak viewers at the TI 2025 grand final" },
+              { value: "617K", label: "players online at any moment (Feb 2026); peaked at 961K during TI in Sept 2025" },
+            ],
+          },
+          { type: "note", text: "Sources: Esports Earnings · Esports Charts via Esports Insider · esports.net · Steambase." },
+          { type: "prose", paragraphs: ["**Why I came back.** The problem I picked in 2017 is still there. Players can look up any stat they want and still finish a match without knowing what to change. I wanted to see what the idea looks like with what I've learned since as a working designer, and this time I wanted real players to test it."] },
+        ],
+      },
+      {
+        id: "origin",
+        nav: "2017",
+        title: "The 2017 class project",
+        blocks: [
+          {
+            type: "prose",
+            paragraphs: [
+              "The class opened with a fill-in-the-blank prompt: \"In the future, ___ might have access to ___ data.\" I answered with players' own match data, used to improve how they play. Under the technology question I wrote \"AI decision\" and that a machine \"can learn over time\". In 2017 that was a guess.",
+            ],
+          },
+          {
+            type: "grid",
+            layout: "pair",
+            figures: [
+              {
+                src: "assets/gamsio/sketch-worksheet-1.webp",
+                alt: "Class worksheet, hand-filled: In the future, esports teams might have access to players' online gaming data, resulting in better player management and improved game play. Four concept sketches: a player skill card with a radar, a weekly online activity calendar, game movement on the map, and a player comparison radar. Side answers: Big Data Analyzer; AI decision, movement prediction; affects gamers, players and game designers; machine can learn over time.",
+                width: 1200,
+                height: 800,
+                ratio: "3/2",
+                zoom: true,
+              },
+              {
+                src: "assets/gamsio/sketch-worksheet-2.webp",
+                alt: "Second class worksheet: In the future, esports teams and gamers might have access to players' performance data, resulting in learning game behaviours and decision making. A phone concept sketched in three panels: profile with win rate bar and skill radar, a map with a timeline of items, and GPM and XPM line charts.",
+                width: 1200,
+                height: 800,
+                ratio: "3/2",
+                zoom: true,
+              },
+            ],
+            caption: "Two worksheets from the class, 2017.",
+          },
+          {
+            type: "split",
+            paragraphs: [
+              "Before drawing screens, I worked out on paper which numbers mattered: six radar axes (Overall, KDA, Farm, Push, Survive, Damage) and the stats behind them, like last hits, denies, GPM and XPM.",
+              "The flow came next. Log in, a profile with recent matches, then a match view with the map and a timeline.",
+            ],
+            figure: {
+              src: "assets/gamsio/sketch-notebook.webp",
+              alt: "Notebook page of pen sketches: a log in and sign up flow into a profile with recent matches and a match screen with a map, tabs for profile, heroes, items and esports, a hexagonal skill radar labelled Overall, KDA, Farm, Push, Survive and Damage, and a metric list: skill, MMR, last hit, deny, GPM, XPM.",
+              width: 1200,
+              height: 900,
+              zoom: true,
+            },
+          },
+          {
+            type: "figure",
+            ratio: "auto",
+            src: "assets/gamsio/sketch-wireframes.webp",
+            alt: "Eight wireframe sketches on a dot grid. Top row: splash with Log in and Sign up, log in with email and password, the Gamsio home with name, ID, stat boxes and a match list over a four-icon tab bar, and Player Profile with stats and a skill radar. Bottom row: Player Profile analysis with radar, rating and win rate bars; Match ID with Radiant Victory 51 to 24, a map and a timeline; Player Profile roles and lanes donut with core and support plus a hero list; Match ID net worth graph between Dire and Radiant and a team list.",
+            width: 1920,
+            height: 1378,
+            zoom: true,
+            caption: "2017 wireframe sketches. Most of these ideas made it into the 2026 app.",
+          },
+          { type: "step", id: "then-now", num: "01", title: "Same screens, nine years apart" },
+          {
+            type: "grid",
+            layout: "phones",
+            figures: [
+              {
+                title: "2017 · Player overview",
+                src: "assets/gamsio/2017-overview.webp",
+                alt: "2017 Gamsio player overview in a dark theme with purple accents: profile card for OG.Ana with eight stat boxes (solo MMR, party MMR, rank, rating, total matches, KDA, total win rate, rank win rate), then a match history list where each row shows a hero, a W or L badge and the skill level Very High, over a tab bar for Player, Hero, Ranking and Events.",
+                width: 375,
+                height: 812,
+                fit: "top",
+                zoom: true,
+                body: "Eight numbers, then a match list.",
+              },
+              {
+                title: "2026 · Profile",
+                src: "assets/gamsio/2026-profile.webp",
+                alt: "2026 Gamsio profile in the light Black and Gold theme: rank card Legend II, best and average stats for the last 20 games, a grid of the last 20 heroes with win and loss bars and MVP badges, and the coach summary for the last match: a loss on Invoker, what cost the game, what to keep doing, and a Fix next game callout.",
+                width: 706,
+                height: 2504,
+                fit: "top",
+                zoom: true,
+                body: "Rank, the last 20 games, then one thing to fix.",
+                stickyBar: { src: "assets/gamsio/2026-tabbar-profile.webp", width: 780, height: 188 },
+              },
+            ],
+            caption: "The 2017 overview opened on eight numbers and a match list. The 2026 profile opens on rank and the last 20 games, and closes with what to fix next game.",
+          },
+          {
+            type: "grid",
+            layout: "phones",
+            figures: [
+              {
+                title: "2017 · Match replay",
+                src: "assets/gamsio/2017-replay.webp",
+                alt: "2017 match replay: Radiant Victory 51 to 34 at 28:11, a minimap with hero icons and a First Blood marker at 05:11, a timeline of key moments, a net worth graph with the same First Blood tooltip, and both teams listed with net worth and items.",
+                width: 375,
+                height: 1566,
+                fit: "top",
+                zoom: true,
+                body: "Map replay, net worth graph, both teams.",
+              },
+              {
+                title: "2026 · Match detail",
+                src: "assets/gamsio/2026-match.webp",
+                alt: "2026 match detail: Radiant victory 51 to 34 with both hero lineups, Overview, Replay and Compare tabs, a net worth lead chart with three numbered moments (05:11 first blood, 13:40 smoke, 23:02 Roshan), and the Radiant scoreboard with your row highlighted.",
+                width: 780,
+                height: 1688,
+                fit: "top",
+                zoom: true,
+                body: "Same header and chart, three numbered moments.",
+                stickyBar: { src: "assets/gamsio/2026-tabbar-matches.webp", width: 780, height: 188 },
+              },
+            ],
+            caption: "The header, score and net worth chart carried straight over from 2017. I moved the map replay to its own tab and marked three moments on the chart, with a legend underneath.",
+          },
+          {
+            type: "grid",
+            layout: "phones",
+            figures: [
+              {
+                title: "2017 · Match statistic",
+                src: "assets/gamsio/2017-statistic.webp",
+                alt: "2017 match statistics: a donut chart of matches by skill bracket (Very High, High, Normal) with filters for normal, ranked and professional matches, and an in-game activity calendar for December 2019 where days are filled green or red for more wins or more losses.",
+                width: 375,
+                height: 812,
+                fit: "top",
+                zoom: true,
+                body: "Wins and losses in green and red only.",
+              },
+              {
+                title: "2026 · Analysis",
+                src: "assets/gamsio/2026-analysis.webp",
+                alt: "2026 Analysis: a skill radar with Overall 66, Farm 46, KDA 90, Push 55, Survive 87 and Damage 58 against a dashed Legend average, a Fix next callout saying farm is the weakest skill, four per-minute stats, role bars at 92% core, and an activity heatmap of matches played from June to December.",
+                width: 780,
+                height: 1786,
+                fit: "top",
+                zoom: true,
+                body: "A radar against your rank, and what to fix.",
+                stickyBar: { src: "assets/gamsio/2026-tabbar-analysis.webp", width: 780, height: 188 },
+              },
+            ],
+            caption: "On the 2017 calendar, green and red were the only way to tell a win from a loss. The 2026 Analysis screen starts with the skill radar against the Legend average and names the skill to work on. Activity became a heatmap of matches played.",
+          },
+          { type: "step", id: "survived", num: "02", title: "What I kept" },
+          {
+            type: "table",
+            columns: ["Idea", "2017", "2026"],
+            rows: [
+              ["Skill radar", "Six axes: Overall, KDA, Farm, Push, Survive, Damage", "The same six axes, plus a Legend average to compare against and a Fix next line"],
+              ["Net worth moments", "Replay timeline with keyframes such as First blood and Team kill", "Numbered moments on the net worth chart: first blood, smoke, Roshan"],
+              ["Activity", "Daily calendar, green or red for more wins or more losses", "Heatmap of matches played. Results are always written as Win or Loss, never colour alone"],
+              ["Roles", "Donut chart: 92% core, with the lane split", "Bars: 92% core, then safe, mid, off lane and support"],
+              ["Match header", "Radiant Victory and the score over both hero lineups", "The same header, quieter: Radiant victory 51–34"],
+              ["AI review", "A replay that would use AI to show what went well and what to improve (a concept)", "The coach summary, written by Apple's on-device model"],
+            ],
+          },
+          { type: "step", id: "ia", num: "03", title: "From data types to player tasks" },
+          {
+            type: "prose",
+            paragraphs: [
+              "In 2017 I organized the app by data type. The flow mapped 16 screens after log-in, and three of the four tabs never got past a placeholder. The 2026 app follows what players do after a match, in 5 screens.",
+            ],
+          },
+          {
+            type: "columns",
+            items: [
+              {
+                title: "2017 · by data type",
+                question: "Tabs: Player · Hero · Ranking · Events",
+                points: [
+                  "16 screens after log-in",
+                  "Hero, Ranking and Events stayed placeholders",
+                  "Player profile split into Overview, Match and Hero views: 6 screens",
+                  "Match details and replay: 6 more screens",
+                ],
+              },
+              {
+                title: "2026 · by player task",
+                question: "Tabs: Profile · Matches · Friends · Analysis",
+                points: [
+                  "5 screens after onboarding",
+                  "Profile: rank, the last 20 games and the coach summary",
+                  "Matches opens one Match detail screen: net worth chart and scoreboard",
+                  "Analysis gathers the old profile analysis: radar, roles, activity",
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "research",
+        nav: "Research",
+        title: "Research",
+        blocks: [
+          {
+            type: "prose",
+            paragraphs: [
+              "I couldn't run interviews, so I worked from sources anyone can check: market and player data, academic studies on how players learn, a small sample of App Store reviews, and a teardown of Max+, Dotabuff, OpenDota and STRATZ.",
+            ],
+          },
+          {
+            type: "cards",
+            numbered: true,
+            items: [
+              {
+                title: "Players already use data to improve",
+                body: "In a 2025 study, 80% of players changed how they play after analytics feedback, and 86% felt they played better. Raw stats on their own are hard to act on, though. (Sacramento, P.Porto master's thesis, 2025)",
+              },
+              {
+                title: "Players improve in a loop",
+                body: "Plan, play, review. That's Zimmerman's self-regulated learning model, which Kleinman et al. applied to esports tools at CHI PLAY 2022. I built Gamsio around it.",
+              },
+              {
+                title: "What reviews complain about",
+                body: "Setup fails silently: search doesn't work until \"Expose Public Match Data\" is turned on. Apps crash or show blank screens. And since Max+ moved to a Chinese-first platform, English-speaking players have had a gap.",
+              },
+              {
+                title: "Opportunity",
+                body: "Keep the at-a-glance density Max+ is known for, make it reliable and English-first on iOS, then add the step everyone skips: telling the player one thing to do next game.",
+              },
+            ],
+          },
+          { type: "step", num: "Personas", title: "Who it's for" },
+          {
+            type: "cards",
+            items: [
+              { title: "The climber", body: "\"I know my KDA. I don't know what to do differently tomorrow.\"" },
+              { title: "The returning player", body: "\"I took a year off and the map is different. Where do I even start?\"" },
+            ],
+          },
+          {
+            type: "prose",
+            paragraphs: [
+              "**Problem statement:** Dota 2 players who want to improve can find their stats in seconds, but turning them into a specific change for the next game is hard, especially on a phone.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "decisions",
+        nav: "Decisions",
+        title: "Key decisions",
+        blocks: [
+          { type: "step", id: "ai-look", num: "01", title: "Removing the \"AI look\"" },
+          {
+            type: "prose",
+            paragraphs: [
+              "My first saved round was dark, with fantasy type and glowing art behind the data, and it put Dota 2 and CS2 side by side. It looked like every other gaming fan app. Splitting each screen between two games also weakened both, so I cut it to Dota 2 and kept game art on the game picker only.",
+              "Next I tried six colour directions, judging each one by whether it looked chosen or looked like a template. Violet came across as the default AI-generated app. Tactical cobalt with mono labels felt like a developer tool.",
+              "I went with Black & Gold. Dark surfaces are navy, and each screen gets one gold action with black text on it (10.4:1 contrast; white on gold only reaches 2.0:1). I wrote these rules into a design.md that every later screen, and every AI tool I used, had to follow. I used Claude to summarize research, generate screen variations and build the design system boards, then reviewed every screen and corrected it by hand.",
+            ],
+          },
+          {
+            type: "figure",
+            ratio: "auto",
+            src: "assets/gamsio/01-look-progression.webp",
+            alt: "The Gamsio home screen in four versions. Round 1: dark red gradient, glowing star art, a fantasy serif and the headline Your post-match coach for Dota 2 and CS2. B, Soft violet: a chrome purple G logo and plain text. C, Tactical cobalt: mono labels and a bright blue Get started button. F, Black & Gold, the final: a navy band with a match report card, a gold win-rate tag, a large DM Sans headline and a gold Get started button with black text.",
+            width: 1999,
+            height: 984,
+            zoom: true,
+            caption: "One Home screen, four versions: round 1, Soft violet, Tactical cobalt, and the final Black & Gold.",
+          },
+          { type: "step", id: "friends", num: "02", title: "Cutting a feature the data can't support" },
+          {
+            type: "prose",
+            paragraphs: [
+              "The first Friends tab had a \"Playing now\" section. Steam and Dota 2 only send match data after a match ends, so the app could never know who was live. I replaced it with a single list sorted by each friend's latest match, showing when they played, the mode, their rank, the hero and the result.",
+            ],
+          },
+          {
+            type: "figure",
+            ratio: "auto",
+            src: "assets/gamsio/03-friends.webp",
+            alt: "Friends tab before and after. Before: a 2 live count, a Playing now section with online dots and in-match timers, then a Recently played section. After: a plain 5 friends count and one list sorted by latest match, each row showing time, mode, rank, hero and a Win or Loss result. Four numbered markers link each change to a note.",
+            width: 2000,
+            height: 1410,
+            zoom: true,
+            caption: "Before, a \"Playing now\" section with live dots. After, one list sorted by latest match.",
+          },
+          { type: "step", id: "coach", num: "03", title: "Coach summary" },
+          {
+            type: "split",
+            paragraphs: [
+              "Back in 2017 I sketched a match replay where AI would tell players what they did well and what to improve. The technology wasn't practical then. Now it runs on a phone.",
+              "The coach summary sits at the end of the dashboard and covers the last match, last 5 or last 20 games. It gives one headline, the evidence behind it, what to keep doing, and one thing to fix next game. After a win, it explains what won the game instead.",
+              "I designed it for Apple's on-device Foundation Models framework. Code calculates every number and the model only writes the text, so the summary stays private, works offline and can't make up stats. Older phones get rule-based text instead.",
+              "The card says plainly that AI wrote it, without sparkle icons or an \"AI\" badge.",
+            ],
+            figure: {
+              ratio: "auto",
+              src: "assets/gamsio/04-coach.webp",
+              alt: "Coach summary card set to Last match: Loss, Invoker, Turbo, 21:05, 0/11/7. Headline: You died 11 times, and 7 of those came before 10:00. Sections for what cost the game and what to keep doing, a gold-tinted Fix next game callout, and the footer: Written by AI from this match's data, Open match.",
+              width: 900,
+              height: 1240,
+              zoom: true,
+            },
+          },
+        ],
+      },
+      {
+        id: "system",
+        nav: "System",
+        title: "Design system",
+        blocks: [
+          {
+            type: "prose",
+            paragraphs: [
+              "The palette is Black & Gold, with every pairing contrast-checked. DM Sans handles titles and SF Pro handles everything else. Buttons are pills, the cut corner appears only on cards, and Liquid Glass is limited to the tab bar, round top buttons and segmented controls.",
+            ],
+          },
+          {
+            type: "figure",
+            ratio: "auto",
+            src: "assets/gamsio/05-system.webp",
+            alt: "Gamsio design system foundations: colour tokens (bg, surface, well, hairline, text, text-muted, navy, gold) with hex values and contrast notes, result colours for win, loss and MVP, contrast pairs that pass or fail, and the DM Sans display type scale.",
+            width: 2000,
+            height: 2292,
+            zoom: true,
+            caption: "The foundations board.",
+          },
+        ],
+      },
+      {
+        id: "playtest",
+        nav: "Playtest",
+        title: "Playtest",
+        blocks: [
+          {
+            type: "stats",
+            items: [
+              { value: "5", label: "Dota 2 players tried the clickable prototype" },
+              { value: "2 + 3", label: "casual and avid players" },
+              { value: "20–35", label: "age range" },
+            ],
+          },
+          {
+            type: "prose",
+            paragraphs: [
+              "Players told me Gamsio was very useful in their post-game review, and that the information was much easier to review than on the other websites they use. The AI coach summary was a favourite across the group.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "next",
+        nav: "Next steps",
+        title: "Next steps",
+        blocks: [
+          {
+            type: "cards",
+            numbered: true,
+            items: [
+              { title: "Dark mode", body: "Built from the same tokens, with navy surfaces and the gold accent." },
+              { title: "Post-match widget", body: "An iOS widget that shows the match summary and how the player performed, soon after each match ends." },
+              { title: "From prototype to app", body: "Build Gamsio as a working iOS app instead of a clickable prototype." },
+              { title: "More game visualizations", body: "Add more charts for reviewing a match." },
+            ],
+          },
+        ],
+      },
+    ],
+    footnote: "Concept project, not affiliated with Valve. Dota 2 and Counter-Strike 2 names, logos and art belong to Valve Corporation.",
+  };
 
   window.PROJECTS = [
     ibm,
     sparklight,
-    designSystem,
+    gamsio,
     todoProject("project-4", 4),
     todoProject("project-5", 5),
     todoProject("project-6", 6),
