@@ -1463,11 +1463,11 @@
     },
     tldr: {
       problem:
-        "Dota 2 players who want to improve can find their stats easily but struggle to turn them into a specific change for their next game, especially on a phone.",
+        "Dota 2 players who want to improve can find their stats in seconds. Turning those stats into a specific change for the next game is the hard part, especially on a phone.",
       decision:
-        "Build the app around one loop, plan, play, review, and end the dashboard with a coach summary that names one thing to fix next game.",
+        "I built the app around one loop (plan, play, review) and ended the dashboard with a coach summary that names one thing to fix next game.",
       outcome:
-        "In a playtest with 5 Dota 2 players, all five found the match data easier to understand than the tool they use today, and the AI coach summary was a consistent favourite.",
+        "I playtested the prototype with 5 Dota 2 players. All five found the match data easier to understand than the tool they use now, and the AI coach summary was a favourite across the group.",
     },
     sections: [
       {
@@ -1480,19 +1480,19 @@
             src: "gamsio/prototype/",
             title: "Gamsio clickable prototype",
             poster: { src: "assets/gamsio/prototype-home.webp", width: 780, height: 1688 },
-            caption: "Tap through onboarding, then try the tabs and the coach summary filters.",
+            caption: "Tap through onboarding, then switch tabs and try the coach summary filters.",
           },
         ],
       },
       {
         id: "context",
         nav: "Context",
-        title: "Context: 2017 → 2026",
+        title: "Context",
         blocks: [
           {
             type: "prose",
             paragraphs: [
-              "I designed Gamsio in a college interface design class in 2017. Nine years on, Dota 2 is still one of the most played games on Steam, but the esports money has shrunk. The audience worth designing for is now the players, not the prize pool. This refresh rebuilds the app around them.",
+              "I first designed Gamsio for an interface design class in 2017. Nine years later, the esports money around Dota 2 has shrunk fast, yet it's still one of the most played games on Steam. The players stayed, so I built this refresh for them.",
             ],
           },
           {
@@ -1504,18 +1504,18 @@
             ],
           },
           { type: "note", text: "Sources: Esports Earnings · Esports Charts via Esports Insider · esports.net · Steambase." },
-          { type: "prose", paragraphs: ["**Why I came back:** the problem I picked in 2017 never went away. Players can pull up every stat, but still finish a match not knowing what to change. I wanted to see what the same idea becomes with everything I've learned since as a working designer, and this time, put it in front of real players."] },
+          { type: "prose", paragraphs: ["**Why I came back.** The problem I picked in 2017 is still there. Players can look up any stat they want and still finish a match without knowing what to change. I wanted to see what the idea looks like with what I've learned since as a working designer, and this time I wanted real players to test it."] },
         ],
       },
       {
         id: "origin",
         nav: "2017",
-        title: "Where it started: 2017",
+        title: "The 2017 class project",
         blocks: [
           {
             type: "prose",
             paragraphs: [
-              "The class began with a speculative prompt: \"In the future, ___ might have access to ___ data.\" My answer was players' own match data, used to improve how they play, with AI decisions and a machine that \"can learn over time\". In 2017 that last part was speculation.",
+              "The class opened with a fill-in-the-blank prompt: \"In the future, ___ might have access to ___ data.\" I answered with players' own match data, used to improve how they play. Under the technology question I wrote \"AI decision\" and that a machine \"can learn over time\". In 2017 that was a guess.",
             ],
           },
           {
@@ -1539,13 +1539,13 @@
                 zoom: true,
               },
             ],
-            caption: "The speculative worksheets from class, 2017.",
+            caption: "Two worksheets from the class, 2017.",
           },
           {
             type: "split",
             paragraphs: [
-              "On paper I worked out which data matters before drawing any screens: the six radar axes (Overall, KDA, Farm, Push, Survive, Damage) and the numbers behind them, such as last hits, denies, GPM and XPM.",
-              "Then the flow: log in, a profile with recent matches, and a match view with the map and a timeline.",
+              "Before drawing screens, I worked out on paper which numbers mattered: six radar axes (Overall, KDA, Farm, Push, Survive, Damage) and the stats behind them, like last hits, denies, GPM and XPM.",
+              "The flow came next. Log in, a profile with recent matches, then a match view with the map and a timeline.",
             ],
             figure: {
               src: "assets/gamsio/sketch-notebook.webp",
@@ -1563,7 +1563,7 @@
             width: 1920,
             height: 1378,
             zoom: true,
-            caption: "The 2017 wireframe sketches. Most of these ideas are still in the 2026 app.",
+            caption: "2017 wireframe sketches. Most of these ideas made it into the 2026 app.",
           },
           { type: "step", id: "then-now", num: "01", title: "Same screens, nine years apart" },
           {
@@ -1588,11 +1588,11 @@
                 height: 2504,
                 fit: "top",
                 zoom: true,
-                body: "Rank and the last 20, then one thing to fix.",
+                body: "Rank, the last 20 games, then one thing to fix.",
                 stickyBar: { src: "assets/gamsio/2026-tabbar-profile.webp", width: 780, height: 188 },
               },
             ],
-            caption: "**From a stats sheet to one next step.** 2017 opened on eight numbers and a match list. 2026 opens on rank and the last 20 games, then ends with what to fix next game.",
+            caption: "The 2017 overview opened on eight numbers and a match list. The 2026 profile opens on rank and the last 20 games, and closes with what to fix next game.",
           },
           {
             type: "grid",
@@ -1620,7 +1620,7 @@
                 stickyBar: { src: "assets/gamsio/2026-tabbar-matches.webp", width: 780, height: 188 },
               },
             ],
-            caption: "**Kept, then focused.** The header, the score and the net worth chart came straight from 2017. The map replay moved to its own tab, and the chart now marks three numbered moments with a legend.",
+            caption: "The header, score and net worth chart carried straight over from 2017. I moved the map replay to its own tab and marked three moments on the chart, with a legend underneath.",
           },
           {
             type: "grid",
@@ -1648,9 +1648,9 @@
                 stickyBar: { src: "assets/gamsio/2026-tabbar-analysis.webp", width: 780, height: 188 },
               },
             ],
-            caption: "**Words, not just colour.** The 2017 calendar told wins from losses by green and red alone. 2026 Analysis starts from the skill radar against the Legend average and says which skill to fix; activity is a heatmap of matches played.",
+            caption: "On the 2017 calendar, green and red were the only way to tell a win from a loss. The 2026 Analysis screen starts with the skill radar against the Legend average and names the skill to work on. Activity became a heatmap of matches played.",
           },
-          { type: "step", id: "survived", num: "02", title: "What survived nine years" },
+          { type: "step", id: "survived", num: "02", title: "What I kept" },
           {
             type: "table",
             columns: ["Idea", "2017", "2026"],
@@ -1662,13 +1662,12 @@
               ["Match header", "Radiant Victory and the score over both hero lineups", "The same header, quieter: Radiant victory 51–34"],
               ["AI review", "A replay that would use AI to show what went well and what to improve (a concept)", "The coach summary, written by Apple's on-device model"],
             ],
-            caption: "Keeping these was a decision too: each one already answered a question players ask after a match.",
           },
           { type: "step", id: "ia", num: "03", title: "From data types to player tasks" },
           {
             type: "prose",
             paragraphs: [
-              "The 2017 flow organized the app by data type and mapped 16 screens after log-in, but three of its four tabs never got past a placeholder. The 2026 app is organized by what players do after a match, in 5 screens.",
+              "In 2017 I organized the app by data type. The flow mapped 16 screens after log-in, and three of the four tabs never got past a placeholder. The 2026 app follows what players do after a match, in 5 screens.",
             ],
           },
           {
@@ -1701,12 +1700,12 @@
       {
         id: "research",
         nav: "Research",
-        title: "Research highlights",
+        title: "Research",
         blocks: [
           {
             type: "prose",
             paragraphs: [
-              "No interviews were possible, so the work relies on sources that can be checked: market and player data, academic studies on how players learn, a small sample of App Store reviews, and a teardown of Max+, Dotabuff, OpenDota and STRATZ.",
+              "I couldn't run interviews, so I worked from sources anyone can check: market and player data, academic studies on how players learn, a small sample of App Store reviews, and a teardown of Max+, Dotabuff, OpenDota and STRATZ.",
             ],
           },
           {
@@ -1715,19 +1714,19 @@
             items: [
               {
                 title: "Players already use data to improve",
-                body: "In a 2025 study, 80% of players changed how they play based on analytics feedback, and 86% felt their performance improved. But raw stats alone are hard to act on. (Sacramento, P.Porto master's thesis, 2025)",
+                body: "In a 2025 study, 80% of players changed how they play after analytics feedback, and 86% felt they played better. Raw stats on their own are hard to act on, though. (Sacramento, P.Porto master's thesis, 2025)",
               },
               {
-                title: "Improvement is a loop: plan, play, review",
-                body: "Zimmerman's self-regulated learning model, applied to esports tools at CHI PLAY 2022 (Kleinman et al.). Gamsio is built around that loop.",
+                title: "Players improve in a loop",
+                body: "Plan, play, review. That's Zimmerman's self-regulated learning model, which Kleinman et al. applied to esports tools at CHI PLAY 2022. I built Gamsio around it.",
               },
               {
-                title: "The gaps are trust and friction, not missing data",
-                body: "Reviews report silent setup failures (search fails until \"Expose Public Match Data\" is on), crashes, blank screens, and an English-language gap since Max+ moved to a Chinese-first platform.",
+                title: "What reviews complain about",
+                body: "Setup fails silently: search doesn't work until \"Expose Public Match Data\" is turned on. Apps crash or show blank screens. And since Max+ moved to a Chinese-first platform, English-speaking players have had a gap.",
               },
               {
                 title: "Opportunity",
-                body: "Keep Max+'s at-a-glance density, make it reliable and English-first on iOS, and add the step everyone skips: one clear thing to do next game.",
+                body: "Keep the at-a-glance density Max+ is known for, make it reliable and English-first on iOS, then add the step everyone skips: telling the player one thing to do next game.",
               },
             ],
           },
@@ -1742,7 +1741,7 @@
           {
             type: "prose",
             paragraphs: [
-              "**Problem statement:** Dota 2 players who want to improve can find their stats easily but struggle to turn them into a specific change for their next game, especially on a phone.",
+              "**Problem statement:** Dota 2 players who want to improve can find their stats in seconds, but turning them into a specific change for the next game is hard, especially on a phone.",
               "**Success metric:** a player can name one thing to fix from their last match in under 60 seconds. [TODO: was this task timed in the playtest? If so, add the result.]",
             ],
           },
@@ -1757,9 +1756,9 @@
           {
             type: "prose",
             paragraphs: [
-              "The first saved round was dark, with fantasy type and glowing art behind the data, and it put Dota 2 and CS2 side by side. It read like every gaming fan app, and two games diluted both, so I narrowed to Dota 2 and kept game art to the game picker.",
-              "Then I tested six colour directions against one question: does this look like a choice, or a template? Violet read as the default look of AI-generated apps. Tactical cobalt with mono labels felt like a dev tool, not a coach.",
-              "**Final: Black & Gold.** Navy for dark surfaces and one gold action per screen, with black text on it: 10.4:1 contrast, where white on gold is only 2.0:1. I wrote the rules into a design.md, so every later screen, and every AI tool, follows them.",
+              "My first saved round was dark, with fantasy type and glowing art behind the data, and it put Dota 2 and CS2 side by side. It looked like every other gaming fan app. Splitting each screen between two games also weakened both, so I cut it to Dota 2 and kept game art on the game picker only.",
+              "Next I tried six colour directions, judging each one by whether it looked chosen or looked like a template. Violet came across as the default AI-generated app. Tactical cobalt with mono labels felt like a developer tool.",
+              "I went with Black & Gold. Dark surfaces are navy, and each screen gets one gold action with black text on it (10.4:1 contrast; white on gold only reaches 2.0:1). I wrote these rules into a design.md that every later screen, and every AI tool I used, had to follow.",
             ],
           },
           {
@@ -1770,13 +1769,13 @@
             width: 1999,
             height: 984,
             zoom: true,
-            caption: "The same Home screen from the first round to the final: fantasy art and two games, the AI default, the dev tool, and Black & Gold.",
+            caption: "One Home screen, four versions: round 1, Soft violet, Tactical cobalt, and the final Black & Gold.",
           },
           { type: "step", id: "friends", num: "02", title: "Cutting a feature the data can't support" },
           {
             type: "prose",
             paragraphs: [
-              "The first Friends tab showed who was \"Playing now\". Steam and Dota 2 match data only arrive after a match ends, so live presence was a promise the app couldn't keep. I replaced it with one list sorted by each friend's latest match: when they played, the mode, their rank, the hero and the result.",
+              "The first Friends tab had a \"Playing now\" section. Steam and Dota 2 only send match data after a match ends, so the app could never know who was live. I replaced it with a single list sorted by each friend's latest match, showing when they played, the mode, their rank, the hero and the result.",
             ],
           },
           {
@@ -1787,16 +1786,16 @@
             width: 2000,
             height: 1410,
             zoom: true,
-            caption: "Before and after: live presence out, one list sorted by latest match in.",
+            caption: "Before, a \"Playing now\" section with live dots. After, one list sorted by latest match.",
           },
           { type: "step", id: "coach", num: "03", title: "Coach summary" },
           {
             type: "split",
             paragraphs: [
-              "In 2017 I designed a match replay that would use AI to tell players what they did well and what to improve. The technology for that wasn't practical yet. In 2026 it is, and it runs on the phone.",
-              "The dashboard ends with a coach summary for the last match, last 5 or last 20 games: one headline, the evidence, what to keep doing, and one thing to fix next game. On a win it flips to what won the game.",
-              "Built to run on Apple's on-device Foundation Models framework: numbers are computed in code, the model only writes the summary, so it stays private, works offline and doesn't invent stats. Older phones fall back to rule-based text.",
-              "The card says plainly that the summary is written by AI. No sparkles, no \"AI\" badge.",
+              "Back in 2017 I sketched a match replay where AI would tell players what they did well and what to improve. The technology wasn't practical then. Now it runs on a phone.",
+              "The coach summary sits at the end of the dashboard and covers the last match, last 5 or last 20 games. It gives one headline, the evidence behind it, what to keep doing, and one thing to fix next game. After a win, it explains what won the game instead.",
+              "I designed it for Apple's on-device Foundation Models framework. Code calculates every number and the model only writes the text, so the summary stays private, works offline and can't make up stats. Older phones get rule-based text instead.",
+              "The card says plainly that AI wrote it, without sparkle icons or an \"AI\" badge.",
             ],
             figure: {
               ratio: "auto",
@@ -1812,12 +1811,12 @@
       {
         id: "system",
         nav: "System",
-        title: "Design system snapshot",
+        title: "Design system",
         blocks: [
           {
             type: "prose",
             paragraphs: [
-              "Black & Gold palette with checked contrast, DM Sans + SF Pro type roles, pill buttons, the cut corner on cards only, and Liquid Glass reserved for the tab bar, round top buttons and segmented controls.",
+              "The palette is Black & Gold, with every pairing contrast-checked. DM Sans handles titles and SF Pro handles everything else. Buttons are pills, the cut corner appears only on cards, and Liquid Glass is limited to the tab bar, round top buttons and segmented controls.",
             ],
           },
           {
@@ -1828,20 +1827,20 @@
             width: 2000,
             height: 2292,
             zoom: true,
-            caption: "Foundations board from the design system.",
+            caption: "The foundations board.",
           },
         ],
       },
       {
         id: "process",
         nav: "Process",
-        title: "Process: AI-assisted, human-directed",
+        title: "How I worked with AI",
         blocks: [
           {
             type: "prose",
             paragraphs: [
               "[TODO: review and adjust this paragraph so it's accurate in your own words.]",
-              "I used Claude as a design partner for secondary-research summaries, screen variations and the design-system boards. I set the direction and made the calls: narrowing to Dota 2, rejecting the generic and purple rounds, choosing the Black & Gold palette, writing the design rules, cutting the live-presence feature, and defining the coach summary. Every screen was reviewed and corrected by hand through comments.",
+              "I used Claude to summarize secondary research, generate screen variations and build the design system boards. The decisions were mine: narrowing to Dota 2, rejecting the generic and purple rounds, picking Black & Gold, writing the design rules, cutting live presence and defining the coach summary. I reviewed every screen and corrected it by hand through comments.",
             ],
           },
         ],
@@ -1854,7 +1853,7 @@
           {
             type: "stats",
             items: [
-              { value: "5", label: "Dota 2 players tested the clickable prototype" },
+              { value: "5", label: "Dota 2 players tried the clickable prototype" },
               { value: "2 + 3", label: "casual and avid players" },
               { value: "20–35", label: "age range" },
             ],
@@ -1862,7 +1861,7 @@
           {
             type: "prose",
             paragraphs: [
-              "Every player found Gamsio's match data easier to understand than the tool they use today. The AI coach summary was a consistent favourite. [TODO: optional, one quote from a player about the summary.]",
+              "All five found Gamsio's match data easier to read than the tool they use today, and the AI coach summary was a favourite across the group. [TODO: optional, one quote from a player about the summary.]",
             ],
           },
         ],
@@ -1877,9 +1876,9 @@
             type: "cards",
             numbered: true,
             items: [
-              { title: "Timed test", body: "Run the 60-second task with a larger group across more ranks." },
-              { title: "Dark mode", body: "Derived from the same tokens: navy surfaces, gold accent." },
-              { title: "A second game", body: "Through the game picker. CS2 needs its own round timeline chart." },
+              { title: "Timed test", body: "Run the 60-second task with more players, across more ranks." },
+              { title: "Dark mode", body: "Built from the same tokens, with navy surfaces and the gold accent." },
+              { title: "A second game", body: "Added through the game picker. CS2 will need its own round timeline chart." },
             ],
           },
         ],
