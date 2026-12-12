@@ -456,7 +456,37 @@
               },
             ],
           },
-          { type: "step", id: "desktop-flow", num: "02", title: "Main flow on desktop" },
+          { type: "step", id: "components", num: "02", title: "Components" },
+          {
+            type: "prose",
+            paragraphs: [
+              "Most of the refresh is standard **Carbon v11**: UI shell, buttons, tabs, tags, inline notifications, form fields, overflow menu and data table. Engineers already know these parts from other IBM products, so I kept them as they are.",
+              "Carbon has nothing for diagnosing a fault, so I built four patterns from its tokens, icons and type, then adapted the key ones for a phone.",
+            ],
+          },
+          {
+            type: "figure",
+            ratio: "auto",
+            src: "assets/ibm/components-diagnosis.png",
+            alt: "Four components built for fault diagnosis: status tiles for failure, warning, normal and total units; a fan vibration chart with the 1.5 mm/s limit and a now marker beside a cause card with checks and recommended actions; fault tree event cards for the critical path, the selected cause, a possible cause and an event off the path; and sensor badges for type, abnormal, normal and offline.",
+            width: 2192,
+            height: 2314,
+            zoom: true,
+            caption:
+              "**Built for fault diagnosis.** Status tiles open the overview with one number per status. The sensor chart shades everything over the safe limit and marks now, next to a cause card with checks and recommended actions. Fault tree events tell the critical path, possible causes and other branches apart by their borders. Sensor badges show each sensor's type and whether it's abnormal, normal or offline.",
+          },
+          {
+            type: "figure",
+            ratio: "auto",
+            src: "assets/ibm/components-mobile.png",
+            alt: "Mobile components: a dark shell header, a sticky action bar with View cause analysis and Assign work order, list rows for AHU 3668 and AHU 3669, and an accordion for the abnormal fan vibration cause with three checks.",
+            width: 2192,
+            height: 948,
+            zoom: true,
+            caption:
+              "**Adapted for mobile.** On a phone, list rows replace the data table and an accordion replaces the cause card. A 56px sticky action bar keeps the next two steps within thumb reach.",
+          },
+          { type: "step", id: "desktop-flow", num: "03", title: "Main flow on desktop" },
           {
             type: "prose",
             paragraphs: ["From the fleet overview to the event report, in six screens."],
@@ -526,7 +556,7 @@
               },
             ],
           },
-          { type: "step", id: "mobile", num: "03", title: "On the floor: mobile" },
+          { type: "step", id: "mobile", num: "04", title: "On the floor: mobile" },
           {
             type: "grid",
             layout: "phones",
@@ -561,7 +591,7 @@
             ],
             caption: "The same flow on a phone: open the alert, check the fault tree, assign the work order. Scroll inside a screen, or open it to see the whole page.",
           },
-          { type: "step", id: "edge-cases", num: "04", title: "Edge cases" },
+          { type: "step", id: "edge-cases", num: "05", title: "Edge cases" },
           {
             type: "grid",
             layout: "screens",
@@ -720,14 +750,13 @@
         "The entire residential site and buyflow now run in Sitecore on the system: 45 sitemap pages plus 138 location pages. The brand lives in 98 palette values and 11 of 161 semantic tokens, so Figma and code share one vocabulary and shadcn upgrades stay cheap.",
     },
     sections: [
-      /* Library ─ unnumbered, right after the overview so a recruiter sees the
+      /* Library ─ right after the overview so a recruiter sees the
          scope first. Component list and grouping confirmed by Bohan 2026-12-06.
          Images: one 16:10 artwork per family, composed from real components
          (no Figma UI), like the cover. */
       {
         id: "library",
         nav: "Library",
-        unnumbered: true,
         title: "What's in the library",
         blocks: [
           {
@@ -1381,7 +1410,6 @@
       {
         id: "prototype",
         nav: "Prototype",
-        unnumbered: true,
         title: "Try the prototype",
         blocks: [
           {

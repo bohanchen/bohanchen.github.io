@@ -609,8 +609,18 @@ a { color: inherit; }
 }
 
 /* Narrative sections */
-.case-section { padding-top: var(--space-9); scroll-margin-top: calc(var(--nav-height) + var(--section-nav-height)); }
-.case-section__num { display: block; margin-bottom: var(--space-2); }
+/* A section opens on a full-width hairline with more space above it than a
+   sub-step gets (64px), so it reads as a new chapter. */
+.case-section {
+  margin-top: var(--space-9);
+  padding-top: var(--space-6);
+  border-top: var(--hairline-width) solid var(--hairline);
+  scroll-margin-top: calc(var(--nav-height) + var(--section-nav-height));
+}
+@media (min-width: 768px) {
+  .case-section { margin-top: var(--space-10); padding-top: var(--space-7); }
+}
+.case-section__eyebrow { margin-bottom: var(--space-3); }
 .case-section .heading { margin-bottom: var(--space-5); }
 
 /* AnnotatedFigure */

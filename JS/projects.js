@@ -852,13 +852,14 @@
       </section>`
       : "";
 
-    // Sections with unnumbered: true (e.g. the Library) skip the 01–04 count.
-    let num = 0;
+    // Sections carry no number: 01, 02… belong to the sub-steps inside them.
+    // Each section opens on a hairline with its section-nav name as an eyebrow,
+    // so the two heading levels use different kinds of marker.
     const body = sections
       .map(
         (s) => `
-        <section class="case-section${s.unnumbered ? " case-section--unnumbered" : ""}" id="${esc(s.id)}" aria-labelledby="${esc(s.id)}-title">
-          ${s.unnumbered ? "" : `<span class="case-section__num label">${String(++num).padStart(2, "0")}</span>`}
+        <section class="case-section" id="${esc(s.id)}" aria-labelledby="${esc(s.id)}-title">
+          ${s.nav ? `<p class="case-section__eyebrow label" aria-hidden="true">${esc(s.nav)}</p>` : ""}
           <h2 class="heading" id="${esc(s.id)}-title">${esc(s.title)}</h2>
           <div class="cs-blocks">${(s.blocks || []).map((b) => renderBlock(b, base)).join("")}</div>
         </section>`
