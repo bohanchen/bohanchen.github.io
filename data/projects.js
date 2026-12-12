@@ -1753,42 +1753,26 @@
         nav: "Decisions",
         title: "Key decisions",
         blocks: [
-          { type: "step", id: "first-round", num: "01", title: "First round UI → focused, quieter UI" },
+          { type: "step", id: "ai-look", num: "01", title: "Removing the \"AI look\"" },
           {
             type: "prose",
             paragraphs: [
-              "The earliest saved round was dark, put Dota 2 and CS2 side by side, and used a fantasy serif and glowing art behind the data. It read like every gaming fan app, and two games diluted both. v2 narrows to Dota 2, keeps game art to the game picker, and lets the data lead. What survived: the five skill pillars, a weekly focus, and numbered moments on the net-worth graph.",
-            ],
-          },
-          {
-            type: "figure",
-            ratio: "auto",
-            src: "assets/gamsio/01-first-round.webp",
-            alt: "First round UI: four dark phone screens with glowing star art and a fantasy serif, showing Dota 2 and Counter-Strike 2 side by side on the home, Today, profile and match screens, beside notes on what worked, what felt generic, what was too broad and what was hard to read.",
-            width: 2000,
-            height: 859,
-            zoom: true,
-            caption: "The earliest saved round, with notes on what carried into v2.",
-          },
-          { type: "step", id: "colour-type", num: "02", title: "Removing the \"AI look\": colour and type" },
-          {
-            type: "prose",
-            paragraphs: [
-              "I tested six directions against one question: does this look like a choice, or a template? Violet read as the default look of AI-generated apps. Tactical cobalt with mono labels felt like a dev tool, not a coach.",
+              "The first saved round was dark, with fantasy type and glowing art behind the data, and it put Dota 2 and CS2 side by side. It read like every gaming fan app, and two games diluted both, so I narrowed to Dota 2 and kept game art to the game picker.",
+              "Then I tested six colour directions against one question: does this look like a choice, or a template? Violet read as the default look of AI-generated apps. Tactical cobalt with mono labels felt like a dev tool, not a coach.",
               "**Final: Black & Gold.** Navy for dark surfaces and one gold action per screen, with black text on it: 10.4:1 contrast, where white on gold is only 2.0:1. I wrote the rules into a design.md, so every later screen, and every AI tool, follows them.",
             ],
           },
           {
             type: "figure",
             ratio: "auto",
-            src: "assets/gamsio/02-directions-key.webp",
-            alt: "The same Gamsio home screen in three directions. B, Soft violet: a chrome purple G logo and plain text. C, Tactical cobalt: mono labels and a bright blue Get started button. F, Black & Gold, the final: a navy band with a match report card, a gold win-rate tag, a large DM Sans headline and a gold Get started button with black text.",
-            width: 1492,
+            src: "assets/gamsio/01-look-progression.webp",
+            alt: "The Gamsio home screen in four versions. Round 1: dark red gradient, glowing star art, a fantasy serif and the headline Your post-match coach for Dota 2 and CS2. B, Soft violet: a chrome purple G logo and plain text. C, Tactical cobalt: mono labels and a bright blue Get started button. F, Black & Gold, the final: a navy band with a match report card, a gold win-rate tag, a large DM Sans headline and a gold Get started button with black text.",
+            width: 1999,
             height: 984,
             zoom: true,
-            caption: "The same Home screen in three of the six directions: the AI default, the dev tool, and the final.",
+            caption: "The same Home screen from the first round to the final: fantasy art and two games, the AI default, the dev tool, and Black & Gold.",
           },
-          { type: "step", id: "friends", num: "03", title: "Cutting a feature the data can't support" },
+          { type: "step", id: "friends", num: "02", title: "Cutting a feature the data can't support" },
           {
             type: "prose",
             paragraphs: [
@@ -1805,7 +1789,7 @@
             zoom: true,
             caption: "Before and after: live presence out, one list sorted by latest match in.",
           },
-          { type: "step", id: "coach", num: "04", title: "Coach summary" },
+          { type: "step", id: "coach", num: "03", title: "Coach summary" },
           {
             type: "split",
             paragraphs: [
