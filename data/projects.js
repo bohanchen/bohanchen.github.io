@@ -1869,11 +1869,10 @@
         ],
       },
       {
-        id: "learned",
-        nav: "Learnings",
-        title: "What I learned and next steps",
+        id: "next",
+        nav: "Next steps",
+        title: "Next steps",
         blocks: [
-          { type: "prose", paragraphs: ["[TODO: 2–3 sentences, in your words.]"] },
           {
             type: "cards",
             numbered: true,
