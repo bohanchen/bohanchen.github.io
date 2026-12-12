@@ -1444,12 +1444,12 @@
     status: "Exploration",
     oneLineHook: "Turning Dota 2 match data into one thing to fix next game.",
     tags: ["Mobile app", "Data visualization"],
-    role: "[TODO: e.g. Sole UX/UI designer]",
-    timeline: ["v1 2017: college interface design class", "v2 Dec 2026"],
-    teamScope: "[TODO: team, e.g. solo]",
+    role: "Sole UX/UI Designer",
+    timeline: ["2017: Interface Design class project", "2026: Personal project refresh"],
+    teamScope: "Personal project",
     meta: [
-      { label: "Tools", value: "[TODO: e.g. Figma, Claude]" },
-      { label: "Platform", value: "iOS 27, iPhone first · concept, unshipped" },
+      { label: "Tools", value: "Figma, Claude" },
+      { label: "Platform", value: "Mobile app" },
     ],
     links: [],
     // Home, Dashboard and Coach summary side by side, padded with the cover's
@@ -1467,7 +1467,7 @@
       decision:
         "Build the app around one loop, plan, play, review, and end the dashboard with a coach summary that names one thing to fix next game.",
       outcome:
-        "A player can name one thing to fix from their last match in under 60 seconds. [TODO: prototype test with 3–5 players, or state that it's planned.]",
+        "In a playtest with 5 Dota 2 players, all five found the match data easier to understand than the tool they use today, and the AI coach summary was a consistent favourite.",
     },
     sections: [
       {
@@ -1504,7 +1504,7 @@
             ],
           },
           { type: "note", text: "Sources: Esports Earnings · Esports Charts via Esports Insider · esports.net · Steambase." },
-          { type: "prose", paragraphs: ["[TODO: one or two sentences in your own words on why you came back to this project.]"] },
+          { type: "prose", paragraphs: ["**Why I came back:** the problem I picked in 2017 never went away. Players can pull up every stat, but still finish a match not knowing what to change. I wanted to see what the same idea becomes with everything I've learned since as a working designer, and this time, put it in front of real players."] },
         ],
       },
       {
@@ -1552,7 +1552,7 @@
             type: "prose",
             paragraphs: [
               "**Problem statement:** Dota 2 players who want to improve can find their stats easily but struggle to turn them into a specific change for their next game, especially on a phone.",
-              "**Success metric:** a player can name one thing to fix from their last match in under 60 seconds. [TODO: prototype test with 3–5 players, or state that it's planned.]",
+              "**Success metric:** a player can name one thing to fix from their last match in under 60 seconds. [TODO: was this task timed in the playtest? If so, add the result.]",
             ],
           },
         ],
@@ -1683,6 +1683,27 @@
         ],
       },
       {
+        id: "playtest",
+        nav: "Playtest",
+        title: "Playtest",
+        blocks: [
+          {
+            type: "stats",
+            items: [
+              { value: "5", label: "Dota 2 players tested the clickable prototype" },
+              { value: "2 + 3", label: "casual and avid players" },
+              { value: "20–35", label: "age range" },
+            ],
+          },
+          {
+            type: "prose",
+            paragraphs: [
+              "Every player found Gamsio's match data easier to understand than the tool they use today. The AI coach summary was a consistent favourite. [TODO: optional, one quote from a player about the summary.]",
+            ],
+          },
+        ],
+      },
+      {
         id: "learned",
         nav: "Learnings",
         title: "What I learned and next steps",
@@ -1692,7 +1713,7 @@
             type: "cards",
             numbered: true,
             items: [
-              { title: "Prototype test", body: "With 3–5 Dota players, against the 60-second metric." },
+              { title: "Timed test", body: "Run the 60-second task with a larger group across more ranks." },
               { title: "Dark mode", body: "Derived from the same tokens: navy surfaces, gold accent." },
               { title: "A second game", body: "Through the game picker. CS2 needs its own round timeline chart." },
             ],
