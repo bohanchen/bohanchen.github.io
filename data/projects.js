@@ -19,7 +19,9 @@
    meta         Optional extra metadata rows: [{ label, value }]
    links        [{ label, href }]; href: null shows a TODO
    heroImage    Image | null
-   tldr         { problem, decision, outcome } | null (null hides the TL;DR box)
+   tldr         { problem, decision, outcome, measured? } | null (null hides the TL;DR box)
+                Unshipped work labels the outcome "Success metrics"; measured: true
+                (an observed result, e.g. a playtest) keeps it "Outcome".
    sections     Ordered list: [{ id, nav, title, blocks: [Block] }]
                 `nav` is the label in the sticky section nav.
    footnote     Optional attribution / legal line after the last section
@@ -1468,6 +1470,7 @@
         "I built the app around one loop (plan, play, review) and ended the dashboard with a coach summary that names one thing to fix next game.",
       outcome:
         "I playtested the prototype with 5 Dota 2 players. All five found the match data easier to understand than the tool they use now, and the AI coach summary was a favourite across the group.",
+      measured: true,
     },
     sections: [
       {
@@ -1742,7 +1745,6 @@
             type: "prose",
             paragraphs: [
               "**Problem statement:** Dota 2 players who want to improve can find their stats in seconds, but turning them into a specific change for the next game is hard, especially on a phone.",
-              "**Success metric:** a player can name one thing to fix from their last match in under 60 seconds. [TODO: was this task timed in the playtest? If so, add the result.]",
             ],
           },
         ],
@@ -1876,7 +1878,7 @@
             type: "cards",
             numbered: true,
             items: [
-              { title: "Timed test", body: "Run the 60-second task with more players, across more ranks." },
+              { title: "Timed test", body: "Time how long players take to name one thing to fix from their last match, with more players across more ranks." },
               { title: "Dark mode", body: "Built from the same tokens, with navy surfaces and the gold accent." },
               { title: "A second game", body: "Added through the game picker. CS2 will need its own round timeline chart." },
             ],

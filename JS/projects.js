@@ -920,7 +920,8 @@
       </nav>`;
 
     // TL;DR: three cards (Problem → Key decision → Outcome), Lucide icons.
-    // Unshipped work swaps "Outcome" for "Success metrics" with a target icon.
+    // Unshipped work swaps "Outcome" for "Success metrics" with a target icon,
+    // unless tldr.measured says the outcome was observed (e.g. a playtest).
     const TLDR_ICONS = {
       problem: '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>',
       decision: '<path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/>',
@@ -941,7 +942,11 @@
         <ul class="pf-tldr__list">
           ${tldrCard("problem", "Problem", p.tldr.problem)}
           ${tldrCard("decision", "Key decision", p.tldr.decision)}
-          ${tldrCard(unshipped ? "metrics" : "outcome", unshipped ? "Success metrics" : "Outcome", p.tldr.outcome)}
+          ${(() => {
+            // tldr.measured: the outcome is an observed result (e.g. a playtest), not a target.
+            const target = unshipped && !p.tldr.measured;
+            return tldrCard(target ? "metrics" : "outcome", target ? "Success metrics" : "Outcome", p.tldr.outcome);
+          })()}
         </ul>
       </section>`
       : "";
