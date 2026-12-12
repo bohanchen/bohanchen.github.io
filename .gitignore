@@ -12,3 +12,5 @@ assets/ibm/V2/
 # The site uses optimized copies in assets/gamsio/ and gamsio/prototype/assets/.
 assets/gamsio/gamsio-handoff/
 assets/gamsio/gamsio-handoff.zip
+# Original 2017 sketch photos; the site uses cleaned copies (assets/gamsio/sketch-*.webp).
+assets/gamsio/sketch-2017/

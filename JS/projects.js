@@ -399,7 +399,7 @@
       </ul>`,
 
     columns: (b) => `
-      <ul class="cs-columns">
+      <ul class="cs-columns" data-count="${b.items.length}">
         ${b.items
           .map(
             (c) => `<li class="cs-column">

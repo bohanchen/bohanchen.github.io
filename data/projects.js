@@ -1508,6 +1508,112 @@
         ],
       },
       {
+        id: "origin",
+        nav: "2017",
+        title: "Where it started: 2017",
+        blocks: [
+          {
+            type: "prose",
+            paragraphs: [
+              "The class began with a speculative prompt: \"In the future, ___ might have access to ___ data.\" My answer was players' own match data, used to improve how they play, with AI decisions and a machine that \"can learn over time\". In 2017 that last part was speculation.",
+            ],
+          },
+          {
+            type: "grid",
+            layout: "pair",
+            figures: [
+              {
+                src: "assets/gamsio/sketch-worksheet-1.webp",
+                alt: "Class worksheet, hand-filled: In the future, esports teams might have access to players' online gaming data, resulting in better player management and improved game play. Four concept sketches: a player skill card with a radar, a weekly online activity calendar, game movement on the map, and a player comparison radar. Side answers: Big Data Analyzer; AI decision, movement prediction; affects gamers, players and game designers; machine can learn over time.",
+                width: 1200,
+                height: 800,
+                ratio: "3/2",
+                zoom: true,
+              },
+              {
+                src: "assets/gamsio/sketch-worksheet-2.webp",
+                alt: "Second class worksheet: In the future, esports teams and gamers might have access to players' performance data, resulting in learning game behaviours and decision making. A phone concept sketched in three panels: profile with win rate bar and skill radar, a map with a timeline of items, and GPM and XPM line charts.",
+                width: 1200,
+                height: 800,
+                ratio: "3/2",
+                zoom: true,
+              },
+            ],
+            caption: "The speculative worksheets from class, 2017.",
+          },
+          {
+            type: "split",
+            paragraphs: [
+              "On paper I worked out which data matters before drawing any screens: the six radar axes (Overall, KDA, Farm, Push, Survive, Damage) and the numbers behind them, such as last hits, denies, GPM and XPM.",
+              "Then the flow: log in, a profile with recent matches, and a match view with the map and a timeline.",
+            ],
+            figure: {
+              src: "assets/gamsio/sketch-notebook.webp",
+              alt: "Notebook page of pen sketches: a log in and sign up flow into a profile with recent matches and a match screen with a map, tabs for profile, heroes, items and esports, a hexagonal skill radar labelled Overall, KDA, Farm, Push, Survive and Damage, and a metric list: skill, MMR, last hit, deny, GPM, XPM.",
+              width: 1200,
+              height: 900,
+              zoom: true,
+            },
+          },
+          {
+            type: "figure",
+            ratio: "auto",
+            src: "assets/gamsio/sketch-wireframes.webp",
+            alt: "Eight wireframe sketches on a dot grid. Top row: splash with Log in and Sign up, log in with email and password, the Gamsio home with name, ID, stat boxes and a match list over a four-icon tab bar, and Player Profile with stats and a skill radar. Bottom row: Player Profile analysis with radar, rating and win rate bars; Match ID with Radiant Victory 51 to 24, a map and a timeline; Player Profile roles and lanes donut with core and support plus a hero list; Match ID net worth graph between Dire and Radiant and a team list.",
+            width: 1920,
+            height: 1378,
+            zoom: true,
+            caption: "The 2017 wireframe sketches. Most of these ideas are still in the 2026 app.",
+          },
+          { type: "step", id: "survived", num: "01", title: "What survived nine years" },
+          {
+            type: "table",
+            columns: ["Idea", "2017", "2026"],
+            rows: [
+              ["Skill radar", "Six axes: Overall, KDA, Farm, Push, Survive, Damage", "The same six axes, plus a Legend average to compare against and a Fix next line"],
+              ["Net worth moments", "Replay timeline with keyframes such as First blood and Team kill", "Numbered moments on the net worth chart: first blood, smoke, Roshan"],
+              ["Activity", "Daily calendar, green or red for more wins or more losses", "Heatmap of matches played. Results are always written as Win or Loss, never colour alone"],
+              ["Roles", "Donut chart: 92% core, with the lane split", "Bars: 92% core, then safe, mid, off lane and support"],
+              ["Match header", "Radiant Victory and the score over both hero lineups", "The same header, quieter: Radiant victory 51–34"],
+              ["AI review", "A replay that would use AI to show what went well and what to improve (a concept)", "The coach summary, written by Apple's on-device model"],
+            ],
+            caption: "Keeping these was a decision too: each one already answered a question players ask after a match.",
+          },
+          { type: "step", id: "ia", num: "02", title: "From data types to player tasks" },
+          {
+            type: "prose",
+            paragraphs: [
+              "The 2017 flow organized the app by data type and mapped 16 screens after log-in, but three of its four tabs never got past a placeholder. The 2026 app is organized by what players do after a match, in 5 screens.",
+            ],
+          },
+          {
+            type: "columns",
+            items: [
+              {
+                title: "2017 · by data type",
+                question: "Tabs: Player · Hero · Ranking · Events",
+                points: [
+                  "16 screens after log-in",
+                  "Hero, Ranking and Events stayed placeholders",
+                  "Player profile split into Overview, Match and Hero views: 6 screens",
+                  "Match details and replay: 6 more screens",
+                ],
+              },
+              {
+                title: "2026 · by player task",
+                question: "Tabs: Profile · Matches · Friends · Analysis",
+                points: [
+                  "5 screens after onboarding",
+                  "Profile: rank, the last 20 games and the coach summary",
+                  "Matches opens one Match detail screen: net worth chart and scoreboard",
+                  "Analysis gathers the old profile analysis: radar, roles, activity",
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      {
         id: "research",
         nav: "Research",
         title: "Research highlights",
@@ -1630,6 +1736,7 @@
           {
             type: "split",
             paragraphs: [
+              "In 2017 I designed a match replay that would use AI to tell players what they did well and what to improve. The technology for that wasn't practical yet. In 2026 it is, and it runs on the phone.",
               "The dashboard ends with a coach summary for the last match, last 5 or last 20 games: one headline, the evidence, what to keep doing, and one thing to fix next game. On a win it flips to what won the game.",
               "Built to run on Apple's on-device Foundation Models framework: numbers are computed in code, the model only writes the summary, so it stays private, works offline and doesn't invent stats. Older phones fall back to rule-based text.",
               "The card says plainly that the summary is written by AI. No sparkles, no \"AI\" badge.",
