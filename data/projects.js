@@ -1469,7 +1469,7 @@
       decision:
         "I built the app around one loop (plan, play, review) and ended the dashboard with a coach summary that names one thing to fix next game.",
       outcome:
-        "I playtested the prototype with 5 Dota 2 players. All five found the match data easier to understand than the tool they use now, and the AI coach summary was a favourite across the group.",
+        "I playtested the prototype with 5 Dota 2 players. All five found the match data easier to understand than the websites they use now, and the AI coach summary was a favourite across the group.",
       measured: true,
     },
     sections: [
@@ -1863,7 +1863,7 @@
           {
             type: "prose",
             paragraphs: [
-              "All five found Gamsio's match data easier to read than the tool they use today, and the AI coach summary was a favourite across the group. [TODO: optional, one quote from a player about the summary.]",
+              "Players told me Gamsio was very useful in their post-game review, and that the information was much easier to review than on the other websites they use. The AI coach summary was a favourite across the group.",
             ],
           },
         ],
@@ -1878,9 +1878,10 @@
             type: "cards",
             numbered: true,
             items: [
-              { title: "Timed test", body: "Time how long players take to name one thing to fix from their last match, with more players across more ranks." },
               { title: "Dark mode", body: "Built from the same tokens, with navy surfaces and the gold accent." },
-              { title: "A second game", body: "Added through the game picker. CS2 will need its own round timeline chart." },
+              { title: "Post-match widget", body: "An iOS widget that shows the match summary and how the player performed, soon after each match ends." },
+              { title: "From prototype to app", body: "Build Gamsio as a working iOS app instead of a clickable prototype." },
+              { title: "More game visualizations", body: "Add more charts for reviewing a match." },
             ],
           },
         ],
