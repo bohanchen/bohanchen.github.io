@@ -467,7 +467,14 @@ a { color: inherit; }
    On wide screens with a mouse it becomes a scroll area showing the full-length
    screen. The page takes over scrolling once a screen reaches its end.
    Keep this query in sync with DEVICE_SCROLL_QUERY in JS/projects.js. */
-.device-scroll, .device-still { height: 100%; overflow: hidden; }
+.device-scroll, .device-still { position: relative; height: 100%; overflow: hidden; }
+
+/* A screen's sticky bottom action bar (stickyBar in the data): pinned to the
+   bottom of the still, top-cropped screen; sticky while the screen scrolls. */
+.device-pair img.device-sticky, .device-phone img.device-sticky {
+  position: absolute; left: 0; bottom: 0; z-index: 1;
+  width: 100%; height: auto; pointer-events: none;
+}
 
 /* Card variant: the same pair, centred inside the 16:10 card frame.
    Padding and gap are % of the card width so the pair scales with the card
@@ -486,6 +493,8 @@ a { color: inherit; }
   .device-scroll:focus-visible { outline: var(--focus-ring) solid var(--ink); outline-offset: -2px; }
   .device-scroll .pf-zoom { height: auto; }
   .device-pair .device-scroll img, .device-phone .device-scroll img { height: auto; object-fit: fill; }
+  /* In flow after the page, so the bar sits at its end once scrolled down. */
+  .device-pair .device-scroll img.device-sticky, .device-phone .device-scroll img.device-sticky { position: sticky; }
   .device-scroll .pf-zoom:hover img { transform: none; }
   .device-pair__hint { display: inline; }
 }

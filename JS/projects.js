@@ -52,12 +52,20 @@
   //                         no buttons, no scroll regions, lazy-loaded; the
   //                         phone image is decorative so the link isn't read twice.
   // One screen inside a device: a scroll region (interactive) or a still image.
+  // stickyBar (optional): a screen's bottom action bar, exported on its own
+  // and left out of the page image. It stays pinned to the bottom of the
+  // screen, in the still view and while the screen scrolls, as it would in
+  // the app. Decorative: the screen's alt text names its actions.
   function deviceScreen(base, image, { interactive, label, decorative = false, eager = false }) {
+    const sb = image && image.stickyBar;
+    const bar = sb && sb.src
+      ? `<img class="device-sticky" src="${esc(asset(base, sb.src))}" alt="" width="${Number(sb.width)}" height="${Number(sb.height)}" decoding="async"${eager ? "" : ' loading="lazy"'} />`
+      : "";
     if (interactive) {
-      return `<div class="device-scroll" data-scroll-label="${esc(label)}">${media(base, { ...image, fit: "top", zoom: true }, "[TODO: add screen]", { eager })}</div>`;
+      return `<div class="device-scroll" data-scroll-label="${esc(label)}">${media(base, { ...image, fit: "top", zoom: true }, "[TODO: add screen]", { eager })}${bar}</div>`;
     }
     const still = decorative ? { ...image, alt: "" } : image;
-    return `<div class="device-still">${media(base, { ...still, fit: "top", zoom: false }, "[TODO: add screen]")}</div>`;
+    return `<div class="device-still">${media(base, { ...still, fit: "top", zoom: false }, "[TODO: add screen]")}${bar}</div>`;
   }
 
   // The standard phone (390x844 screen). Used by devicePair and by the
