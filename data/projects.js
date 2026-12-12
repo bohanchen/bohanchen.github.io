@@ -1760,7 +1760,7 @@
             paragraphs: [
               "My first saved round was dark, with fantasy type and glowing art behind the data, and it put Dota 2 and CS2 side by side. It looked like every other gaming fan app. Splitting each screen between two games also weakened both, so I cut it to Dota 2 and kept game art on the game picker only.",
               "Next I tried six colour directions, judging each one by whether it looked chosen or looked like a template. Violet came across as the default AI-generated app. Tactical cobalt with mono labels felt like a developer tool.",
-              "I went with Black & Gold. Dark surfaces are navy, and each screen gets one gold action with black text on it (10.4:1 contrast; white on gold only reaches 2.0:1). I wrote these rules into a design.md that every later screen, and every AI tool I used, had to follow.",
+              "I went with Black & Gold. Dark surfaces are navy, and each screen gets one gold action with black text on it (10.4:1 contrast; white on gold only reaches 2.0:1). I wrote these rules into a design.md that every later screen, and every AI tool I used, had to follow. I used Claude to summarize research, generate screen variations and build the design system boards, then reviewed every screen and corrected it by hand.",
             ],
           },
           {
@@ -1830,20 +1830,6 @@
             height: 2292,
             zoom: true,
             caption: "The foundations board.",
-          },
-        ],
-      },
-      {
-        id: "process",
-        nav: "Process",
-        title: "How I worked with AI",
-        blocks: [
-          {
-            type: "prose",
-            paragraphs: [
-              "[TODO: review and adjust this paragraph so it's accurate in your own words.]",
-              "I used Claude to summarize secondary research, generate screen variations and build the design system boards. The decisions were mine: narrowing to Dota 2, rejecting the generic and purple rounds, picking Black & Gold, writing the design rules, cutting live presence and defining the coach summary. I reviewed every screen and corrected it by hand through comments.",
-            ],
           },
         ],
       },
