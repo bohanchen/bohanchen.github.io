@@ -14,3 +14,5 @@ assets/gamsio/gamsio-handoff/
 assets/gamsio/gamsio-handoff.zip
 # Original 2017 sketch photos; the site uses cleaned copies (assets/gamsio/sketch-*.webp).
 assets/gamsio/sketch-2017/
+# Original 2017 UI exports; the site uses WebP copies (assets/gamsio/2017-*.webp).
+assets/gamsio/2017-UI/
