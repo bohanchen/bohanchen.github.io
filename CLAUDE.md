@@ -37,7 +37,7 @@ Avoid the "AI-generated template" look at all costs.
    - Concise credential line (current role / background / location) + direct links (`Email`, `LinkedIn`, `GitHub`).
    - First project card peeks above or right at the fold on mobile to immediately signal real work.
 3. **Selected Work — 6 Flagship Projects:**
-   - Single-column stack on mobile (`1fr`, `32px–40px` vertical gap) expanding to a clean 2-column editorial grid on desktop (`768px+`, `48px` gap).
+   - Single-column stack on mobile (`1fr`, `32px–40px` vertical gap) expanding to one wide row per project on desktop (`1024px+`: 16:10 image left at 7/12, text right at 5/12, `48px` column gap, `64px` between rows). Works for any project count, with no half-empty last row.
    - Card anatomy: High-res `16:10` preview frame → Project Title + Year/Context/Status → 1-line problem/outcome hook → 2–3 plain-text metadata tags (separated by `·`, not bulky colored pills).
 4. **Dedicated Case Study View (For Each of the 6 Projects):**
    Structured for a <60-second Big Tech hiring manager scan:

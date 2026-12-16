@@ -255,6 +255,7 @@ a { color: inherit; }
   line-height: 1.05;
   font-weight: var(--weight-display);
   letter-spacing: var(--tracking-display);
+  text-wrap: balance; /* even line lengths, no one-word last line */
 }
 
 @media (min-width: 768px) {
@@ -266,8 +267,10 @@ a { color: inherit; }
   display: grid; grid-template-columns: 1fr; gap: var(--fluid-grid-gap);
   margin: 0; padding: 0; list-style: none;
 }
-@media (min-width: 768px) {
-  .pf-grid { grid-template-columns: 1fr 1fr; gap: var(--space-8); }
+/* Desktop: one wide row per project, image left (7/12), text right (5/12).
+   Works for any project count: no half-empty last row. */
+@media (min-width: 1024px) {
+  .pf-grid { gap: var(--space-9); }
 }
 
 .pf-card { display: block; color: inherit; text-decoration: none; border-radius: var(--radius-md); }
@@ -294,6 +297,13 @@ a { color: inherit; }
 .pf-card__meta { margin-top: var(--space-2); font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.02em; text-transform: uppercase; }
 .pf-card__hook { margin-top: var(--space-2); line-height: 1.5; }
 .pf-card__tags { margin-top: var(--space-3); }
+@media (min-width: 1024px) {
+  .pf-card {
+    display: grid; grid-template-columns: 7fr 5fr;
+    gap: var(--space-8); align-items: center;
+  }
+  .pf-card__body { padding-top: 0; }
+}
 
 /* Placeholder wherever a real visual is still TODO */
 .pf-ph {
