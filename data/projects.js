@@ -1444,7 +1444,7 @@
     company: "Concept app",
     year: "2017 · redesigned 2026",
     status: "Exploration",
-    oneLineHook: "Turning Dota 2 match data into one thing to fix next game.",
+    oneLineHook: "Using data visualization and an AI coach to help Dota 2 players improve their next game.",
     tags: ["Mobile app", "Data visualization"],
     role: "Sole UX/UI Designer",
     timeline: ["2017: Interface Design class project", "2026: Personal project refresh"],
