@@ -744,7 +744,7 @@
     year: "2025 – present",
     status: "Shipped",
     oneLineHook:
-      "I took over an agency starter system that couldn't scale, and rebuilt it mid-migration with a three-person design team.",
+      "Rebuilt a scalable design system mid-migration with a small design team.",
     thesis:
       "On a lean team, the best design system is the one engineering already uses. I kept shadcn's structure, changed only what makes it Sparklight, and built custom only where stock components fell short.",
     tags: ["Design systems", "CMS"],
@@ -1444,7 +1444,7 @@
     company: "Concept app",
     year: "2017 · redesigned 2026",
     status: "Exploration",
-    oneLineHook: "Using data visualization and an AI coach to help Dota 2 players improve their next game.",
+    oneLineHook: "Designed a mobile app that uses data visualization and an AI coach summary to help Dota 2 players improve their next game.",
     tags: ["Mobile app", "Data visualization"],
     role: "Sole UX/UI Designer",
     timeline: ["2017: Interface Design class project", "2026: Personal project refresh"],
