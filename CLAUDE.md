@@ -32,7 +32,7 @@ Avoid the "AI-generated template" look at all costs.
 
 ## 4. Information Architecture & Page Structure
 1. **Top Navigation:** Sticky minimal bar (`backdrop-filter: blur(12px)`) with Name on the left; `Work`, `About`, `Resume` (PDF), and `Email` on the right.
-2. **Hero (Above the Fold on Mobile & Desktop):**
+2. **Hero (Above the Fold on Mobile & Desktop):** full-bleed hairline grid background (`--grid-cell`), fading out at the bottom.
    - Left-aligned positioning headline (1–2 crisp sentences stating discipline, craft, and impact domain).
    - Concise credential line (current role / background / location) + direct links (`Email`, `LinkedIn`, `GitHub`).
    - First project card peeks above or right at the fold on mobile to immediately signal real work.
@@ -45,8 +45,9 @@ Avoid the "AI-generated template" look at all costs.
    - **TL;DR Impact & Outcome Summary:** 3–4 scannable bullets summarizing Problem → Key Decision → Observable Outcome (or Defined Success Metrics for unshipped work).
    - **Narrative Sections:** (1) Context & Problem, (2) Constraints & Key Trade-offs (showing *why* Option B beat Option A), (3) Final Solution & Annotated Artifacts, (4) Outcome, Metrics & Reflection.
    - **Bottom Case Study Switcher:** Seamless `Previous Project` / `Next Project` navigation so reviewers can browse all 6 projects without returning home.
-5. **About & Experience Footer:**
-   - Concise bio, compact role/education history table/list, and a clean footer with one-click email copy (`Copied!` state).
+5. **Companies & Clients Banner (homepage, under the hero):** auto-scrolling logo row with a visible `Pause`/`Play` button, paused on hover, and a static wrapping row under `prefers-reduced-motion`. Logo slots stay `[TODO: … logo]` placeholders until real logos are supplied.
+6. **Testimonials (homepage, last section):** "What others said" carousel of real quotes only (`[TODO: …]` until supplied). Native horizontal scroll with snap, one dot per testimonial showing which are in view, Previous/Next arrows at the bottom right that switch off at either end.
+7. **Footer:** clean footer with direct links. The short bio lives in the hero, left-aligned under the headline; there is no separate work-history list.
 
 ## 5. Legacy Work, Unshipped Projects & Honest Impact Rules
 - **No Fabricated Numbers:** Never invent conversion lifts, user counts, or analytics percentages. When quantitative post-launch metrics are unavailable, structure outcomes around verifiable proxies:

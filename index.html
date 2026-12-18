@@ -19,7 +19,7 @@
         <a class="pf-nav__name pf-nav__name--lg" href="index.html">Bohan Chen</a>
         <ul class="pf-nav__links">
           <li><a class="pf-nav__link" href="#work">Work</a></li>
-          <li><a class="pf-nav__link" href="#about">About</a></li>
+          <!-- About link hidden until the About page exists: <li><a class="pf-nav__link" href="about.html">About</a></li> -->
           <!-- TODO: add resume.pdf to the repo root -->
         </ul>
       </nav>
@@ -27,9 +27,53 @@
 
     <main id="main">
       <!-- Hero -->
-      <section class="hero container" aria-labelledby="hero-title">
-        <p class="pf-status hero__status">Available for select roles</p>
-        <h1 class="hero__headline" id="hero-title">I’m Bohan. I make complex enterprise software easy to use.</h1>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__inner container">
+          <p class="pf-status hero__status">Available for select roles</p>
+          <h1 class="hero__headline" id="hero-title">I’m Bohan, a senior UX/UI and product designer.</h1>
+          <p class="hero__bio" id="about">
+            Currently at Cable ONE, with 8+ years of experience. Before that I worked at Charter Communications, IBM and
+            IBM Research, and taught design studies at Parsons School of Design.
+          </p>
+        </div>
+      </section>
+
+      <!-- Companies and clients: auto-scrolling logo banner. Logos are one-colour masks (assets/logos/mono/), painted with --ink-muted in CSS. -->
+      <section class="clients" aria-labelledby="clients-title">
+        <div class="container">
+          <div class="clients__head">
+            <h2 class="label" id="clients-title">Companies and clients I’ve worked with</h2>
+            <button class="text-link clients__toggle" type="button" aria-pressed="false" data-marquee-toggle>Pause</button>
+          </div>
+          <div class="marquee" data-marquee>
+            <div class="marquee__track">
+            <ul class="marquee__list">
+              <li class="logo" role="img" aria-label="Cable ONE" style="--ratio: 480 / 74; -webkit-mask-image: url(assets/logos/mono/cable-one.png); mask-image: url(assets/logos/mono/cable-one.png)"></li>
+              <li class="logo" role="img" aria-label="Sparklight" style="--ratio: 374 / 96; -webkit-mask-image: url(assets/logos/mono/sparklight.png); mask-image: url(assets/logos/mono/sparklight.png)"></li>
+              <li class="logo" role="img" aria-label="Charter Communications" style="--ratio: 321 / 96; -webkit-mask-image: url(assets/logos/mono/charter.png); mask-image: url(assets/logos/mono/charter.png)"></li>
+              <li class="logo" role="img" aria-label="Spectrum" style="--ratio: 459 / 96; -webkit-mask-image: url(assets/logos/mono/spectrum.png); mask-image: url(assets/logos/mono/spectrum.png)"></li>
+              <li class="logo" role="img" aria-label="ITG, powered by Storyteq" style="--ratio: 319 / 96; -webkit-mask-image: url(assets/logos/mono/itg-storyteq.png); mask-image: url(assets/logos/mono/itg-storyteq.png)"></li>
+              <li class="logo" role="img" aria-label="IBM" style="--ratio: 257 / 96; -webkit-mask-image: url(assets/logos/mono/ibm.png); mask-image: url(assets/logos/mono/ibm.png)"></li>
+              <li class="logo" role="img" aria-label="OnePlus" style="--ratio: 403 / 96; -webkit-mask-image: url(assets/logos/mono/oneplus.png); mask-image: url(assets/logos/mono/oneplus.png)"></li>
+              <li class="logo" role="img" aria-label="ShareBuilder 401k" style="--ratio: 480 / 65; -webkit-mask-image: url(assets/logos/mono/sharebuilder-401k.png); mask-image: url(assets/logos/mono/sharebuilder-401k.png)"></li>
+              <li class="logo" role="img" aria-label="Parsons School of Design" style="--ratio: 431 / 96; -webkit-mask-image: url(assets/logos/mono/parsons.png); mask-image: url(assets/logos/mono/parsons.png)"></li>
+              <li class="logo" role="img" aria-label="MICA" style="--ratio: 382 / 96; -webkit-mask-image: url(assets/logos/mono/mica.png); mask-image: url(assets/logos/mono/mica.png)"></li>
+            </ul>
+            <ul class="marquee__list" aria-hidden="true">
+              <li class="logo" role="img" aria-label="Cable ONE" style="--ratio: 480 / 74; -webkit-mask-image: url(assets/logos/mono/cable-one.png); mask-image: url(assets/logos/mono/cable-one.png)"></li>
+              <li class="logo" role="img" aria-label="Sparklight" style="--ratio: 374 / 96; -webkit-mask-image: url(assets/logos/mono/sparklight.png); mask-image: url(assets/logos/mono/sparklight.png)"></li>
+              <li class="logo" role="img" aria-label="Charter Communications" style="--ratio: 321 / 96; -webkit-mask-image: url(assets/logos/mono/charter.png); mask-image: url(assets/logos/mono/charter.png)"></li>
+              <li class="logo" role="img" aria-label="Spectrum" style="--ratio: 459 / 96; -webkit-mask-image: url(assets/logos/mono/spectrum.png); mask-image: url(assets/logos/mono/spectrum.png)"></li>
+              <li class="logo" role="img" aria-label="ITG, powered by Storyteq" style="--ratio: 319 / 96; -webkit-mask-image: url(assets/logos/mono/itg-storyteq.png); mask-image: url(assets/logos/mono/itg-storyteq.png)"></li>
+              <li class="logo" role="img" aria-label="IBM" style="--ratio: 257 / 96; -webkit-mask-image: url(assets/logos/mono/ibm.png); mask-image: url(assets/logos/mono/ibm.png)"></li>
+              <li class="logo" role="img" aria-label="OnePlus" style="--ratio: 403 / 96; -webkit-mask-image: url(assets/logos/mono/oneplus.png); mask-image: url(assets/logos/mono/oneplus.png)"></li>
+              <li class="logo" role="img" aria-label="ShareBuilder 401k" style="--ratio: 480 / 65; -webkit-mask-image: url(assets/logos/mono/sharebuilder-401k.png); mask-image: url(assets/logos/mono/sharebuilder-401k.png)"></li>
+              <li class="logo" role="img" aria-label="Parsons School of Design" style="--ratio: 431 / 96; -webkit-mask-image: url(assets/logos/mono/parsons.png); mask-image: url(assets/logos/mono/parsons.png)"></li>
+              <li class="logo" role="img" aria-label="MICA" style="--ratio: 382 / 96; -webkit-mask-image: url(assets/logos/mono/mica.png); mask-image: url(assets/logos/mono/mica.png)"></li>
+            </ul>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- Selected work -->
@@ -44,62 +88,91 @@
         <noscript><p class="meta">Project list needs JavaScript.</p></noscript>
       </section>
 
-      <!-- About + experience -->
-      <section class="section container" id="about" aria-labelledby="about-title">
-        <div class="section__head">
-          <h2 class="heading" id="about-title">About</h2>
-        </div>
-        <div class="about">
-          <div class="about__bio prose">
-            <p>
-              I'm a senior UX/UI designer at Cable ONE with 8+ years of experience. Before that I worked at Charter
-              Communications, IBM and IBM Research, and taught design studies at Parsons School of Design.
-            </p>
-            <p>
-              My work runs from user research and wireframing to prototyping and usability testing. I like taking on
-              complex problems and turning them into simple, usable products.
-            </p>
-          </div>
-          <div>
-            <h3 class="label">Experience</h3>
-            <ul class="history" style="margin-top: var(--space-3)">
-              <li class="history__item">
-                <span class="history__role">Senior UX/UI Designer</span>
-                <span class="history__org">Cable ONE</span>
-                <span class="history__when">2025–Present</span>
-              </li>
-              <li class="history__item">
-                <span class="history__role">Senior UX/UI Designer</span>
-                <span class="history__org">Charter Communications, via ITG · UX/UI Designer 2020–2023, Senior from 2023</span>
-                <span class="history__when">2020–2025</span>
-              </li>
-              <li class="history__item">
-                <span class="history__role">UX Designer</span>
-                <span class="history__org">OnePlus, via Parsons School of Design</span>
-                <span class="history__when">2020</span>
-              </li>
-              <li class="history__item">
-                <span class="history__role">UX/UI Designer</span>
-                <span class="history__org">IBM · Contract</span>
-                <span class="history__when">2019</span>
-              </li>
-              <li class="history__item">
-                <span class="history__role">UX Researcher</span>
-                <span class="history__org">IBM, Cognitive and Immersive Systems Lab · Contract</span>
-                <span class="history__when">2017–2018</span>
-              </li>
-            </ul>
-            <h3 class="label" style="margin-top: var(--space-6)">Education</h3>
-            <ul class="history" style="margin-top: var(--space-3)">
-              <li class="history__item">
-                <span class="history__role">M.F.A., Design &amp; Technology</span>
-                <span class="history__org">Parsons School of Design</span>
-              </li>
-              <li class="history__item">
-                <span class="history__role">B.S., Human-Computer Interaction</span>
-                <span class="history__org">Rensselaer Polytechnic Institute</span>
-              </li>
-            </ul>
+      <!-- Testimonials: swipe / scroll carousel, arrows bottom right, centred dots show position (display only) -->
+      <section class="section container" id="testimonials" aria-labelledby="testimonials-title">
+        <h2 class="heading" id="testimonials-title">What others said</h2>
+        <p class="meta testimonials__intro">From managers and colleagues I’ve worked with.</p>
+
+        <div class="carousel" data-carousel>
+          <ul class="carousel__track" tabindex="0" aria-label="Testimonials, scrolls sideways">
+            <li class="quote-card" id="testimonial-1" aria-label="1 of 4">
+              <figure>
+                <blockquote><p>“Bohan is an incredibly talented UX designer! He asks the right questions, anticipates roadblocks, and advocates for the end user.”</p></blockquote>
+                <figcaption class="quote-card__by">
+                  <span class="quote-card__name">Rachel Leake</span>
+                  <span>Former Creative Director, Spectrum · Managed Bohan directly</span>
+                </figcaption>
+                <details class="quote-card__more">
+                  <summary>Read full recommendation</summary>
+                  <div class="quote-card__full">
+                    <p>Bohan is an incredibly talented UX designer! He asks the right questions, anticipates roadblocks, and advocates for the end user. He creates thoughtful, data-informed design and iterates quickly on feedback. His backend knowledge allows him to know how his designs affect development and works across departments for a seamless handoff. Teammates look up to [him] because of his innate leadership style. His visual design skills are also amazing and he understands the importance of consistent branding across everything from animation, iconography, and media ads. He is literally everything you want in both a designer and a colleague. He is super talented and a joy to work with! Any team would be lucky to have him!</p>
+                  </div>
+                </details>
+              </figure>
+            </li>
+            <li class="quote-card" id="testimonial-2" aria-label="2 of 4">
+              <figure>
+                <blockquote><p>“He really tries to listen and understand the project at hand to deliver the best product every time. His passion is evident in his work.”</p></blockquote>
+                <figcaption class="quote-card__by">
+                  <span class="quote-card__name">Ryan Cayer</span>
+                  <span>Former CEO, Haddad and Partners · Managed Bohan directly</span>
+                </figcaption>
+                <details class="quote-card__more">
+                  <summary>Read full recommendation</summary>
+                  <div class="quote-card__full">
+                    <p>I can’t say enough good things about Bohan. In addition to being a talented UX/UI designer, he’s a quick learner and a great team player.</p>
+                    <p>His passion for design and his desire to continually learn and improve his abilities and mastery of different skills and media make him a nice addition to any team.</p>
+                    <p>He really tries to listen and understand the project at hand to deliver the best product every time. His passion is evident in his work. The entire time I worked with him, he was always taking extra time outside of work to improve and learn. Besides all that, he’s genuinely a really good guy. Any team or agency would be lucky to have him.</p>
+                  </div>
+                </details>
+              </figure>
+            </li>
+            <li class="quote-card" id="testimonial-3" aria-label="3 of 4">
+              <figure>
+                <blockquote><p>“He combines strong problem-solving abilities with a keen eye for intuitive design, consistently delivering high-quality work under tight deadlines.”</p></blockquote>
+                <figcaption class="quote-card__by">
+                  <span class="quote-card__name">Christine Cyphers, PMP, CSM</span>
+                  <span>Former Senior Project Manager, Spectrum · Worked with Bohan on the same team</span>
+                </figcaption>
+                <details class="quote-card__more">
+                  <summary>Read full recommendation</summary>
+                  <div class="quote-card__full">
+                    <p>I had the pleasure of working with Bohan for 3 years as a UI/UX designer on e-commerce web design projects for a demanding client. I highly recommend him as a skilled UI/UX designer, as he combines strong problem-solving abilities with a keen eye for intuitive design, consistently delivering high-quality work under tight deadlines. Bohan thrives in fast-paced environments, seamlessly collaborating with teams and managing demanding clients with professionalism and efficiency. He frequently provided multiple design and functionality options to ensure the best possible user experience, adapting quickly to feedback and iterating with precision.</p>
+                    <p>Beyond his expertise, Bohan’s positive attitude and sense of humor make him a joy to work with. He fosters a collaborative and creative atmosphere, always contributing fresh ideas and a solutions-oriented mindset while continually seeking growth as a designer. More than just a talented designer, he is a fantastic team player who uplifts those around him with his enthusiasm and dedication. Any team would be lucky to have him!</p>
+                  </div>
+                </details>
+              </figure>
+            </li>
+            <li class="quote-card" id="testimonial-4" aria-label="4 of 4">
+              <figure>
+                <blockquote><p>“His ability to break down complex systems into intuitive interfaces, combined with a strong visual sensibility, made his contributions stand out.”</p></blockquote>
+                <figcaption class="quote-card__by">
+                  <span class="quote-card__name">Steven Chiang</span>
+                  <span>Former Senior UX Lead, IBM · Senior to Bohan, didn’t manage him directly</span>
+                </figcaption>
+                <details class="quote-card__more">
+                  <summary>Read full recommendation</summary>
+                  <div class="quote-card__full">
+                    <p>I had the pleasure of meeting Bohan during his internship with the IBM Watson IoT team, where he collaborated on a prototype focused on monitoring Asset health in factories. While we didn’t work directly together, I had the opportunity to observe his growth and enthusiasm during his visit to the IBM Shanghai Design Studio.</p>
+                    <p>Bohan demonstrated a solid grasp of UX fundamentals, particularly in information architecture and UI design. His ability to break down complex systems into intuitive interfaces, combined with a strong visual sensibility, made his contributions stand out. It was clear that he approached design with a user-centered mindset and a willingness to explore different solutions thoughtfully.</p>
+                    <p>What impressed me most was Bohan’s eagerness to learn and improve. He actively sought feedback, asked insightful questions, and took initiative to deepen his understanding of enterprise-level design systems. His curiosity and dedication suggest a strong potential for growth in any UX or product design team.</p>
+                    <p>I believe Bohan would be a valuable addition to any organization looking for a designer who combines structured thinking with creativity, and who’s ready to take on challenges with humility and drive. I'm confident he will continue to grow into a thoughtful and impactful designer.</p>
+                  </div>
+                </details>
+              </figure>
+            </li>
+          </ul>
+          <div class="carousel__controls">
+            <div class="carousel__dots" aria-hidden="true">
+              <span class="carousel__dot"></span>
+              <span class="carousel__dot"></span>
+              <span class="carousel__dot"></span>
+              <span class="carousel__dot"></span>
+            </div>
+            <div class="carousel__arrows">
+              <button class="carousel__arrow" type="button" data-carousel-prev aria-label="Previous testimonial"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button class="carousel__arrow" type="button" data-carousel-next aria-label="Next testimonial"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
           </div>
         </div>
       </section>

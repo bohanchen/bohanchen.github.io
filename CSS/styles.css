@@ -71,6 +71,7 @@
   --radius-none: 0px;
   --radius-sm: 4px;
   --radius-md: 8px;
+  --radius-pill: 999px;
   --hairline-width: 1px;
   --focus-ring: 2px;
   --tap-target: 44px;
@@ -78,6 +79,12 @@
   --section-nav-height: 45px;
   --measure: 68ch;
   --content-max: 1200px;
+  --grid-cell: 48px;          /* hero background grid */
+  --logo-height: 32px;        /* client logos: shared height, wide logos capped by max width */
+  --logo-max-width: 144px;
+  --logo-height-sm: 24px;     /* phones */
+  --logo-max-width-sm: 112px;
+  --marquee-duration: 40s;    /* one full loop of the logo banner */
 
   /* motion */
   --duration-fast: 180ms;
@@ -247,7 +254,19 @@ a { color: inherit; }
 }
 
 /* ---------- 5. Hero ---------- */
-.hero { padding-block: var(--space-7) var(--space-8); }
+/* Full-bleed hairline grid behind the hero, fading out toward the work below */
+.hero { position: relative; isolation: isolate; }
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background-image:
+    linear-gradient(to right, var(--hairline) var(--hairline-width), transparent var(--hairline-width)),
+    linear-gradient(to bottom, var(--hairline) var(--hairline-width), transparent var(--hairline-width));
+  background-size: var(--grid-cell) var(--grid-cell);
+  background-position: center top;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+.hero__inner { padding-block: var(--space-7) var(--space-6); }
 .hero__status { margin-bottom: var(--space-4); }
 .hero__headline {
   max-width: 18ch;
@@ -257,9 +276,59 @@ a { color: inherit; }
   letter-spacing: var(--tracking-display);
   text-wrap: balance; /* even line lengths, no one-word last line */
 }
+.hero__bio { margin-top: var(--space-5); max-width: 46ch; line-height: 1.6; color: var(--ink-muted); }
 
 @media (min-width: 768px) {
-  .hero { padding-block: var(--space-10) var(--space-9); }
+  .hero__inner { padding-block: var(--space-10) var(--space-9); }
+}
+/* Desktop: bio stays left-aligned under the headline, with more air above it */
+@media (min-width: 1024px) {
+  .hero__bio { margin-top: var(--space-8); }
+}
+
+/* Companies and clients: auto-scrolling logo banner */
+.clients { padding-block-end: var(--space-7); }
+.clients__head {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  margin-bottom: var(--space-3);
+}
+button.text-link { padding: 0; border: 0; background: none; font-family: inherit; color: inherit; cursor: pointer; }
+.clients__toggle { min-width: var(--tap-target); justify-content: center; font-size: var(--text-meta); }
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--space-9), #000 calc(100% - var(--space-9)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--space-9), #000 calc(100% - var(--space-9)), transparent);
+}
+.marquee__track { display: flex; width: max-content; animation: marquee var(--marquee-duration) linear infinite; }
+.marquee:hover .marquee__track, .marquee[data-paused] .marquee__track { animation-play-state: paused; }
+/* Two identical lists; moving the track by half its width loops seamlessly */
+.marquee__list {
+  display: flex; flex-shrink: 0; align-items: center; gap: var(--space-7);
+  margin: 0; padding: 0 var(--space-7) 0 0; list-style: none;   /* end padding = gap, so the loop seam matches */
+}
+/* Logo = a one-colour mask filled with an ink token, so every brand reads in the site's palette */
+.logo {
+  flex-shrink: 0;
+  height: var(--logo-height-sm); max-width: var(--logo-max-width-sm); aspect-ratio: var(--ratio);
+  background-color: var(--ink-muted);
+  -webkit-mask-position: center; mask-position: center;
+  -webkit-mask-size: contain; mask-size: contain;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  transition: background-color var(--transition-base);
+}
+.logo:hover { background-color: var(--ink); }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (min-width: 768px) {
+  .clients { padding-block-end: var(--space-9); }
+  .marquee__list { gap: var(--space-9); padding-right: var(--space-9); }
+  .logo { height: var(--logo-height); max-width: var(--logo-max-width); }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* No motion: one static, wrapping row of logos and no pause button */
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+  .marquee__track { width: auto; animation: none; }
+  .marquee__list { flex-wrap: wrap; flex-shrink: 1; row-gap: var(--space-5); padding: 0; }
+  .marquee__list[aria-hidden="true"], .clients__toggle { display: none; }
 }
 
 /* ---------- 6. Project grid + ProjectCard ---------- */
@@ -314,26 +383,67 @@ a { color: inherit; }
   font-family: var(--font-mono); font-size: 0.8125rem; text-align: center;
 }
 
-/* ---------- 7. About + experience ---------- */
-.about { display: grid; gap: var(--space-8); }
-.about__bio { max-width: var(--measure); }
-
-.history { margin: 0; padding: 0; list-style: none; border-top: var(--hairline-width) solid var(--hairline); }
-.history__item {
-  display: grid; grid-template-columns: 1fr; gap: var(--space-1);
-  padding: var(--space-4) 0;
-  border-bottom: var(--hairline-width) solid var(--hairline);
+/* ---------- 7. Testimonials carousel ---------- */
+.testimonials__intro { margin-top: var(--space-3); margin-bottom: var(--space-6); max-width: 48ch; }
+.carousel__track {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 85%; gap: var(--space-4);
+  margin: 0; padding: 0; list-style: none;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+  border-radius: var(--radius-md);
 }
-.history__role { font-weight: 600; line-height: 1.4; }
-.history__org, .history__when { font-size: var(--text-meta); line-height: 1.5; color: var(--ink-muted); }
-
-@media (min-width: 640px) {
-  .history__item { grid-template-columns: 1fr auto; column-gap: var(--space-5); }
-  .history__org { grid-column: 1; }
-  .history__when { grid-column: 2; grid-row: 1; text-align: right; font-variant-numeric: tabular-nums; }
+.carousel__track::-webkit-scrollbar { display: none; }
+.quote-card { scroll-snap-align: start; display: flex; }
+.quote-card figure {
+  display: flex; flex-direction: column; gap: var(--space-5);
+  width: 100%; padding: var(--space-6);
+  background: var(--surface); border-radius: var(--radius-md);
 }
-@media (min-width: 1024px) {
-  .about { grid-template-columns: 7fr 5fr; gap: var(--space-9); align-items: start; }
+.quote-card blockquote { margin: 0; font-size: var(--fluid-card-title); line-height: 1.45; letter-spacing: -0.01em; }
+.quote-card__by { display: flex; flex-direction: column; gap: var(--space-1); margin-top: auto; font-size: var(--text-meta); line-height: 1.5; color: var(--ink-muted); }
+.quote-card__name { font-weight: 600; color: var(--ink); }
+/* "Read full recommendation": native <details>, so it opens with keyboard and screen readers for free */
+.quote-card__more { border-top: var(--hairline-width) solid var(--hairline-strong); }
+.quote-card__more summary {
+  display: flex; align-items: center; min-height: var(--tap-target);
+  font-size: var(--text-meta); font-weight: 500; cursor: pointer; list-style: none;
+  text-decoration: underline; text-decoration-color: var(--hairline-strong);
+  text-decoration-thickness: 1px; text-underline-offset: 5px;
+  transition: text-decoration-color var(--transition-base);
+}
+.quote-card__more summary::-webkit-details-marker { display: none; }
+.quote-card__more summary::after { content: "+"; margin-left: var(--space-2); text-decoration: none; }
+.quote-card__more[open] summary::after { content: "−"; }
+.quote-card__more summary:hover { text-decoration-color: var(--accent); }
+.quote-card__full { padding-bottom: var(--space-2); font-size: var(--text-meta); line-height: 1.6; color: var(--ink-muted); }
+.quote-card__full > p + p { margin-top: var(--space-3); }
+
+/* Dots centred under the cards, arrows bottom right; the empty first column balances the arrows */
+.carousel__controls {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+.carousel__dots { grid-column: 2; display: flex; align-items: center; gap: var(--space-2); }
+.carousel__arrows { grid-column: 3; justify-self: end; display: flex; gap: var(--space-2); }
+.carousel__dot {
+  width: var(--space-2); height: var(--space-2);
+  border-radius: var(--radius-pill); background: var(--hairline-strong);
+  transition: width var(--transition-base), background-color var(--transition-base);
+}
+.carousel__dot[data-active] { width: var(--space-5); background: var(--ink); }
+.carousel__arrow {
+  display: grid; place-items: center;
+  width: var(--tap-target); height: var(--tap-target); padding: 0;
+  border: var(--hairline-width) solid var(--hairline-strong); border-radius: var(--radius-pill);
+  background: var(--canvas); color: var(--ink); cursor: pointer;
+  transition: border-color var(--transition-base);
+}
+.carousel__arrow:hover:not(:disabled) { border-color: var(--ink); }
+.carousel__arrow:disabled { color: var(--hairline-strong); border-color: var(--hairline); cursor: default; }
+
+@media (min-width: 768px) {
+  .carousel__track { grid-auto-columns: calc((100% - var(--space-6)) / 2); gap: var(--space-6); }
+  .quote-card figure { padding: var(--space-7); }
 }
 
 /* ---------- 8. CopyEmail ---------- */
