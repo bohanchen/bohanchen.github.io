@@ -28,8 +28,15 @@
       <!-- About hero: photo left, bio right (bottom-aligned) on desktop; stacked on phones -->
       <section class="about-hero container" aria-labelledby="about-title">
         <figure class="about-hero__photo">
-          <!-- TODO: swap for <img src="assets/about/bohan.jpg" alt="Bohan Chen" width="…" height="…" />; 3:4 portrait -->
-          <div class="pf-ph">[TODO: profile photo, 3:4 portrait]</div>
+          <!-- 3:4 crops of assets/profile/bio.webp; the frame is 240px wide on phones, 360px on desktop -->
+          <img
+            src="assets/profile/bohan-720.webp"
+            srcset="assets/profile/bohan-480.webp 480w, assets/profile/bohan-720.webp 720w"
+            sizes="(min-width: 1024px) 360px, 240px"
+            width="720" height="960"
+            alt="Portrait of Bohan Chen in a navy suit, against a grey studio backdrop"
+            fetchpriority="high"
+          />
         </figure>
         <div class="about-hero__bio">
           <h1 class="about-hero__intro" id="about-title">
