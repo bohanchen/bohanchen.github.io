@@ -37,8 +37,9 @@ Avoid the "AI-generated template" look at all costs.
    - Concise credential line (current role / background / location) + direct links (`Email`, `LinkedIn`, `GitHub`).
    - First project card peeks above or right at the fold on mobile to immediately signal real work.
 3. **Selected Work — 6 Flagship Projects:**
-   - Single-column stack on mobile (`1fr`, `32px–40px` vertical gap) expanding to one wide row per project on desktop (`1024px+`: 16:10 image left at 7/12, text right at 5/12, `48px` column gap, `64px` between rows). Works for any project count, with no half-empty last row.
-   - Card anatomy: High-res `16:10` preview frame → Project Title + Year/Context/Status → 1-line problem/outcome hook → 2–3 plain-text metadata tags (separated by `·`, not bulky colored pills).
+   - Single-column stack on mobile (`1fr`, `32px–40px` vertical gap) expanding to one wide row per project on desktop (`1024px+`: 16:10 image left, text right, `40px` column gap, `32px` between rows; image column 7/12 at `1024px`, 2/3 from `1280px`; card padding `8px` phone, `12px` tablet, `16px` desktop, so the inset costs little thumbnail size). Works for any project count, with no half-empty last row.
+   - Each card is a container: `--surface` fill, `--radius-lg` corners, the image inset with `--radius-md`; hover darkens the fill to `--surface-hover`. Year, company and status (no index number) sit above the title as ink pills.
+   - Card anatomy: High-res `16:10` preview frame → Year / Company / Status as small ink pills (`.pf-pill`: `--ink` fill, `--on-ink` text; monochrome only, never colored) → Project Title → 1-line problem/outcome hook → 2–3 plain-text skill tags (separated by `·`).
 4. **Dedicated Case Study View (For Each of the 6 Projects):**
    Structured for a <60-second Big Tech hiring manager scan:
    - **Header & Metadata Strip:** Title, Role, Timeline, Status (`Shipped`, `Prototype`, `Internal Tool`, or `Exploration`), Team/Scope, and Live/Repo links (when applicable).
@@ -47,7 +48,8 @@ Avoid the "AI-generated template" look at all costs.
    - **Bottom Case Study Switcher:** Seamless `Previous Project` / `Next Project` navigation so reviewers can browse all 6 projects without returning home.
 5. **Companies & Clients Banner (homepage, under the hero):** auto-scrolling logo row with a visible `Pause`/`Play` button, paused on hover, and a static wrapping row under `prefers-reduced-motion`. Logo slots stay `[TODO: … logo]` placeholders until real logos are supplied.
 6. **Testimonials (homepage, last section):** "What others said" carousel of real quotes only (`[TODO: …]` until supplied). Native horizontal scroll with snap, one dot per testimonial showing which are in view, Previous/Next arrows at the bottom right that switch off at either end.
-7. **Footer:** clean footer with direct links. The short bio lives in the hero, left-aligned under the headline; there is no separate work-history list.
+7. **Footer:** clean footer with direct links. The short bio lives in the hero, left-aligned under the headline; the homepage has no work-history list.
+8. **About page (`about.html`):** 3:4 portrait left and an intro bio (the page's `h1`) right, bottom-aligned on desktop; stacked on phones. Below it, "Background": Experience and Education as hairline lists (role · org · dates). Linked as `About` in the top nav.
 
 ## 5. Legacy Work, Unshipped Projects & Honest Impact Rules
 - **No Fabricated Numbers:** Never invent conversion lifts, user counts, or analytics percentages. When quantitative post-launch metrics are unavailable, structure outcomes around verifiable proxies:

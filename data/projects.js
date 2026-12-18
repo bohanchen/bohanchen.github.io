@@ -166,6 +166,9 @@
       fit: "top",
       zoom: true,
     },
+    // Fill behind the devices on the homepage card and the case study hero (default is --placeholder).
+    // Any CSS background works: a colour or a gradient. Here: slate blue, light to slightly deeper.
+    heroBackground: "linear-gradient(180deg, #eef2f6 0%, #dce5f0 100%)",
     // Case study hero: one screen shown on desktop and mobile side by side.
     // The homepage card keeps using heroImage.
     heroDevices: {

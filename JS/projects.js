@@ -84,6 +84,8 @@
             ${devicePhone(base, d.mobile, { interactive, label: "Mobile screen, scrollable", decorative: !interactive, eager: true })}
           </div>`;
   }
+  // Per-project fill behind the hero visual, from heroBackground in data/projects.js
+  const heroBg = (p) => (p.heroBackground ? ` style="--hero-bg: ${esc(p.heroBackground)}"` : "");
   const hasDevices = (p) => Boolean(p.heroDevices && p.heroDevices.desktop && p.heroDevices.mobile);
 
   // Component specimen: a 16:10 thumbnail of a design system rendered in HTML
@@ -132,7 +134,7 @@
     const d = p.heroDevices;
     const hint = `<span class="device-pair__hint"> Scroll inside each screen to see the rest of the page.</span>`;
     const caption = `<figcaption class="pf-figure__caption">${d.caption ? rich(d.caption) : ""}${hint}</figcaption>`;
-    return `<figure class="case-hero">
+    return `<figure class="case-hero"${heroBg(p)}>
           ${devicePair(base, d, { interactive: true })}
           ${caption}
         </figure>`;
@@ -173,13 +175,13 @@
   /* ---------- Homepage cards ---------- */
   function renderCards(list, base) {
     list.innerHTML = PROJECTS.map(
-      (p, i) => `
+      (p) => `
       <li>
         <a class="pf-card" href="${esc(caseUrl(base, p.slug))}">
-          <div class="pf-card__media">${p.heroSpecimen ? specimen(p.heroSpecimen) : hasDevices(p) ? devicePair(base, p.heroDevices, { extraClass: " device-pair--card" }) : media(base, p.heroImage && { ...p.heroImage, zoom: false }, "[TODO: add 16:10 hero visual]")}</div>
+          <div class="pf-card__media"${heroBg(p)}>${p.heroSpecimen ? specimen(p.heroSpecimen) : hasDevices(p) ? devicePair(base, p.heroDevices, { extraClass: " device-pair--card" }) : media(base, p.heroImage && { ...p.heroImage, zoom: false }, "[TODO: add 16:10 hero visual]")}</div>
           <div class="pf-card__body">
             <h3 class="pf-card__title">${esc(p.title)}</h3>
-            <p class="pf-card__meta">${String(i + 1).padStart(2, "0")} / ${[p.draft ? "Draft" : null, p.year, p.company, statusText(p)].filter(Boolean).map(esc).join(" · ")}</p>
+            <ul class="pf-card__meta">${[p.draft ? "Draft" : null, p.year, p.company, statusText(p)].filter(Boolean).map((t) => `<li class="pf-pill">${esc(t)}</li>`).join("")}</ul>
             <p class="pf-card__hook">${esc(p.oneLineHook)}</p>
             <p class="pf-card__tags">${(p.tags || []).slice(0, 3).map(esc).join(" · ")}</p>
           </div>
