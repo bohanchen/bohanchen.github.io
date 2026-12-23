@@ -1456,6 +1456,170 @@
     ],
   };
 
+  /* ── Sparklight Buyflow ─────────────────────────────────────────────── */
+  // The online checkout on sparklight.com. Companion to the design system
+  // study above: that one covers the parts, this one covers the purchase flow.
+  // Confirmed so far: the buyflow was rebuilt in Sitecore on system components
+  // and is live; the "Build your package" capture (test address). Everything
+  // else is a "[TODO: …]" until Bohan supplies it (CLAUDE.md §5).
+  // draft + preview: listed on localhost only, labelled "Draft". Remove both
+  // flags once the TODOs are gone.
+  //   projects/case-study.html?p=sparklight-buyflow
+  const buyflow = {
+    slug: "sparklight-buyflow",
+    draft: true,
+    preview: true,
+    title: "Sparklight Buyflow Redesign",
+    headline: "Redesigning how people buy home internet from Sparklight",
+    company: "Sparklight",
+    year: "[TODO: year]",
+    status: "Shipped",
+    oneLineHook:
+      "Redesigned the buyflow, Sparklight's online checkout, where people choose an internet plan, add equipment and see what they'll pay.",
+    tags: ["Checkout", "Web"],
+    role: "Product Designer",
+    timeline: "[TODO: buyflow start – launch]",
+    teamScope: "[TODO: who worked on the buyflow]",
+    meta: [
+      { label: "Stack", value: "Sitecore · Tailwind CSS · shadcn/ui · Figma" },
+      { label: "My contributions", value: "[TODO: which steps and decisions were yours]" },
+    ],
+    links: [{ label: "Design system case study", href: "case-study.html?p=sparklight-design-system" }],
+    heroImage: {
+      src: "assets/sparklight/after-buyflow.webp",
+      alt: "The top of the buyflow's Build your package step: internet plan cards with feature lists and prices, and a Your Package summary with monthly charges, the total due today and a Continue checkout button.",
+      width: 1920,
+      height: 3856,
+      fit: "top",
+      zoom: true,
+    },
+    tldr: {
+      problem: "[TODO: what went wrong for people buying in the old flow, in one sentence]",
+      decision: "[TODO: the one decision that shaped the new flow, and why]",
+      outcome:
+        "The new buyflow is live and built from the same design system as the rest of sparklight.com. [TODO: a result you can back up, such as steps removed or completed orders]",
+    },
+    sections: [
+      {
+        id: "context",
+        nav: "Context",
+        title: "The old checkout, and why it had to change",
+        blocks: [
+          {
+            type: "prose",
+            paragraphs: [
+              "The buyflow is the online checkout on sparklight.com. It was rebuilt when the site moved into Sitecore, the tool our content team uses to build pages.",
+              "[TODO: where people got stuck or dropped out of the old flow, and how you know (analytics, support calls, research)]",
+            ],
+          },
+          {
+            type: "figure",
+            src: null,
+            placeholder: "[TODO: add a capture of the old buyflow]",
+            caption: "[TODO: the main problem this old screen shows]",
+          },
+        ],
+      },
+      {
+        id: "tradeoffs",
+        nav: "Trade-offs",
+        title: "Constraints & the key decision",
+        blocks: [
+          {
+            type: "prose",
+            paragraphs: ["[TODO: what limited the design, such as billing systems, legal pricing rules, address checks or the launch date]"],
+          },
+          {
+            // TODO(human): the decision that shaped the buyflow. Name the
+            // option you rejected and the one you chose, with the real reason.
+            type: "cards",
+            level: 3,
+            items: [
+              { title: "[TODO: option you rejected]", body: "[TODO: what it offered, and why it lost]" },
+              { title: "[TODO: option you chose]", chosen: true, body: "[TODO: why it won, and what it cost]" },
+            ],
+          },
+        ],
+      },
+      {
+        id: "solution",
+        nav: "Solution",
+        title: "The new buyflow",
+        blocks: [
+          { type: "step", id: "buyflow-steps", num: "01", title: "The flow from start to finish" },
+          {
+            type: "figure",
+            src: null,
+            placeholder: "[TODO: add the steps before and after, from address check to confirmation]",
+            caption: "[TODO: what was removed, merged or reordered]",
+          },
+          { type: "step", id: "buyflow-package", num: "02", title: "Build your package" },
+          {
+            // Describes only what the capture shows. The reasons are Bohan's to add.
+            type: "prose",
+            paragraphs: [
+              "Plans, equipment, add-ons and tech support share one page, next to a running summary of the order. The plan cards and price lockups are the same parts used on the marketing site.",
+              "[TODO: why these choices sit on one page]",
+            ],
+          },
+          {
+            type: "marks",
+            items: [
+              { n: 1, text: "A short quiz for people who don't know what speed they need." },
+              { n: 2, text: "The chosen plan gets a purple outline, and its button changes to Added to cart." },
+              { n: 3, text: "Each price shows how long it lasts and the billing terms it depends on." },
+              { n: 4, text: "The summary lists each charge, discount and fee, then the total due today." },
+            ],
+          },
+          {
+            type: "figure",
+            ratio: "1920/1380",
+            src: "assets/sparklight/after-buyflow.webp",
+            alt: "Build your package, annotated: a plan quiz link, the selected 1 Gig plan, the 500 Mbps price and its terms, and the Your Package summary with a $43.92 total due today.",
+            width: 1920,
+            height: 3856,
+            fit: "top",
+            zoom: true,
+            // In the capture's own pixels (1920×3856).
+            marks: [
+              { n: 1, x: 392, y: 200, w: 644, h: 40 },
+              { n: 2, x: 400, y: 260, w: 342, h: 525 },
+              { n: 3, x: 768, y: 574, w: 322, h: 82 },
+              { n: 4, x: 1140, y: 147, w: 396, h: 506 },
+            ],
+            caption: "The top of the Build your package step. Equipment, add-ons and tech support continue below. The address is a test address.",
+          },
+          { type: "step", id: "buyflow-mobile", num: "03", title: "On a phone" },
+          {
+            type: "grid",
+            layout: "phones",
+            figures: [
+              { title: "Choose a plan", src: null, placeholder: "[TODO: add mobile screen]" },
+              { title: "Order summary", src: null, placeholder: "[TODO: add mobile screen]" },
+              { title: "Checkout", src: null, placeholder: "[TODO: add mobile screen]" },
+            ],
+            caption: "[TODO: how the order summary works when there's no room beside the plans]",
+          },
+        ],
+      },
+      {
+        id: "outcome",
+        nav: "Outcome",
+        title: "Outcome & reflection",
+        blocks: [
+          {
+            type: "prose",
+            paragraphs: [
+              "**What launched.** The buyflow is live, rebuilt in Sitecore on design system components.",
+              "**What changed for customers.** [TODO: real numbers you're allowed to share, or a proxy such as steps removed or test observations]",
+              "**What I'd do differently.** [TODO: one honest reflection]",
+            ],
+          },
+        ],
+      },
+    ],
+  };
+
   /* ── Gamsio ──────────────────────────────────────────────────────────── */
   // Copy: assets/gamsio/gamsio-handoff/case-study-notes.md (kept out of git).
   // Every claim, number and source comes from those notes; the [TODO]s are
@@ -1921,7 +2085,7 @@
     status: "Shipped",
     // Meta strip only; the homepage card keeps the short status above.
     statusDetail: ["VRV Social app: Shipped", "iOS Liquid Glass redesign: In progress"],
-    oneLineHook: "An app for making friends nearby through clubs and small meetups. Our 3-person team built it with AI. I made it feel like one product, and I'm now redesigning the iPhone version.",
+    oneLineHook: "An app for making friends nearby through clubs and small meetups. Our 3-person team built it with AI. I led the design, fixing what AI got wrong, and I'm now redesigning the iPhone version.",
     tags: ["Mobile app", "AI-native team", "Design system"],
     role: "Head of UX",
     timeline: ["May 2025 – present", "Dec 2026: iOS Liquid Glass redesign, in progress"],
@@ -3076,9 +3240,9 @@
   window.PROJECTS = [
     vrv,
     sparklight,
+    buyflow,
     ibm,
     gamsio,
-    todoProject("project-5", 5),
     todoProject("project-6", 6),
   ];
 
