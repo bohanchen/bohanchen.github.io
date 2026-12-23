@@ -23,13 +23,24 @@ Avoid the "AI-generated template" look at all costs.
   - **Left-Aligned, Asymmetric Editorial Hierarchy:** Left-aligned typography with crisp optical alignment, clear typographic scale, and tight display tracking (`-0.025em`).
   - **Surface & Ink Discipline:** Warm off-white or pure paper canvas (`#FAFAFA` / `#FFFFFF`), deep charcoal ink (`#111111`), muted secondary ink (`#555555`), and crisp `1px` hairline dividers (`#E5E5E5`). Let the 6 project visuals provide the color.
   - **Centralized Design Tokens:** Define all colors, spacing steps, radii, and type scales as CSS custom properties (`:root`) first—no magic numbers scattered across components.
-  - **Standard Device Mockup (the only one allowed):** When a screen is shown on devices, use the existing CSS laptop + phone pair. Don't build a new frame or use mockup images. A project opts in with a `heroDevices` entry in `data/projects.js`; it renders through `caseHero()` in `JS/projects.js` and the `.device-*` rules in `CSS/styles.css`. Keep these fixed:
+  - **Standard Device Mockups (still screens: only these two are allowed):** When a screen is shown on devices, use the existing CSS laptop + phone pair, or the iPhone Duo frame below for foldable screens. Don't build a new frame or use mockup images. A project opts in with a `heroDevices` entry in `data/projects.js`; it renders through `caseHero()` in `JS/projects.js` and the `.device-*` rules in `CSS/styles.css`. Keep these fixed:
     - Laptop screen `1440×960` (3:2), phone screen `390×844`.
     - Laptop: flat black bezel (`--device-bezel`). Phone: iPhone 18 Pro front, with a thin silver rim (`--device-rim`), black bezel, side buttons and a Dynamic Island (22.6% of the body width). Flat fills only, no shadows or shading.
     - The strip behind the Dynamic Island matches the app: set `statusBar` on the image to the app's top-bar colour, or to `false` when the image already has its own blank status area.
     - `gamsio/prototype/index.html` draws its own copy of the phone at a fixed 424px. Change both together.
     - Scrolling inside the screens only on desktop with a mouse (`(min-width: 1024px) and (hover: hover) and (pointer: fine)`, mirrored in `DEVICE_SCROLL_QUERY` in the JS), with the scrollbar hidden. A still, top-cropped image everywhere else.
     - Before use, crop the 16px scrollbar strip off the right edge of desktop canvas exports.
+  - **iPhone Duo Frame (foldable screens only):** a `grid` block with `layout: "duo"` in `data/projects.js`; it renders through `deviceDuo()` in `JS/projects.js` and the `.device-duo` rules in `CSS/styles.css`. Keep these fixed:
+    - Set `pose` on each figure: `open` (951×669 screen), `closed` (466×678) or `tabletop` (669×951, the open phone upright).
+    - Body proportions come from Apple's published sizes: open 164.6×117.8 mm, closed 84.1×117.8 mm. Devices in a row share one height.
+    - Same flat bezel, rim and button colours as the standard phone. No shadows, no drawn fold, no angled views.
+    - No Dynamic Island on the open screen (the inner camera is under the display). The closed screen's export includes its own.
+  - **iPhone Duo Motion Model (open/close animation only):** a separate, realistic 3D phone for the `fold` block. It lives entirely in `JS/duo-fold.js` (WebGL2, no library), with the stage and controls in the `.fold` rules. Never use it for still screens, and don't restyle the flat frame to match it.
+    - Look: thin, rounded, polished titanium that reflects soft studio lights, antenna bands, black glass border, hinge spine. The flat-fill rules above don't apply to it.
+    - Motion: the hinge angle drives everything. The picture stays still behind the glass, blur grows toward the free edge, the inner display goes from dark to bright, hardware stays sharp.
+    - Always ship it with the switch, the hinge slider, the two framed stills as fallback, and an instant jump under `prefers-reduced-motion`.
+    - Screens are square-corner exports; the closed one leaves out its Dynamic Island, because the model draws the camera.
+    - Keep the caption's note that it's a recreation, with the source link.
   - **Restrained Motion:** Fast, tactile CSS transitions (`180ms ease-out`) on card hover/focus states (`scale(1.015)` on media frame + subtle border darkening). Respect `prefers-reduced-motion`.
 
 ## 4. Information Architecture & Page Structure

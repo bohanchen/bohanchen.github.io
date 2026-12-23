@@ -584,6 +584,7 @@ button.text-link { padding: 0; border: 0; background: none; font-family: inherit
 }
 .meta-strip__item { min-width: 0; }
 .meta-strip__line { display: block; }
+.meta-strip .text-link + .text-link { margin-left: var(--space-3); }
 .meta-strip dd { margin-top: var(--space-1); font-size: var(--text-meta); line-height: 1.5; }
 @media (min-width: 768px) {
   .meta-strip { grid-template-columns: repeat(3, 1fr); }
@@ -673,6 +674,9 @@ button.text-link { padding: 0; border: 0; background: none; font-family: inherit
 .device-phone__screen > * { height: 100%; background: var(--surface); }
 /* statusBar: false in the data. The image already has its own blank status area. */
 .device-phone__screen--flush { padding-top: 0; }
+/* fullScreen: the image already includes the status bar, so no inset. */
+.device-phone__screen--full { padding-top: 0; }
+.device-phone__screen--full .pf-zoom { display: block; width: 100%; height: 100%; }
 
 @media (min-width: 768px) {
   .device-pair { gap: var(--space-7); padding: var(--space-8); }
@@ -965,6 +969,40 @@ img.is-top { object-position: top; }
 .pf-zoom:hover img { transform: scale(var(--hover-scale)); }
 .pf-zoom:focus-visible { outline-offset: -4px; }
 
+/* Review marks (marks in the data): numbered redline boxes over a screenshot,
+   and the matching {n} badges in the text. The layer keeps the image's aspect
+   ratio from the top, so a top-cropped image simply clips the lower marks. */
+.pf-zoom, .pf-marked { position: relative; }
+.pf-marked { display: block; }
+.pf-marks { position: absolute; top: 0; left: 0; width: 100%; pointer-events: none; }
+.pf-mark {
+  position: absolute;
+  border: 2px solid var(--annotation); border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--annotation) 8%, transparent);
+}
+.pf-mark__num, .pf-markref {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; flex: none;
+  font: 600 11px/1 var(--font-sans); font-variant-numeric: tabular-nums;
+  background: var(--annotation); color: var(--on-accent); border-radius: 9999px;
+}
+/* Badge on the box's top-right corner, ringed so it reads on any screen. */
+.pf-mark__num {
+  position: absolute; top: 0; right: 0; width: 20px; height: 20px; font-size: 10px;
+  transform: translate(50%, -50%); border: 2px solid var(--on-accent);
+}
+/* In text: sits on the line like a footnote marker. */
+.pf-markref { margin: 0 0.15em; vertical-align: 0.1em; }
+
+/* Mark legend (marks block): one issue per line, the badge as its number.
+   Sits tight under the paragraph that introduces it. */
+.cs-marklist { max-width: var(--measure); margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-3); }
+.cs-marklist li { display: grid; grid-template-columns: 20px 1fr; column-gap: var(--space-3); line-height: 1.6; }
+/* A box one text line tall, so the badge centres on the first line. */
+.cs-marklist__num { display: flex; align-items: center; height: 1.6em; }
+.cs-marklist .pf-markref { margin: 0; vertical-align: 0; }
+.cs-blocks > .prose + .cs-marklist { margin-top: var(--space-4); }
+
 /* Photo grid / mosaic */
 .cs-grid { margin: 0; }
 /* .cs-grid resets the figure margin, which would also cancel the 40px block rhythm
@@ -1009,6 +1047,18 @@ img.is-top { object-position: top; }
   .cs-grid--pair .cs-grid__items { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
 }
 
+/* Kit grid: component close-ups at 2:1, edge to edge. Two across from 640px,
+   three from 1024px. */
+.cs-grid--kit .cs-grid__items { grid-template-columns: minmax(0, 1fr); gap: var(--space-6) var(--space-5); }
+.cs-grid--kit .cs-grid__items > * { grid-column: auto; grid-row: auto; aspect-ratio: auto; }
+.cs-grid--kit .pf-figure__frame { aspect-ratio: 2 / 1; border: var(--hairline-width) solid var(--hairline); }
+@media (min-width: 640px) {
+  .cs-grid--kit .cs-grid__items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .cs-grid--kit .cs-grid__items { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 /* Award grid: certificate (portrait) left, product screens stacked right.
    Every image keeps its own shape. Phones: one column, certificate kept small. */
 .cs-grid--award .cs-grid__items { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
@@ -1037,7 +1087,7 @@ img.is-top { object-position: top; }
   grid-auto-flow: column; grid-auto-columns: 64%;
   gap: var(--space-5);
   padding: var(--space-6) var(--space-4);
-  background: var(--placeholder); border-radius: var(--radius-md);
+  background: var(--grid-bg, var(--placeholder)); border-radius: var(--radius-md);
   overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
 }
 .cs-grid--phones .cs-grid__items::-webkit-scrollbar { display: none; }
@@ -1052,6 +1102,138 @@ img.is-top { object-position: top; }
   }
   /* A before/after pair: two phones, centred. */
   .cs-grid--phones .cs-grid__items:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 260px)); }
+  /* Four phones (a step flow): two by two, then one row from 1024px. */
+  .cs-grid--phones .cs-grid__items:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 220px)); }
+  /* One phone on its own, centred. */
+  .cs-grid--phones .cs-grid__items:has(> :only-child) { grid-template-columns: minmax(0, 260px); }
+}
+@media (min-width: 1024px) {
+  .cs-grid--phones .cs-grid__items:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 220px)); gap: var(--space-5); padding: var(--space-6); }
+  .cs-grid--phones .cs-grid__items > :nth-child(4):last-child { grid-column: auto; } /* undo the mosaic's wide 4th tile */
+}
+
+/* Duo: iPhone Duo screens in a device frame, on a colour panel. Phone: stacked.
+   768px+: side by side at one shared height. --cell is the device's width /
+   height, set by the renderer from the pose. */
+.cs-grid--duo .cs-grid__items {
+  grid-template-columns: minmax(0, 1fr); gap: var(--space-6);
+  padding: var(--space-5) var(--space-4);
+  background: var(--grid-bg, var(--placeholder)); border-radius: var(--radius-md);
+}
+.cs-grid--duo .cs-grid__items > * { grid-column: auto; grid-row: auto; aspect-ratio: auto; }
+.cs-grid--duo .cs-grid__cell { width: min(100%, calc(var(--cell, 1) * 400px)); margin-inline: auto; }
+.cs-grid--duo .cs-grid__body { color: var(--ink); }
+@media (min-width: 768px) {
+  .cs-grid--duo .cs-grid__items { display: flex; gap: var(--space-5); padding: var(--space-6); }
+  .cs-grid--duo .cs-grid__cell { flex: var(--cell, 1) 1 0; width: auto; margin-inline: 0; }
+}
+
+/* iPhone Duo frame, front view, flat fills only. Sizes are % of the body width
+   (cqw), worked out from Apple's published body and display sizes in mm:
+   open 164.6 x 117.8 with a 157.7 x 110.9 display, closed 84.1 x 117.8 with a
+   77.2 x 112.3 display. The inner camera is under the display, so the open
+   poses have no Dynamic Island; the closed screen image includes its own. */
+.device-duo { container-type: inline-size; }
+.device-duo__body {
+  --rim: 0.5cqw; --radius: 6.5cqw; --screen-radius: 4.6cqw;
+  position: relative; padding: 1.6cqw;
+  background: var(--device-bezel);
+  border: var(--rim) solid var(--device-rim); border-radius: var(--radius);
+}
+.device-duo__screen { overflow: hidden; border-radius: var(--screen-radius); }
+.device-duo__screen .pf-zoom { display: block; width: 100%; }
+.device-duo__screen img { display: block; width: 100%; height: auto; }
+/* Buttons: ::before = volume pair (top edge), ::after = side button (right edge) */
+.device-duo__body::before, .device-duo__body::after { content: ""; position: absolute; }
+.device-duo__body::before {
+  left: 72%; bottom: calc(100% + var(--rim)); width: 15%; height: 0.5cqw;
+  background: linear-gradient(90deg, var(--device-rim-edge) 46%, transparent 46% 54%, var(--device-rim-edge) 54%);
+}
+.device-duo__body::after {
+  top: 28%; left: calc(100% + var(--rim)); height: 16%; width: 0.5cqw;
+  background: var(--device-rim-edge);
+}
+/* Closed: hinge on the left (square corners, wider silver edge) */
+.device-duo--closed .device-duo__body {
+  --rim: 0.9cqw; --radius: 2.6cqw 12cqw 12cqw 2.6cqw; --screen-radius: 2.2cqw 9cqw 9cqw 2.2cqw;
+  padding: 2.4cqw; border-left-width: 2.5cqw;
+}
+.device-duo--closed .device-duo__body::before { left: 47%; width: 28%; height: 0.9cqw; }
+.device-duo--closed .device-duo__body::after { width: 0.9cqw; }
+/* Tabletop: the open device turned upright, volume on the left, side button on top */
+.device-duo--tabletop .device-duo__body { --rim: 0.7cqw; --radius: 9.2cqw; --screen-radius: 6.4cqw; padding: 2.2cqw; }
+.device-duo--tabletop .device-duo__body::before {
+  left: auto; right: calc(100% + var(--rim)); top: 13%; bottom: auto; width: 0.7cqw; height: 15%;
+  background: linear-gradient(var(--device-rim-edge) 46%, transparent 46% 54%, var(--device-rim-edge) 54%);
+}
+.device-duo--tabletop .device-duo__body::after { top: auto; bottom: calc(100% + var(--rim)); left: 28%; width: 16%; height: 0.7cqw; }
+
+/* User flow: stages stacked with a down arrow, one row with right arrows from 1024px */
+.uflow { margin: 0; }
+.cs-blocks > .prose + .uflow { margin-top: var(--space-5); }
+.uflow + .prose { margin-top: var(--space-7); }
+.uflow__panel { padding: var(--space-5) var(--space-4); background: var(--placeholder); border-radius: var(--radius-md); }
+.uflow__stages { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-7); }
+.uflow__stage { position: relative; }
+.uflow__stage:not(:last-child)::after {
+  content: "\2193"; position: absolute; left: 0; right: 0; top: 100%; height: var(--space-7);
+  display: grid; place-items: center; color: var(--ink-muted);
+}
+.uflow__title { margin: 0; font-weight: 600; }
+.uflow__goal { margin: 0 0 var(--space-3); font-size: var(--text-meta); color: var(--ink-muted); }
+.uflow__nodes { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); }
+.uflow__node {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-2);
+  min-height: var(--tap-target); padding: var(--space-2) var(--space-3);
+  background: var(--canvas); border: var(--hairline-width) solid var(--hairline-strong); border-radius: var(--radius-md);
+  font-size: var(--text-meta); line-height: 1.35;
+}
+.uflow__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.uflow__marks { display: inline-flex; gap: var(--space-1); }
+.uflow__marks .pf-markref { margin: 0; vertical-align: 0; }
+.uflow__loop { margin: var(--space-5) 0 0; padding-top: var(--space-3); border-top: var(--hairline-width) dashed var(--ink-muted); font-size: var(--text-meta); }
+.uflow__loop::before { content: "\21BA"; margin-right: var(--space-2); }
+@media (min-width: 1024px) {
+  .uflow__panel { padding: var(--space-6); }
+  .uflow__stages { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-6); }
+  .uflow__stage:not(:last-child)::after { content: "\2192"; left: 100%; right: auto; top: 0; width: var(--space-6); height: 1.6em; }
+}
+
+/* Fold: the iPhone Duo open/close animation (JS/duo-fold.js) with a switch and a
+   hinge slider. The stage ratio and still widths match the scene's 180 x 164mm
+   view, so the stills and the canvas line up. */
+.fold { margin: 0; }
+.cs-blocks > :not(.cs-step) + .fold { margin-top: var(--space-7); }
+.fold__panel {
+  padding: var(--space-3) var(--space-4) var(--space-5);
+  background: var(--grid-bg, var(--placeholder)); border-radius: var(--radius-md);
+}
+.fold__stage { position: relative; width: 100%; max-width: 720px; margin-inline: auto; aspect-ratio: 180 / 164; }
+.fold__stage canvas { position: absolute; inset: 0; display: none; width: 100%; height: 100%; }
+.fold.is-live .fold__stage canvas { display: block; }
+.fold__still { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.fold__still--closed { width: 46.7%; }
+.fold__still--open { width: 91.4%; visibility: hidden; }
+.fold.is-open .fold__still--open { visibility: visible; }
+.fold.is-open .fold__still--closed, .fold.is-live .fold__still { visibility: hidden; }
+.fold__controls { display: grid; justify-items: center; gap: var(--space-2) var(--space-6); }
+.fold__hinge { display: flex; align-items: center; gap: var(--space-3); width: 100%; max-width: 340px; min-height: var(--tap-target); }
+/* Slider: thin track, round thumb. The focus ring sits on the thumb. */
+.fold__range {
+  -webkit-appearance: none; appearance: none;
+  flex: 1; min-width: 0; height: var(--tap-target); margin: 0; background: none; cursor: pointer;
+  --track: linear-gradient(90deg, var(--ink) var(--fill, 0%), rgb(17 17 17 / 0.2) var(--fill, 0%));
+}
+.fold__range::-webkit-slider-runnable-track { height: 4px; border-radius: 999px; background: var(--track); }
+.fold__range::-moz-range-track { height: 4px; border-radius: 999px; background: var(--track); }
+.fold__range::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -8px; border: 0; border-radius: 50%; background: var(--ink); }
+.fold__range::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: var(--ink); }
+.fold__range:focus-visible { outline: none; }
+.fold__range:focus-visible::-webkit-slider-thumb { outline: var(--focus-ring) solid var(--ink); outline-offset: 3px; }
+.fold__range:focus-visible::-moz-range-thumb { outline: var(--focus-ring) solid var(--ink); outline-offset: 3px; }
+.fold__angle { min-width: 4ch; font-size: var(--text-meta); font-variant-numeric: tabular-nums; text-align: right; }
+@media (min-width: 640px) {
+  .fold__controls { grid-template-columns: auto minmax(0, 340px); justify-content: center; }
 }
 
 /* Screens: desktop screens in a 3:2 window, top of the page, with a short note. */

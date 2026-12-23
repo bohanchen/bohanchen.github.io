@@ -30,6 +30,8 @@
    { src: "assets/…" | null, alt, width, height, placeholder, caption, zoom, fit }
    Paths are relative to the site root. src: null renders a placeholder.
    zoom: true opens it in the lightbox. fit: "top" crops tall screens from the top.
+   fullScreen: true (phones grid): the image is the whole phone screen, status bar
+   included. Shown whole, with no status-bar inset and no scrolling.
    statusBar (phones): the strip behind the Dynamic Island. A colour matches it to
    the app's top bar (default #161616); false = the image has its own blank status area.
 
@@ -38,6 +40,7 @@
    { type: "split",   paragraphs: [..], figure: Image }          text beside an image (figure.ratio overrides 4:3)
    { type: "figure",  ...Image }
    { type: "grid",    figures: [Image], caption, badge }         photo grid / mosaic
+                     background: "#hex" tints the panel behind a phones grid
    { type: "stats",   items: [{ value, label }] }                big-number cards
    { type: "process", items: [{ id, label }] }                   numbered jump links to "step" blocks
    { type: "step",    id, num, title }                           numbered sub-heading
@@ -46,8 +49,15 @@
    { type: "columns", items: [{ title, question, points: [..] }] }
    { type: "journey", steps: [..] }                              stepper / timeline
    { type: "screens", items: [Image + { title, body }] }         alternating gallery
+   { type: "userflow", stages: [{ title, goal, nodes: [{ label, marks: [n] }] }], loop, caption }
+                     a person's path through the app; marks match the numbers in "marks" lists
    { type: "note",    text }                                     small footnote
    { type: "prototype", src, title, poster: Image, caption }     clickable prototype: lazy iframe at 768px+, phone still + link below
+
+   { type: "fold", closed: Image, open: Image, closedScreen, openScreen, alt, background, caption, source: { label, href } }
+                     iPhone Duo open/close animation with a switch. closed/open: stills shown
+                     without WebGL2. closedScreen/openScreen: paths to square-corner exports,
+                     the closed one without its Dynamic Island (the scene draws the camera).
 
    Rules (CLAUDE.md §5): no invented metrics, companies or copy.
    Anything unknown stays an explicit "[TODO: …]" string.
@@ -140,7 +150,7 @@
     // Meta strip only; the homepage card keeps the short status above.
     statusDetail: ["2019: 0→1 Prototype", "2026: Redesign"],
     oneLineHook:
-      "Designed a proof of concept for IBM Watson IoT so reliability engineers can monitor air handling units remotely, find the root cause of faults, and dispatch technicians in minutes.",
+      "Designed an early version of a tool that warns factory engineers before equipment fails, shows them the cause, and helps them send a technician in minutes.",
     tags: ["Enterprise IoT", "Data visualization"],
     role: "UX Designer (Contract)",
     timeline: ["2019: 3 weeks (client pitch)", "2026: Personal refresh"],
@@ -189,7 +199,15 @@
         height: 4072,
       },
     },
-    tldr: null,
+    tldr: {
+      problem:
+        "Two faulty air units shut down a pharmaceutical factory and ruined a week's worth of insulin, a loss of millions of dollars. Finding the cause of a fault could take anywhere from 2 hours to several weeks.",
+      decision:
+        "Design around one person, the engineer who keeps the factory running, and one path: see the problem, understand the cause, send someone to fix it.",
+      outcome:
+        "The design was pitched to an IBM VP and the client. The client liked it but didn't go ahead because of the cost. The ideas carried on into IBM Maximo Application Suite.",
+      measured: true,
+    },
     sections: [
       {
         id: "problem",
@@ -199,8 +217,8 @@
           {
             type: "prose",
             paragraphs: [
-              "In early 2019, two faulty air handling units (AHUs) at a pharmaceutical client's factory caused a production shutdown. A week's worth of insulin was contaminated and had to be thrown away, a loss of millions of dollars.",
-              "IBM pitched the Watson IoT Platform to monitor AHU health so this wouldn't happen again. I joined the pitch team as the UX designer.",
+              "Air handling units (AHUs) are the large machines that keep a factory's air clean and at the right temperature. In early 2019, two faulty ones shut down production at a pharmaceutical client's factory. A week's worth of insulin was contaminated and had to be thrown away, a loss of millions of dollars.",
+              "IBM proposed using its Watson IoT Platform, which collects live data from sensors on machines, to spot problems early so this wouldn't happen again. I joined the pitch team as the UX designer.",
             ],
           },
         ],
@@ -247,7 +265,7 @@
                 zoom: true,
               },
             ],
-            caption: "Before designing, I learned IBM's APM journey (Connect → Monitor → Predict → Recommend → Optimize) and where root cause analysis fits in it.",
+            caption: "Before designing, I learned how IBM helps companies look after their equipment (Connect → Monitor → Predict → Recommend → Optimize). Root cause analysis is the part that works out why something broke.",
           },
           {
             type: "grid",
@@ -346,7 +364,7 @@
               ],
             },
             caption:
-              "The reliability engineer sits at the center, connecting field technicians, statistical staff, and the production and quality managers.",
+              "I mapped everyone affected by a fault to decide who to design for. The reliability engineer, who keeps the machines running, sits at the center, connecting field technicians, statistical staff, and the production and quality managers.",
           },
           { type: "step", id: "persona", num: "04", title: "Persona" },
           {
@@ -489,7 +507,7 @@
           {
             type: "prose",
             paragraphs: [
-              "Most of the refresh is standard **Carbon v11**: UI shell, buttons, tabs, tags, inline notifications, form fields, overflow menu and data table. Engineers already know these parts from other IBM products, so I kept them as they are.",
+              "Carbon is IBM's design system, a shared set of ready-made parts. Most of the refresh is standard **Carbon v11**: UI shell, buttons, tabs, tags, inline notifications, form fields, overflow menu and data table. Engineers already know these parts from other IBM products, so I kept them as they are.",
               "Carbon has nothing for diagnosing a fault, so I built four patterns from its tokens, icons and type, then adapted the key ones for a phone.",
             ],
           },
@@ -750,9 +768,9 @@
     year: "2025 – present",
     status: "Shipped",
     oneLineHook:
-      "Rebuilt a scalable design system mid-migration with a small design team.",
+      "Rebuilt a scalable design system, the shared set of parts behind sparklight.com, with a small design team while the site was moving to a new platform.",
     thesis:
-      "On a lean team, the best design system is the one engineering already uses. I kept shadcn's structure, changed only what makes it Sparklight, and built custom only where stock components fell short.",
+      "On a small team, the best design system is the one engineers already use. Ours used shadcn/ui, a free, ready-made set of website parts. I kept its structure, changed only what makes it look like Sparklight, and built new parts only where the ready-made ones fell short.",
     tags: ["Design systems", "CMS"],
     role: "Product Designer, design system owner",
     timeline: "May 2025 – present",
@@ -776,11 +794,11 @@
     // Bohan + the live sitemap (45 linked pages counted from a screenshot).
     tldr: {
       problem:
-        "The agency's system was mostly stock shadcn in brand colors. Its few custom components locked marketing out of basic changes, and its files were so tangled that every fix took several republishes.",
+        "We inherited a system from an agency. Marketing couldn't make basic changes to its custom parts, and its files were so tangled that one small fix had to be published several times.",
       decision:
-        "Mirror shadcn/ui instead of inventing a parallel library: same token names and props, Sparklight values. Spec every custom component for Sitecore's fields and mobile before it's built.",
+        "Match the design files to the code engineers already used, with the same names for the same parts, instead of inventing our own. Plan every custom part for phones and for Sitecore, the tool our content team builds pages in, before it's built.",
       outcome:
-        "The entire residential site and buyflow now run in Sitecore on the system: 45 sitemap pages plus 138 location pages. The brand lives in 98 palette values and 11 of 161 semantic tokens, so Figma and code share one vocabulary and shadcn upgrades stay cheap.",
+        "The whole residential site and its online checkout now run on the system: 45 main pages plus 138 location pages. Content authors spend an estimated 70% less time putting a page together.",
     },
     sections: [
       /* Library ─ right after the overview so a recruiter sees the
@@ -807,7 +825,7 @@
           },
           {
             type: "library",
-            summary: "**{total} custom components** for the site and buyflow, built where stock shadcn/ui fell short.",
+            summary: "**{total} custom components** for the site and its online checkout (the buyflow), built where the ready-made parts fell short.",
             // Scrolling strip of curated examples (the strongest first: most
             // readers only see the first three). Each image: 16:10, export
             // 1600×1000 WebP, component on the same plain background.
@@ -878,7 +896,7 @@
           {
             type: "prose",
             paragraphs: [
-              "An agency had set up the foundation and components before I joined, then handed the system over. I took ownership while sparklight.com and the buyflow were moving into Sitecore.",
+              "An agency had set up the foundation and components before I joined, then handed the system over. I took ownership while sparklight.com and the buyflow (its online checkout) were moving into Sitecore, the tool our content team uses to build pages.",
               "It covered the basics: mostly stock shadcn components in Sparklight colors. The few custom components were too rigid for marketing, and the file structure behind them made every update expensive. **I rebuilt it rather than patching it.**",
             ],
           },
@@ -1004,6 +1022,7 @@
           {
             type: "prose",
             paragraphs: [
+              "**In short:** designers and engineers now use the same names for the same things, so nothing gets lost between a design and the finished page. The rest of this section shows how, for readers who want the detail.",
               "Engineering had already picked shadcn/ui. Rather than design a parallel system, I made Figma a mirror of it: **same token names, same component props, different values.** A designer's choice in Figma maps to exactly one class or prop in code.",
               "shadcn components sit on accessible Radix primitives, so keyboard support and ARIA came built in. Using their props meant engineering didn't rebuild that work, and both teams reviewed builds using the same names.",
             ],
@@ -1447,10 +1466,11 @@
   const gamsio = {
     slug: "gamsio",
     title: "Gamsio",
+    headline: "Gamsio: turning game stats into one thing to fix next",
     company: "Concept app",
     year: "2017 · redesigned 2026",
     status: "Exploration",
-    oneLineHook: "Designed a mobile app that uses data visualization and an AI coach summary to help Dota 2 players improve their next game.",
+    oneLineHook: "Designed a mobile app that uses data visualization and an AI coach summary to help players of the online game Dota 2 improve their next game.",
     tags: ["Mobile app", "Data visualization"],
     role: "Sole UX/UI Designer",
     timeline: ["2017: Interface Design class project", "2026: Personal project refresh"],
@@ -1501,13 +1521,13 @@
           {
             type: "prose",
             paragraphs: [
-              "I first designed Gamsio for an interface design class in 2017. Nine years later, the esports money around Dota 2 has shrunk fast, yet it's still one of the most played games on Steam. The players stayed, so I built this refresh for them.",
+              "Dota 2 is an online strategy game where two teams of five play against each other. Every match produces a lot of data, from kills to gold earned. I first designed Gamsio for an interface design class in 2017. Nine years later, the esports money around Dota 2 has shrunk fast, yet it's still one of the most played games on Steam. The players stayed, so I built this refresh for them.",
             ],
           },
           {
             type: "stats",
             items: [
-              { value: "$40.0M → $2.9M", label: "The International prize pool, 2021 to 2025: about 93% smaller" },
+              { value: "$40.0M → $2.9M", label: "The prize pool at The International, Dota 2's world championship, 2021 to 2025: about 93% smaller" },
               { value: "1.78M", label: "peak viewers at the TI 2025 grand final" },
               { value: "617K", label: "players online at any moment (Feb 2026); peaked at 961K during TI in Sept 2025" },
             ],
@@ -1553,7 +1573,7 @@
           {
             type: "split",
             paragraphs: [
-              "Before drawing screens, I worked out on paper which numbers mattered: six radar axes (Overall, KDA, Farm, Push, Survive, Damage) and the stats behind them, like last hits, denies, GPM and XPM.",
+              "Before drawing screens, I worked out on paper which numbers mattered: six radar axes (Overall, KDA, Farm, Push, Survive, Damage) and the stats behind them, like gold and experience earned per minute. (KDA stands for kills, deaths and assists.)",
               "The flow came next. Log in, a profile with recent matches, then a match view with the map and a timeline.",
             ],
             figure: {
@@ -1887,11 +1907,1178 @@
     footnote: "Concept project, not affiliated with Valve. Dota 2 and Counter-Strike 2 names, logos and art belong to Valve Corporation.",
   };
 
+  /* ── VRV Social ─────────────────────────────────────────────────────── */
+  // NARRATIVE OUTLINE, hidden (draft: true) until it's ready to publish.
+  //   Preview: projects/case-study.html?p=vrv-social
+  // Story: VRV Athletics (sports matching) → VRV Social (friends + communities),
+  // designed with AI. Every [TODO] needs your facts; nothing here is invented.
+  // Screens come from the "VRV Social — App Design" canvas (iOS · Liquid Glass page).
+  const vrv = {
+    slug: "vrv-social",
+    title: "VRV Social",
+    headline: "VRV Social: the designer's job when the whole team builds with AI",
+    company: "3-person startup",
+    year: "2025 – present",
+    status: "Shipped",
+    // Meta strip only; the homepage card keeps the short status above.
+    statusDetail: ["VRV Social app: Shipped", "iOS Liquid Glass redesign: In progress"],
+    oneLineHook: "An app for making friends nearby through clubs and small meetups. Our 3-person team built it with AI. I made it feel like one product, and I'm now redesigning the iPhone version.",
+    tags: ["Mobile app", "AI-native team", "Design system"],
+    role: "Head of UX",
+    timeline: ["May 2025 – present", "Dec 2026: iOS Liquid Glass redesign, in progress"],
+    teamScope: "1 founder, 1 developer, 1 designer (me)",
+    meta: [
+      { label: "Tools", value: "Figma, Claude, Flutter" },
+      { label: "Platforms", value: "iOS, Android" },
+    ],
+    links: [
+      { label: "App Store", href: "https://apps.apple.com/us/app/vrv-social-meet-local-friends/id6636465491" },
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.mycompany.vrvathletics" },
+    ],
+    // iPhone Duo (design study, Home) and iPhone (launched app, People) in the site's CSS device
+    // frames at true relative size, exported as one 16:10 image on VRV's dark green.
+    heroImage: {
+      src: "assets/vrv-social/cover.jpg",
+      alt: "VRV Social on two devices: an open iPhone Duo showing the week ahead beside a map of nearby meetups, and an iPhone showing a profile of someone who also likes kickball and pickleball.",
+      width: 2000,
+      height: 1250,
+      zoom: true,
+    },
+    tldr: {
+      problem:
+        "Our first app, VRV Athletics, helped people find others nearby to play sports with. It grew to about 500 users, then growth slowed because people weren't coming back.",
+      decision:
+        "Turn it into VRV Social, an app for making friends through any activity, not only sports. The founder sketched 400+ screens with Claude, an AI assistant, and the developer used it to build the app. My job was quality: I reviewed the screens until they worked as one product, and we ran 123 tests on iPhone and Android before launch.",
+      outcome:
+        "VRV Social just launched on iPhone and Android with 30+ activities, a map and notifications, so it's too early for results. I'm now redesigning it around Liquid Glass, Apple's design style for iPhone, because about 76% of our users are on iOS.",
+    },
+    sections: [
+      {
+        id: "context",
+        nav: "Context",
+        title: "From finding a game to finding your people",
+        blocks: [
+          {
+            type: "prose",
+            paragraphs: [
+              "VRV started as VRV Athletics, an app for finding people nearby to play sports with. When I joined in May 2025, I helped rebuild the app, improve its design and ship new features, and we reached about 500 users. Then growth slowed, because people weren't coming back.",
+              "**Why people stopped coming back.** Two things held it back. First, meeting in person only works when enough people live near each other, so new users outside our main areas saw empty calendars. Second, once players had formed a regular group, they planned their games over text and WhatsApp and stopped opening the app.",
+              "**What we changed.** We turned it into VRV Social, an app for making friends through 30+ activities, from pickleball to mahjong and book clubs. People join clubs, and anyone can host a small meetup. We also gave them reasons to plan inside the app: an alert when a meetup needs one more person, a limit on how many can come, club chats sorted by topic, and invites by text link, so friends without the app can join.",
+            ],
+          },
+          {
+            type: "grid",
+            layout: "phones",
+            figures: [
+              {
+                title: "VRV Athletics · Explore",
+                src: "assets/vrv-social/athletics-explore.jpg",
+                alt: "VRV Athletics Explore tab: a feed of club posts. The top post is a flag football open play announcement, with the club name, photo, venue and event link blurred for privacy. Tab bar: Explore, Squad, Clubs, Message, Profile.",
+                width: 1284,
+                height: 2778,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "A feed of club announcements and people's posts, mostly long text.",
+              },
+              {
+                title: "VRV Social · Home",
+                src: "assets/vrv-social/live-home.jpg",
+                alt: "Live VRV Social Home: \"Hey Maya — here's your week.\", a List and Map switch, three clubs to join, and a card inviting you to host the first meetup this week.",
+                width: 924,
+                height: 2000,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "Clubs to join and a meetup to host.",
+              },
+            ],
+            caption: "Left, the old app: a feed to read through. Right, VRV Social as launched: it opens on things to do, with clubs you can join in one tap. VRV Social screens on this page use sample content.",
+          },
+          {
+            type: "grid",
+            layout: "phones",
+            figures: [
+              {
+                title: "VRV Athletics · Club",
+                src: "assets/vrv-social/athletics-club.jpg",
+                alt: "VRV Athletics Club Info for a pickleball club: a blurred club banner, tabs for Feed, Events, Members and About, and three topic cards (General, Need a player, Need a squad) with post counts.",
+                width: 1284,
+                height: 2778,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "Topic folders, mostly empty.",
+              },
+              {
+                title: "VRV Social · Club",
+                src: "assets/vrv-social/live-club.jpg",
+                alt: "Live VRV Social club page for Winter Park Golf Club: 8 of 10 founding members, a Host a meetup card, and a pinned post from Dana about Saturday tee times.",
+                width: 924,
+                height: 2000,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "Something to do: host a meetup or join the talk.",
+              },
+            ],
+            caption: "Left, a club in the old app: a set of folders, most of them empty. Right, a club in VRV Social: it gives members something to do.",
+          },
+        ],
+      },
+      {
+        id: "ai-build",
+        nav: "Building with AI",
+        title: "Building with AI, and what that left for the designer",
+        blocks: [
+          {
+            type: "prose",
+            paragraphs: [
+              "With AI, the founder and the developer could each make screens and features on their own. That changed my job. I spent less time drawing every screen, and more time deciding what was right and catching what wasn't. It happened in three steps.",
+            ],
+          },
+          {
+            type: "process",
+            items: [
+              { id: "build-critique", label: "Design review" },
+              { id: "build-qa", label: "Build and test" },
+              { id: "build-launch", label: "Launch" },
+            ],
+          },
+          { type: "step", id: "build-critique", num: "01", title: "From 400+ AI-made screens to one product" },
+          {
+            type: "prose",
+            paragraphs: [
+              "The founder used Claude to sketch the whole app, more than 400 screens. That gave us a full picture early, but the screens didn't look or work like one app.",
+              "I went through them the way a new member would, and left a comment wherever something could confuse people. Then the founder and I worked through the changes together. Here is the main path a member takes, and where each problem showed up.",
+            ],
+          },
+          {
+            type: "userflow",
+            stages: [
+              { title: "Sign up", goal: "Tell us about you", nodes: [{ label: "Interests", marks: [3, 11] }, { label: "Skill level", marks: [12] }, { label: "Your card", marks: [13] }] },
+              { title: "Look around", goal: "See what's on", nodes: [{ label: "Home", marks: [5, 6, 14] }] },
+              { title: "Choose", goal: "Find your people", nodes: [{ label: "A meetup", marks: [9] }, { label: "A club", marks: [4, 7] }, { label: "A person (Meet)", marks: [8] }] },
+              { title: "Join", goal: "Save your spot", nodes: [{ label: "You're in", marks: [10] }] },
+              { title: "Host", goal: "Bring others in", nodes: [{ label: "Need 1 more form", marks: [1] }, { label: "Nearby alert", marks: [2] }] },
+            ],
+            loop: "Each new meetup gives the next member something to join.",
+            caption: "The main path through the app. Red numbers are the 14 problems explained below. We built the app on the fly, so I drew this map afterwards.",
+          },
+          {
+            type: "prose",
+            paragraphs: [
+              "The problems fell into four groups. Every screen below is from the first AI version, and the numbers match the map.",
+            ],
+          },
+          {
+            type: "prose",
+            paragraphs: [
+              "**Too many colors.** The most important button in an app should always look the same, so people know where to tap. Here it came in three colors.",
+            ],
+          },
+          {
+            type: "marks",
+            items: [
+              { n: 1, text: "Purple-blue on the Need 1 more form." },
+              { n: 2, text: "Neon green on the alert." },
+              { n: 3, text: "Dark green when you sign up." },
+              { n: 4, text: "A different color at the top of every club page. The purple-blue run club looks like it belongs to another app." },
+            ],
+          },
+          {
+            type: "grid",
+            layout: "phones",
+            figures: [
+              {
+                title: "Need 1 more",
+                src: "assets/vrv-social/first-need-one-more.png",
+                alt: "First AI version: 'Need 1 more?' form: activity chips, when, level, where, an open-spots stepper, an optional note, a 'Who gets pinged' panel, and a periwinkle 'Fill my 2 spots' button.",
+                width: 780,
+                height: 1688,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                marks: [{ n: 1, x: 36, y: 1456, w: 708, h: 128 }],
+              },
+              {
+                title: "Alert",
+                src: "assets/vrv-social/first-alert.png",
+                alt: "First AI version: lock-screen alert for a golf meetup, and the sheet it opens: tee time, who's going, the host's note, a neon green I'm in button, and Not this time and Fewer golf alerts links.",
+                width: 780,
+                height: 1688,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                marks: [{ n: 2, x: 36, y: 1408, w: 708, h: 128 }],
+              },
+              {
+                title: "Sign-up",
+                src: "assets/vrv-social/first-onboarding-interests.png",
+                alt: "First AI version: onboarding step, 'What are you into — or want to try?', with interest chips and a dark green Next button.",
+                width: 780,
+                height: 1688,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                marks: [{ n: 3, x: 36, y: 1510, w: 708, h: 128 }],
+              },
+            ],
+            caption: "Three screens, three colors for the main button.",
+          },
+          {
+            type: "grid",
+            layout: "phones",
+            figures: [
+              {
+                title: "Mahjong club",
+                src: "assets/vrv-social/first-club.png",
+                statusBar: false,
+                alt: "First AI version: club page for a mahjong club: a dark green header with an outlined 'Joined ✓' button next to a filled Club chat button, then a welcome card, a pinned meetup, new members, and discussions with a poll and replies.",
+                width: 390,
+                height: 1560,
+                fit: "top",
+                zoom: true,
+                marks: [{ n: 4, x: 12, y: 44, w: 360, h: 110 }, { n: 7, x: 16, y: 162, w: 180, h: 52 }],
+              },
+              {
+                title: "Golf club",
+                src: "assets/vrv-social/first-club-golf.webp",
+                statusBar: false,
+                alt: "First AI version: club page for a golf course: a mid-green header with an outlined Joined button and a filled Find a group button, open tee-time spots, a members' scramble, and discussions.",
+                width: 520,
+                height: 2000,
+                fit: "top",
+                zoom: true,
+                marks: [{ n: 4, x: 16, y: 52, w: 468, h: 112 }, { n: 7, x: 24, y: 166, w: 236, h: 66 }],
+              },
+              {
+                title: "Run club",
+                src: "assets/vrv-social/first-club-run.webp",
+                statusBar: false,
+                alt: "First AI version: club page for a run club: a periwinkle header with an outlined Joined button and a dark Get a run buddy button, this Thursday's run with pace groups, a streak card, and discussions.",
+                width: 520,
+                height: 2000,
+                fit: "top",
+                zoom: true,
+                marks: [{ n: 4, x: 16, y: 52, w: 468, h: 112 }, { n: 7, x: 24, y: 166, w: 236, h: 66 }],
+              },
+            ],
+            caption: "The same club page in three colors.",
+          },
+          {
+            type: "prose",
+            paragraphs: [
+              "**Buttons that didn't look like buttons.** You should be able to tell what you can tap, and what will happen, before you tap it.",
+            ],
+          },
+          {
+            type: "marks",
+            items: [
+              { n: 5, text: "On Home, the I'm in button has only an outline, so it looks like a label." },
+              { n: 6, text: "The Public tag beside it really is a label, and the two look almost the same." },
+              { n: 7, text: "On the club pages above, \"Joined ✓\" is shaped like the button next to it. Would tapping it leave the club?" },
+              { n: 8, text: "On Meet, the button that opens the full profile shows a refresh icon." },
+            ],
+          },
+          {
+            type: "grid",
+            layout: "phones",
+            figures: [
+              {
+                title: "Home",
+                src: "assets/vrv-social/first-home.png",
+                alt: "First AI version: VRV Social Home: a dark green header greeting the user with a 'Pickleball needs 1 more' banner, event cards for game night, book club and kickball with mixed badges and an outline I'm in button, and a bottom navigation with no active-tab indicator.",
+                width: 390,
+                height: 844,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                marks: [{ n: 5, x: 32, y: 528, w: 80, h: 47 }, { n: 6, x: 293, y: 420, w: 66, h: 34 }, { n: 14, x: 8, y: 756, w: 362, h: 60 }],
+              },
+              {
+                title: "Meet",
+                src: "assets/vrv-social/first-meet.png",
+                alt: "First AI version: Meet screen: a profile card with a photo, name, show-up record, reason for joining and shared interests, and below it three buttons: Pass, a refresh icon, and Let's hang.",
+                width: 390,
+                height: 844,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                marks: [{ n: 8, x: 122, y: 668, w: 58, h: 58 }],
+              },
+            ],
+          },
+          {
+            type: "prose",
+            paragraphs: [
+              "**Rules that came too late.** If you can't make a meetup, you have to give up your spot by a deadline. People should know that before they say yes.",
+            ],
+          },
+          {
+            type: "marks",
+            items: [
+              { n: 9, text: "Nothing near the I'm in button mentions the deadline." },
+              { n: 10, text: "It first appears on the next screen, after you've already joined." },
+            ],
+          },
+          {
+            type: "grid",
+            layout: "phones",
+            figures: [
+              {
+                title: "Meetup",
+                src: "assets/vrv-social/first-meetup.png",
+                alt: "First AI version: meetup page for a pickleball doubles game tonight at 6:30: who's in (3 of 4), a note from the host, level, cost and after-plans, and an 'I'm in — take the spot' button. No attendance rules are shown.",
+                width: 390,
+                height: 844,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                marks: [{ n: 9, x: 84, y: 752, w: 290, h: 66 }],
+              },
+              {
+                title: "Confirmed",
+                src: "assets/vrv-social/first-confirmed.png",
+                alt: "First AI version: confirmation screen, 'You're in.', with calendar and directions buttons, a message box to the group, and at the bottom a note: reminder at 5:30, release your spot by 4:30.",
+                width: 390,
+                height: 844,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                marks: [{ n: 10, x: 16, y: 668, w: 358, h: 98 }],
+              },
+            ],
+          },
+          {
+            type: "prose",
+            paragraphs: [
+              "**Small mistakes.** Each one is easy to miss when AI makes screens one at a time, but together they make an app feel unfinished. The club pages also had no design for what happens when you scroll.",
+            ],
+          },
+          {
+            type: "marks",
+            items: [
+              { n: 11, text: "\"+ Add another\" sits half hidden behind Next." },
+              { n: 12, text: "The progress bar skips step 2." },
+              { n: 13, text: "\"In your words\" is one line, so the text runs off the edge." },
+              { n: 14, text: "The menu at the bottom of Home (shown above) doesn't show which page you're on." },
+            ],
+          },
+          {
+            type: "grid",
+            layout: "phones",
+            figures: [
+              {
+                title: "Sign-up · Interests",
+                src: "assets/vrv-social/first-onboarding-interests.png",
+                alt: "First AI version: onboarding step, 'What are you into — or want to try?': a search field and interest chips grouped as sports and fitness, games, food and drink, and books and making. The progress bar shows the first of four segments filled.",
+                width: 780,
+                height: 1688,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                marks: [{ n: 11, x: 34, y: 1426, w: 246, h: 80 }],
+              },
+              {
+                title: "Sign-up · Level",
+                src: "assets/vrv-social/first-onboarding-level.png",
+                alt: "First AI version: onboarding step, 'How into it are you?': skill levels for pickleball and golf, an Also into field, home city and a distance picker. The progress bar at the top shows segments one and three filled and segment two empty.",
+                width: 390,
+                height: 844,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                marks: [{ n: 12, x: 16, y: 58, w: 358, h: 18 }],
+              },
+              {
+                title: "Sign-up · Card",
+                src: "assets/vrv-social/first-onboarding-card.png",
+                alt: "First AI version: 'Make your card' step: profile photos, reasons for joining as chips, and an 'In your words' field whose sentence is cut off at the right edge.",
+                width: 390,
+                height: 844,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                marks: [{ n: 13, x: 16, y: 616, w: 358, h: 58 }],
+              },
+            ],
+          },
+          { type: "step", id: "build-qa", num: "02", title: "The developer built it with Claude, and we tested it 123 ways" },
+          {
+            type: "prose",
+            paragraphs: [
+              "The developer built the app from the corrected designs, using Claude, and checked that the data behind it was set up correctly. Before launch, the three of us wrote a test plan together and ran every test on iPhone and Android, from signing up to running a club. Each test listed the steps a member would take and the exact words they should see on screen.",
+            ],
+          },
+          {
+            type: "stats",
+            items: [
+              { value: "123", label: "Tests we wrote and ran" },
+              { value: "13", label: "Areas of the app" },
+              { value: "85", label: "Tests marked \"must work\"" },
+              { value: "2", label: "Platforms: iOS and Android" },
+            ],
+          },
+          {
+            type: "columns",
+            items: [
+              {
+                title: "Bugs we caught",
+                question: "All fixed before launch.",
+                points: [
+                  "Signing in with Apple created a second account instead of finding yours.",
+                  "On Meet, where you choose who to hang out with, a wrong tap couldn't be undone.",
+                  "If you edited or deleted a message, the other person still saw the old one.",
+                  "Club meetups rejected real public places because their address contained numbers.",
+                  "The Approve button on a member's meetup did nothing.",
+                ],
+              },
+              {
+                title: "Design issues I flagged while testing",
+                question: "Things that worked, but could be clearer.",
+                points: [
+                  "Error messages appeared far from the field that caused them.",
+                  "Two different buttons led to profile settings. I proposed keeping one.",
+                  "A club could host any activity. A golf club should host golf, plus a few general types such as a picnic.",
+                  "Pinned posts were hard to spot.",
+                ],
+              },
+            ],
+          },
+          { type: "step", id: "build-launch", num: "03", title: "The app you can download today" },
+          {
+            type: "prose",
+            paragraphs: [
+              "You can see the design review in the finished app. Every club page now shares one color. Joined is a small tag, no longer shaped like the button next to it. The profile button with the confusing icon now says Tap for full profile. And the menu always shows which page you're on.",
+            ],
+          },
+          {
+            // Rebuilt from Bohan's screenshots of the live and staging app: same layout, sample content.
+            type: "grid",
+            layout: "phones",
+            background: "#dfe8d8",
+            figures: [
+              {
+                title: "Home",
+                src: "assets/vrv-social/live-home.jpg",
+                alt: "Live VRV Social Home: \"Hey Maya — here's your week.\", a List and Map switch, three clubs to join (pickleball, mahjong, kickball), and a card inviting you to host the first meetup this week.",
+                width: 924,
+                height: 2000,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "Your week, and clubs near you to join.",
+              },
+              {
+                title: "People",
+                src: "assets/vrv-social/live-people.jpg",
+                alt: "Live VRV Social People page: a profile card for Marcus, 31, here to make new friends, with shared interests kickball and pickleball, a Tap for full profile link, and Pass and Let's hang buttons.",
+                width: 924,
+                height: 2000,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "Meet someone who likes what you like.",
+              },
+              {
+                title: "Clubs · new member",
+                src: "assets/vrv-social/live-discover.jpg",
+                alt: "Live VRV Social Clubs page for a new member: filters, four nearby clubs with Join buttons, and a Start a club card.",
+                width: 924,
+                height: 2000,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "Clubs nearby, or start your own.",
+              },
+              {
+                title: "Clubs · after joining",
+                src: "assets/vrv-social/live-clubs.jpg",
+                alt: "Live VRV Social Clubs page after joining three clubs: Your clubs in a row at the top, then more clubs nearby to join or request.",
+                width: 924,
+                height: 2000,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "Your clubs come first, then more to try.",
+              },
+              {
+                title: "Club page",
+                src: "assets/vrv-social/live-club.jpg",
+                alt: "Live VRV Social club page for Winter Park Golf Club: 8 of 10 founding members, a Host a meetup card, and a pinned post from Dana about Saturday tee times.",
+                width: 924,
+                height: 2000,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "See how the club is growing and join the talk.",
+              },
+              {
+                title: "Club chat",
+                src: "assets/vrv-social/live-chat.jpg",
+                alt: "Live VRV Social club chat for a mahjong club: members confirm the time, offer to bring tiles and ask to bring a friend.",
+                width: 924,
+                height: 2000,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "Plans stay in the app, not in a text thread.",
+              },
+            ],
+            caption: "VRV Social as launched on iPhone and Android. Screens recreated from the real app, with sample names, clubs and messages.",
+          },
+        ],
+      },
+      {
+        id: "redesign",
+        nav: "Redesign",
+        title: "The redesign: making it feel at home on iPhone",
+        blocks: [
+          {
+            type: "prose",
+            paragraphs: [
+              "**This redesign is in progress. The screens below are designs, not the app in the stores today.** The live app is built with Flutter, a tool that makes one app for both iPhone and Android. It mostly follows Material Design 3, Google's design style, so it feels more at home on Android. But about 76% of our users are on iOS.",
+              "So I'm redesigning the iPhone version around Liquid Glass, Apple's design style, where buttons and menus look like clear glass floating above the page. Following it should make VRV feel familiar from the first tap. It could also help people find us, because Apple's editors look at design when they choose which apps to feature.",
+              "I started with a small set of shared parts. Then I followed one new member through the app, from signing in to hosting a meetup of their own.",
+            ],
+          },
+          {
+            type: "process",
+            items: [
+              { id: "redesign-kit", label: "The kit" },
+              { id: "redesign-signin", label: "Sign in" },
+              { id: "redesign-explore", label: "Explore" },
+              { id: "redesign-detail", label: "Join" },
+              { id: "redesign-clubs", label: "Belong" },
+              { id: "redesign-create", label: "Host" },
+            ],
+          },
+          { type: "step", id: "redesign-kit", num: "01", title: "The kit: shared parts, so every screen works the same way" },
+          {
+            type: "prose",
+            paragraphs: [
+              "**Apple's style for the controls, ours for the content.** The parts you tap, such as menus and buttons, follow Liquid Glass, so they work the way iPhone users expect. The parts you read, such as cards and photos, look like VRV.",
+              "**Each color has one job.** Launch fixed the worst of the color problem, but neon green still marked tags and the menu, while Join was only an outline. Now neon green is the button that moves you forward, such as Join or I'm in. Dark green starts something new. Purple-blue flags what's new or still needs people. Soft green shows what you've picked or joined.",
+            ],
+          },
+          {
+            type: "grid",
+            layout: "kit",
+            figures: [
+              {
+                title: "Tab bar",
+                src: "assets/vrv-social/kit-tab-bar.png",
+                alt: "Floating glass tab bar over the map: Home, People, a dark green plus button, Clubs and You, with Home highlighted.",
+                width: 780,
+                height: 390,
+                body: "Floats, so content runs behind it. A tint shows which tab you're on.",
+              },
+              {
+                title: "Bar buttons",
+                src: "assets/vrv-social/kit-bar-buttons.jpg",
+                alt: "Round glass back button and a capsule holding share and more, over a pickleball photo.",
+                width: 780,
+                height: 390,
+                body: "Round when alone. Related buttons share one shape.",
+              },
+              {
+                title: "Map controls",
+                src: "assets/vrv-social/kit-map-controls.png",
+                alt: "A List and Map switch, a round filter button and a glass Search this area pill above map pins.",
+                width: 780,
+                height: 390,
+                body: "A List and Map switch, and a glass pill that stays out of the map's way.",
+              },
+              {
+                title: "Pop-up panel",
+                src: "assets/vrv-social/kit-sheet.jpg",
+                alt: "Top of the create sheet, inset from the screen edges with large rounded corners, over a dimmed profile photo.",
+                width: 780,
+                height: 390,
+                body: "Sits in from the edges, with corners that follow the phone.",
+              },
+              {
+                title: "Scrolled header",
+                src: "assets/vrv-social/kit-scrolled-header.png",
+                alt: "A club header after scrolling: back, the club name, chat, and share and more, with tabs pinned underneath.",
+                width: 780,
+                height: 390,
+                body: "Shrinks to the club name while the tabs stay in reach.",
+              },
+              {
+                title: "Action bar",
+                src: "assets/vrv-social/kit-action-bar.png",
+                alt: "A solid bar pinned to the bottom of a meetup: 1 spot left, Free, Thu 7:00 PM and a neon I'm in button.",
+                width: 780,
+                height: 390,
+                body: "Solid, not glass, so the one action that matters is always easy to read.",
+              },
+            ],
+            caption: "The six shared parts behind every screen below, cropped from the real designs.",
+          },
+          { type: "step", id: "redesign-signin", num: "02", title: "Sign in: four short questions, then something to join" },
+          {
+            type: "prose",
+            paragraphs: [
+              "**The problem.** In the first AI version, the progress bar skipped a step and one button hid behind another.",
+              "**What I changed.** There's one question per screen, and the main button never moves. Every answer is used: your reason for joining decides what you see first, your interests suggest clubs, and your area sets what counts as nearby. Sign-up ends on a meetup you could join this week, not an empty screen.",
+            ],
+          },
+          {
+            type: "grid",
+            layout: "phones",
+            background: "#dfe8d8",
+            figures: [
+              {
+                title: "Sign in",
+                src: "assets/vrv-social/redesign-signin.jpg",
+                alt: "VRV Social welcome screen on dark green with four activity photos, the line \"Find your people. Then actually show up.\", and buttons to continue with Apple, Google or email.",
+                width: 780,
+                height: 1688,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "Continue with Apple, Google or email.",
+              },
+              {
+                title: "1 · Why you're here",
+                src: "assets/vrv-social/redesign-onboarding-1.png",
+                alt: "\"What are you here for?\" with Make new friends and Find people to play with selected, and Join clubs and Start my own thing below.",
+                width: 780,
+                height: 1688,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "Friends, a game, a club or your own thing.",
+              },
+              {
+                title: "2 · Interests",
+                src: "assets/vrv-social/redesign-onboarding-2.png",
+                alt: "\"What are you into?\" with Pickleball and Mahjong selected, a pickleball level control set to 3.5, and a Continue, 2 picked button.",
+                width: 780,
+                height: 1688,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "Pick a sport and its level appears.",
+              },
+              {
+                title: "3 · Area",
+                src: "assets/vrv-social/redesign-onboarding-3.png",
+                alt: "\"Where do you hang out?\" with Winter Park, FL, a map with a circle around the area, and a distance slider at 25 miles.",
+                width: 780,
+                height: 1688,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "See how far your circle reaches.",
+              },
+              {
+                title: "4 · You",
+                src: "assets/vrv-social/redesign-onboarding-4.jpg",
+                alt: "\"Put a face to the name.\" with a profile photo, first name and birthday, and a note that the profile shows age, not birthday.",
+                width: 780,
+                height: 1688,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "A photo and a name. Your birthday stays private.",
+              },
+              {
+                title: "Ready",
+                src: "assets/vrv-social/redesign-onboarding-ready.jpg",
+                alt: "\"You're in, Maya\" with a pickleball meetup this Thursday and two clubs that match.",
+                width: 780,
+                height: 1688,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "A meetup and two clubs, picked from your answers.",
+              },
+            ],
+            caption: "Sign in, four questions, and a first meetup to say yes to.",
+          },
+          { type: "step", id: "redesign-explore", num: "03", title: "Explore: your week, the map or a search" },
+          {
+            type: "prose",
+            paragraphs: [
+              "**The problem.** The app we launched already has a list, a map and search. But on Home, every club looks equally important, so it's hard to tell what to do first.",
+              "**What I changed.** Your next meetup now sits at the top, with the brightest button on the page. The list, the map and search each answer one question: what's on this week, what's near me, and where can I find something specific.",
+            ],
+          },
+          {
+            type: "grid",
+            layout: "phones",
+            background: "#dfe8d8",
+            figures: [
+              {
+                title: "List",
+                src: "assets/vrv-social/redesign-explore-list.png",
+                alt: "Home in list view: \"Hey Maya, here's your week.\", a Next up card for pickleball open play with 1 spot left and an I'm in button, then clubs to join or request.",
+                width: 780,
+                height: 1688,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "What's on this week? Your next meetup comes first.",
+              },
+              {
+                title: "Map",
+                src: "assets/vrv-social/redesign-explore-map.png",
+                alt: "Home in map view: pins for golf, kickball, pickleball and mahjong with their days, and a card for the selected pickleball meetup.",
+                width: 780,
+                height: 1688,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "What's near me? Each pin shows the activity and the day.",
+              },
+              {
+                title: "Search",
+                src: "assets/vrv-social/redesign-explore-search.png",
+                alt: "Search results for \"pickle\": two meetups, one club and one person, with filters for All, Meetups, Clubs and People.",
+                width: 780,
+                height: 1688,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "Looking for something? One search finds meetups, clubs and people.",
+              },
+            ],
+            caption: "Three ways in, one tap apart, all leading to the same meetup page.",
+          },
+          { type: "step", id: "redesign-detail", num: "04", title: "Join: one meetup page that changes with your role" },
+          {
+            type: "prose",
+            paragraphs: [
+              "**The problem.** The form for creating a meetup and the page people saw no longer matched. And in the first AI version, the rules only appeared after you'd joined.",
+              "**What I changed.** Everything a host fills in now has a place on the page. The layout stays the same for everyone, and the button at the bottom changes with what you need next: join, add it to your calendar, or find more people. The rules sit in a Before you join card, where you see them while you're still deciding. The exact address and the group chat open once you're in.",
+            ],
+          },
+          {
+            type: "grid",
+            layout: "phones",
+            background: "#dfe8d8",
+            figures: [
+              {
+                title: "Guest",
+                src: "assets/vrv-social/redesign-meetup-guest.jpg",
+                alt: "Pickleball open play as a guest: date, level and cost, Who's in 5 of 6 with a Need 1 badge, and a bottom bar with 1 spot left and a neon I'm in button.",
+                width: 780,
+                height: 1688,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "One spot left, one action: I'm in.",
+              },
+              {
+                title: "Joined",
+                src: "assets/vrv-social/redesign-meetup-joined.jpg",
+                alt: "The same meetup after joining: a You're in tag, Who's in 6 of 6 and Full, and a bottom bar with Add to calendar.",
+                width: 780,
+                height: 1688,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "You're in, so the bar offers Add to calendar.",
+              },
+              {
+                title: "Host",
+                src: "assets/vrv-social/redesign-meetup-host.jpg",
+                alt: "A pickleball meetup as its host: a You're hosting tag, Who's in 1 of 4 with 3 open, and a bottom bar with a dark green Find 1 more button.",
+                width: 780,
+                height: 1688,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "Three spots open, so the bar helps fill them.",
+              },
+            ],
+            caption: "One layout, three roles. The status tag, the guest list and the bottom bar change; everything else stays where you left it.",
+          },
+          { type: "step", id: "redesign-clubs", num: "05", title: "Belong: clubs you can read at a glance" },
+          {
+            type: "prose",
+            paragraphs: [
+              "**The problem.** Meetups bring people in, and clubs give them a reason to stay. The launched club page has one color and one layout, but its tags are dark green, purple-blue and neon green, so they compete with the things you can tap.",
+              "**What I changed.** Tags such as Joined and Organizer are now quiet labels, and neon green is saved for the button that lets you join. I kept the same four tabs in every club, so once you know one club, you know them all.",
+            ],
+          },
+          {
+            type: "grid",
+            layout: "phones",
+            background: "#dfe8d8",
+            figures: [
+              {
+                title: "Find a club",
+                src: "assets/vrv-social/redesign-clubs.jpg",
+                alt: "Clubs tab: your clubs at the top, then clubs near you with a neon Join button for an open club and an outlined Request button for one that needs approval.",
+                width: 780,
+                height: 1688,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "Your clubs first. Join is instant, Request needs approval.",
+              },
+              {
+                title: "Ask to join",
+                src: "assets/vrv-social/redesign-club-request.png",
+                alt: "Thursday Mahjong before joining: a description, a note that posts and meetups are for members, the organizer's question, and a Request to join button.",
+                width: 780,
+                height: 1688,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "You see what's locked, who approves and what they ask.",
+              },
+              {
+                title: "Feed",
+                src: "assets/vrv-social/redesign-club-feed.png",
+                alt: "Winter Park Golf Club feed: Partner and Joined tags, a Host a meetup card, then discussions: a pinned post from Dana and Sam looking for one more for Saturday foursomes.",
+                width: 780,
+                height: 1688,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "Something to do, then the conversation.",
+              },
+              {
+                title: "Meetups",
+                src: "assets/vrv-social/redesign-club-meetups.png",
+                alt: "Club Meetups tab: Host a meetup, filters for Upcoming, Weekly and Past, and dated meetups with Need 1 and Going labels.",
+                width: 780,
+                height: 1688,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "What's coming up, and where one more person is needed.",
+              },
+              {
+                title: "Members",
+                src: "assets/vrv-social/redesign-club-members.png",
+                alt: "Club Members tab: a search field, two organizers with what they run, then members with when they joined.",
+                width: 780,
+                height: 1688,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "Organizers first, with what each one runs.",
+              },
+              {
+                title: "About",
+                src: "assets/vrv-social/redesign-club-about.png",
+                alt: "Club About tab: a short description, Open club and Partner club explained, and three club rules.",
+                width: 780,
+                height: 1688,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "How the club works, and its rules, in plain words.",
+              },
+            ],
+            caption: "From finding a club to feeling part of it.",
+          },
+          { type: "step", id: "redesign-create", num: "06", title: "Host: from one long form to four short steps" },
+          {
+            type: "prose",
+            paragraphs: [
+              "**The problem.** The app we launched asks a host for everything on one long page.",
+              "**What I changed.** I split it into four short steps, then a summary to check before posting. The form only asks what it needs: skill level shows up for sports, but not for casual activities.",
+            ],
+          },
+          {
+            type: "grid",
+            layout: "phones",
+            background: "#dfe8d8",
+            figures: [
+              {
+                title: "1 · What",
+                src: "assets/vrv-social/redesign-create-1.png",
+                alt: "Step 1 of 4, \"What are you hosting?\": activity chips with Pickleball selected and a More chip, pickleball levels 3.0 to 4.0 selected, and an optional title.",
+                width: 780,
+                height: 1688,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "Pick an activity. Level only shows when it applies.",
+              },
+              {
+                title: "2 · When and where",
+                src: "assets/vrv-social/redesign-create-2.png",
+                alt: "Step 2 of 4, \"When and where?\": date, time, a 2-hour length, and Lakeside Park courts chosen as the place.",
+                width: 780,
+                height: 1688,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "Date, length and place on one screen.",
+              },
+              {
+                title: "3 · Who",
+                src: "assets/vrv-social/redesign-create-3.png",
+                alt: "Step 3 of 4, \"Who's it for?\": 4 spots selected, First-timers welcome switched on, 21+ only switched off, and a bring list.",
+                width: 780,
+                height: 1688,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "Spots, and what newcomers should know.",
+              },
+              {
+                title: "4 · Anything else",
+                src: "assets/vrv-social/redesign-create-4.png",
+                alt: "Step 4 of 4, \"Anything else?\": optional fields for how to find us, cost, after plans and a ticket link, then a Check it over summary and a Post meetup button.",
+                width: 780,
+                height: 1688,
+                fit: "top",
+                zoom: true,
+                fullScreen: true,
+                body: "All optional, then a summary to check before posting.",
+              },
+            ],
+            caption: "One step per screen, with a progress bar that always shows how much is left.",
+          },
+          {
+            type: "prose",
+            paragraphs: [
+              "**How it fits together.** Every meetup someone hosts gives the next new member something to join. That loop is my answer to the problem we started with: people had no reason to come back.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "duo",
+        nav: "iPhone Duo",
+        title: "iPhone Duo: two screens side by side, fewer taps",
+        blocks: [
+          {
+            type: "prose",
+            paragraphs: [
+              "**Next, I explored VRV on iPhone Duo, Apple's foldable phone.** It has a small screen on the outside and a large one inside. This is a design study, not something we've launched. I wanted to know what members gain when they open the phone.",
+              "On a normal phone, people keep going back and forth between two screens, such as the list and the map, or the plan and the chat. Open, VRV shows both at once. Closed, it goes back to one.",
+            ],
+          },
+          {
+            type: "fold",
+            background: "#dfe8d8",
+            closedScreen: "assets/vrv-social/duo-fold-closed.jpg",
+            openScreen: "assets/vrv-social/duo-fold-open.jpg",
+            closed: { src: "assets/vrv-social/duo-home-closed.jpg", width: 932, height: 1356 },
+            open: { src: "assets/vrv-social/duo-home-open.jpg", width: 1902, height: 1338 },
+            alt: "Interactive iPhone Duo showing VRV Social Home. As the phone opens, the list slides to the left panel and the map appears on the right, coming from dark and blurred to bright and sharp.",
+            caption: "Try it: flip the switch, or drag the slider slowly. This is a web recreation of Apple's fold effect, not Apple's own code, informed by a frame-by-frame study from",
+            source: { label: "Empirical Health", href: "https://www.empirical.health/blog/why-iphone-duo-fold-animation-works/" },
+          },
+          {
+            type: "prose",
+            paragraphs: [
+              "**Why the motion matters.** If the screen simply switched, people would have to work out where everything went. Instead, the picture blurs softly while the phone moves and turns sharp when it stops. You see the list settle on the left and the map appear on the right. The buttons stay by your right thumb the whole time.",
+            ],
+          },
+          {
+            type: "process",
+            label: "iPhone Duo screens",
+            items: [
+              { id: "duo-home", label: "Home" },
+              { id: "duo-club", label: "Club" },
+              { id: "duo-meetup", label: "Meetup" },
+              { id: "duo-folded", label: "Folded" },
+              { id: "duo-lessons", label: "Lessons" },
+            ],
+          },
+          { type: "step", id: "duo-home", num: "01", title: "Home: see your week and what's nearby together" },
+          {
+            type: "prose",
+            paragraphs: [
+              "**What members gain:** they can look around the map without losing their week. Closed, you see the list or the map. Open, you see both, so there's no need to switch.",
+            ],
+          },
+          {
+            type: "grid",
+            layout: "duo",
+            background: "#dfe8d8",
+            figures: [
+              {
+                title: "Closed",
+                src: "assets/vrv-social/duo-home-closed.jpg",
+                alt: "VRV Social Home on the closed iPhone Duo: the week's next meetup and clubs to join, with the controls in a strip down the right edge.",
+                width: 932,
+                height: 1356,
+                pose: "closed",
+                zoom: true,
+                body: "One view at a time, with a List and Map switch.",
+              },
+              {
+                title: "Open",
+                src: "assets/vrv-social/duo-home-open.jpg",
+                alt: "VRV Social Home on the open iPhone Duo: the next meetup and suggested clubs on the left, a map of nearby meetups on the right with Saturday foursomes selected.",
+                width: 1902,
+                height: 1338,
+                pose: "open",
+                zoom: true,
+                body: "Tap a pin and its card opens on the map. The list stays put.",
+              },
+            ],
+            caption: "The menu and buttons move to one strip on the right edge, as Apple's guidelines ask.",
+          },
+          { type: "step", id: "duo-club", num: "02", title: "Club: catch up without losing your place" },
+          {
+            type: "prose",
+            paragraphs: [
+              "**What members gain:** they can move between clubs, or read the feed while they answer in chat. The screen they came from always stays in view, so there's no going back to find it.",
+            ],
+          },
+          {
+            type: "grid",
+            layout: "duo",
+            background: "#dfe8d8",
+            figures: [
+              {
+                title: "Your clubs + the club",
+                src: "assets/vrv-social/duo-club-open.jpg",
+                alt: "Open iPhone Duo with a list of clubs on the left and the Winter Park Golf Club feed on the right.",
+                width: 1902,
+                height: 1338,
+                pose: "open",
+                zoom: true,
+                body: "Tap another club and only the right side changes.",
+              },
+              {
+                title: "The club + its chat",
+                src: "assets/vrv-social/duo-club-chat.jpg",
+                alt: "Open iPhone Duo with the Winter Park Golf Club feed on the left and the club chat on the right, with a line marking 3 new messages.",
+                width: 1902,
+                height: 1338,
+                pose: "open",
+                zoom: true,
+                body: "Read the post about the open spot while you reply.",
+              },
+            ],
+            caption: "Sample content. The chat opens beside the club instead of covering it.",
+          },
+          { type: "step", id: "duo-meetup", num: "03", title: "Meetup: compare first, then coordinate" },
+          {
+            type: "prose",
+            paragraphs: [
+              "**What members gain:** fewer steps to a decision. On a phone, checking another date takes two taps: back, then the next meetup. Open, it takes one.",
+              "After someone joins, the job changes from choosing to planning, so the layout changes too. The plan moves to the left and the group chat opens on the right.",
+            ],
+          },
+          {
+            type: "grid",
+            layout: "duo",
+            background: "#dfe8d8",
+            figures: [
+              {
+                title: "Before you join",
+                src: "assets/vrv-social/duo-meetup-open.jpg",
+                alt: "Open iPhone Duo with a pickleball club's upcoming meetups on the left and Pickleball open play on the right, with 5 of 6 going and an I'm in button.",
+                width: 1902,
+                height: 1338,
+                pose: "open",
+                zoom: true,
+                body: "Compare dates on the left, decide on the right.",
+              },
+              {
+                title: "After you join",
+                src: "assets/vrv-social/duo-meetup-joined.jpg",
+                alt: "Open iPhone Duo after joining: the meetup plan with court, directions and who's in on the left, the group chat on the right.",
+                width: 1902,
+                height: 1338,
+                pose: "open",
+                zoom: true,
+                body: "Check the court number while you sort out rides.",
+              },
+            ],
+            caption: "Same meetup, two different jobs.",
+          },
+          { type: "step", id: "duo-folded", num: "04", title: "Folded: the same app in every position" },
+          {
+            type: "prose",
+            paragraphs: [
+              "**What members gain:** nothing new to learn. Folded like a book, each half shows its own screen, and no button sits on the fold. Standing on a table, the plan is on top to look at, and the chat and buttons are below, where your hands are.",
+            ],
+          },
+          {
+            type: "grid",
+            layout: "duo",
+            background: "#dfe8d8",
+            figures: [
+              {
+                title: "Folded like a book",
+                src: "assets/vrv-social/duo-fold-book.jpg",
+                alt: "iPhone Duo folded like a book: the club list and the club feed in two equal halves on either side of the fold.",
+                width: 1902,
+                height: 1338,
+                pose: "open",
+                zoom: true,
+                body: "Two equal halves, clear of the fold.",
+              },
+              {
+                title: "Standing on a table",
+                src: "assets/vrv-social/duo-fold-tabletop.jpg",
+                alt: "iPhone Duo standing half folded: the pickleball plan on the top half, the group chat and message field on the bottom half.",
+                width: 1338,
+                height: 1902,
+                pose: "tabletop",
+                zoom: true,
+                body: "Look at the top, touch the bottom.",
+              },
+            ],
+            caption: "The layout adjusts to the fold. The features don't change.",
+          },
+          { type: "step", id: "duo-lessons", num: "05", title: "What designing for a foldable taught me" },
+          {
+            type: "cards",
+            items: [
+              {
+                title: "Look for the screens people switch between",
+                body: "The best use of space wasn't more content. It was pairing two screens people already move between.",
+              },
+              {
+                title: "Every position gets every feature",
+                body: "People open and close the phone in the middle of a task. The layout can change, but nothing they need should disappear.",
+              },
+              {
+                title: "Check AI's draft against the source",
+                body: "The first AI draft was a stretched phone: the wrong shape, with the tab bar in the wrong place. Apple's guidelines gave me the reasons to redo it.",
+              },
+            ],
+          },
+          {
+            type: "prose",
+            paragraphs: [
+              "**How it improves the whole app.** The work also helped people who will never own a foldable. While planning what should open beside a club, I noticed that the chat button in my redesign led nowhere. So I designed the missing club chat screen for iPhone and Android too.",
+              "**What I'd test next.** Can people compare two meetups and join one faster with the phone open? Do they notice they can reply in chat without leaving the plan? If not, the second screen isn't earning its space.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "outcome",
+        nav: "Outcome",
+        title: "Where it ended up, and what I learned",
+        blocks: [
+          {
+            type: "prose",
+            paragraphs: [
+              "**What launched.** VRV Social is on the App Store and Google Play, with 30+ activities, a map and notifications. The iPhone redesign is still in progress.",
+              "**What we don't know yet.** We just launched, so there are no results to share. The question I'll be watching is the one we started with: do people come back? I'll update this page when we have numbers.",
+              "**What AI changed about my job.** AI takes on the repetitive work, so I spend more of my time on what matters most: the user journey and the core features. It also makes it easier to work with the founder and the developer, because we can all look at the same working screens. I now get from a first idea to a finished design much faster than before.",
+              "When everyone on the team can make screens, the designer's job is to decide which ones are right.",
+            ],
+          },
+        ],
+      },
+    ],
+  };
+
   window.PROJECTS = [
     ibm,
     sparklight,
     gamsio,
-    todoProject("project-4", 4),
+    vrv,
     todoProject("project-5", 5),
     todoProject("project-6", 6),
   ];

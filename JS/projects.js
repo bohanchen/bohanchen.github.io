@@ -17,7 +17,9 @@
   const rich = (value) =>
     esc(value)
       .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-      .replace(/`([^`]+)`/g, "<code>$1</code>");
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      // {3}: a numbered badge that points to mark 3 on a nearby screenshot.
+      .replace(/\{(\d{1,2})\}/g, '<span class="pf-markref">$1</span>');
 
   // Asset paths in the data are relative to the site root; `base` is "" on the homepage, "../" in /projects/.
   const asset = (base, src) => (/^(https?:)?\/\//.test(src) ? src : base + src);
@@ -34,11 +36,25 @@
     return `<img src="${esc(asset(base, image.src))}" alt="${esc(image.alt)}"${size}${fit}${loading} decoding="async" />`;
   }
 
+  // Review marks: numbered boxes drawn over a screenshot, keyed to {n} badges
+  // in the text. marks: [{ n, x, y, w, h }] in the image's own pixels (needs
+  // width and height). The layer has the image's aspect ratio and is pinned to
+  // its top, so the boxes stay on target whether the image is shown whole,
+  // top-cropped in a phone, or scrolled. Decorative: the text names each issue.
+  function marks(image) {
+    if (!image.marks || !image.width || !image.height) return "";
+    const W = Number(image.width), H = Number(image.height);
+    const pct = (v) => `${((v * 100)).toFixed(3)}%`;
+    const box = (m) =>
+      `<span class="pf-mark" style="left:${pct(m.x / W)};top:${pct(m.y / H)};width:${pct(m.w / W)};height:${pct(m.h / H)}"><span class="pf-mark__num">${esc(m.n)}</span></span>`;
+    return `<span class="pf-marks" style="aspect-ratio:${W} / ${H}" aria-hidden="true">${image.marks.map(box).join("")}</span>`;
+  }
+
   // Media inside a frame: real image (optionally zoomable) or a TODO placeholder.
   function media(base, image, fallback, opts) {
     if (!image || !image.src) return `<div class="pf-ph">${esc((image && image.placeholder) || fallback)}</div>`;
-    const el = img(base, image, opts);
-    if (!image.zoom) return el;
+    const el = img(base, image, opts) + marks(image);
+    if (!image.zoom) return image.marks ? `<span class="pf-marked">${el}</span>` : el;
     return `<button class="pf-zoom" type="button" data-zoom-src="${esc(asset(base, image.src))}" data-zoom-alt="${esc(image.alt)}" aria-label="Enlarge image: ${esc(image.alt)}">${el}</button>`;
   }
 
@@ -70,13 +86,28 @@
 
   // The standard phone (iPhone 18 Pro front, 390x844 screen). Used by devicePair and by the
   // "phones" grid, so every phone on the site is the same component.
+  // fullScreen: true -> the image is the whole 390x844 screen, status bar
+  // included (a device screenshot or a full-frame export). No status-bar inset
+  // and no scrolling: the whole screen shows, bottom navigation included.
   // statusBar: the strip behind the Dynamic Island. A colour paints it to match
   // the app's top bar; false means the image has its own blank status area.
   function devicePhone(base, image, opts) {
+    if (image && image.fullScreen) {
+      const screen = `<div class="device-still">${media(base, { ...image, fit: "top" }, "[TODO: add screen]")}</div>`;
+      return `<div class="device-phone"><div class="device-phone__body"><div class="device-phone__screen device-phone__screen--full">${screen}</div></div></div>`;
+    }
     const bar = image ? image.statusBar : undefined;
     const cls = bar === false ? " device-phone__screen--flush" : "";
     const style = typeof bar === "string" ? ` style="--statusbar: ${esc(bar)}"` : "";
     return `<div class="device-phone"><div class="device-phone__body"><div class="device-phone__screen${cls}"${style}>${deviceScreen(base, image, opts)}</div></div></div>`;
+  }
+
+  // iPhone Duo frame for the "duo" grid. pose: "open" (default), "closed" or
+  // "tabletop" (open, turned upright). Body width / height from Apple's specs.
+  const DUO_BODY = { open: 164.6 / 117.8, closed: 84.1 / 117.8, tabletop: 117.8 / 164.6 };
+  const duoPose = (f) => (DUO_BODY[f.pose] ? f.pose : "open");
+  function deviceDuo(base, f) {
+    return `<div class="device-duo device-duo--${duoPose(f)}"><div class="device-duo__body"><div class="device-duo__screen">${media(base, f, "[TODO: add screen]")}</div></div></div>`;
   }
 
   function devicePair(base, d, { interactive = false, extraClass = "" } = {}) {
@@ -264,7 +295,7 @@
     },
 
     grid: (b, base) => `
-      <figure class="cs-grid${b.layout ? ` cs-grid--${esc(b.layout)}` : ""}">
+      <figure class="cs-grid${b.layout ? ` cs-grid--${esc(b.layout)}` : ""}"${b.background ? ` style="--grid-bg: ${esc(b.background)}"` : ""}>
         ${b.badge ? `<p class="cs-badge">${esc(b.badge)}</p>` : ""}
         <div class="cs-grid__items">
           ${b.figures
@@ -275,6 +306,8 @@
               const frame =
                 b.layout === "phones"
                   ? devicePhone(base, f, { interactive: true, label: `${f.title || "Mobile"} screen, scrollable` })
+                  : b.layout === "duo"
+                  ? deviceDuo(base, f)
                   : b.layout === "pages"
                   ? `<div class="pf-figure__frame cs-page"><div class="device-scroll" data-scroll-label="${esc(f.title || "Page")}, scrollable">${media(base, { ...f, fit: "top", zoom: true }, "[TODO: add page capture]")}</div></div>`
                   : (() => {
@@ -284,11 +317,31 @@
                     })();
               // Titled tiles (pair, award, phones, screens): title above, optional body below.
               if (!f.title && !f.body) return frame;
-              return `<div class="cs-grid__cell">${f.title ? `<p class="cs-grid__title">${esc(f.title)}</p>` : ""}${frame}${f.body ? `<p class="cs-grid__body">${rich(f.body)}</p>` : ""}</div>`;
+              // "duo": each cell grows by its device's shape, so mixed poses share one height.
+              const cell = b.layout === "duo" ? ` style="--cell: ${DUO_BODY[duoPose(f)].toFixed(4)}"` : "";
+              return `<div class="cs-grid__cell"${cell}>${f.title ? `<p class="cs-grid__title">${esc(f.title)}</p>` : ""}${frame}${f.body ? `<p class="cs-grid__body">${rich(f.body)}</p>` : ""}</div>`;
             })
             .join("")}
         </div>
         ${b.caption ? `<figcaption class="pf-figure__caption">${rich(b.caption)}${b.hint ? ` <span class="device-pair__hint">${esc(b.hint)}</span>` : ""}</figcaption>` : ""}
+      </figure>`,
+
+    // iPhone Duo open/close animation. JS/duo-fold.js draws it on the canvas; the
+    // two framed stills show until it's ready, and stay if WebGL2 is missing.
+    fold: (b, base) => `
+      <figure class="fold" data-closed="${esc(asset(base, b.closedScreen))}" data-open="${esc(asset(base, b.openScreen))}">
+        <div class="fold__panel"${b.background ? ` style="--grid-bg: ${esc(b.background)}"` : ""}>
+          <div class="fold__stage" role="img" aria-label="${esc(b.alt)}">
+            <canvas aria-hidden="true"></canvas>
+            <div class="fold__still fold__still--closed">${deviceDuo(base, { ...b.closed, alt: "", pose: "closed" })}</div>
+            <div class="fold__still fold__still--open">${deviceDuo(base, { ...b.open, alt: "", pose: "open" })}</div>
+          </div>
+          <div class="fold__controls">
+            <label class="sc-switch fold__switch"><input type="checkbox" role="switch" /><span class="sc-switch__track" aria-hidden="true"></span><span class="sc-switch__label">Open iPhone</span></label>
+            <label class="fold__hinge"><span class="sc-switch__label">Hinge</span><input class="fold__range" type="range" min="0" max="180" value="0" /><output class="fold__angle">0°</output></label>
+          </div>
+        </div>
+        ${b.caption ? `<figcaption class="pf-figure__caption">${rich(b.caption)}${b.source ? ` <a class="text-link" href="${esc(b.source.href)}">${esc(b.source.label)}</a>.` : ""}</figcaption>` : ""}
       </figure>`,
 
     // Before/after slider: both full-page captures stacked in one window, the
@@ -822,6 +875,34 @@
 
     note: (b) => `<p class="cs-note">${rich(b.text)}</p>`,
 
+    // Legend for review marks: items [{ n, text }], where n matches a
+    // `marks` box on the screenshots that follow. A real ordered list (value
+    // carries the number for screen readers); the red badge is decorative.
+    marks: (b) => `
+      <ol class="cs-marklist" role="list">
+        ${(b.items || [])
+          .map((i) => `<li value="${Number(i.n)}"><span class="cs-marklist__num" aria-hidden="true"><span class="pf-markref">${esc(i.n)}</span></span><span>${rich(i.text)}</span></li>`)
+          .join("")}
+      </ol>`,
+
+    // User flow: stages in order, each with the screens a person passes through.
+    // Red numbers point to the same numbers in the "marks" lists. Stacked on
+    // phones, one row from 1024px. `loop` closes the flow back to the start.
+    userflow: (b) => `
+      <figure class="uflow">
+        <div class="uflow__panel">
+          <ol class="uflow__stages" role="list">
+            ${b.stages
+              .map((s) => `<li class="uflow__stage"><p class="uflow__title">${esc(s.title)}</p><p class="uflow__goal">${esc(s.goal)}</p><ul class="uflow__nodes" role="list">${s.nodes
+                .map((n) => `<li class="uflow__node"><span>${esc(n.label)}</span>${(n.marks || []).length ? `<span class="uflow__marks"><span class="uflow__sr">${n.marks.length === 1 ? "Problem" : "Problems"} </span>${n.marks.map((m) => `<span class="pf-markref">${esc(m)}</span>`).join(" ")}</span>` : ""}</li>`)
+                .join("")}</ul></li>`)
+              .join("")}
+          </ol>
+          ${b.loop ? `<p class="uflow__loop">${esc(b.loop)}</p>` : ""}
+        </div>
+        ${b.caption ? `<figcaption class="pf-figure__caption">${rich(b.caption)}</figcaption>` : ""}
+      </figure>`,
+
     // Library: the component inventory at a glance.
     //  - A scrolling strip of curated examples (native scroll + snap, the next
     //    slide peeks in; arrow buttons on wider screens, setupLibStrip). No
@@ -1016,6 +1097,7 @@
     setupLightbox(root);
     setupDeviceScroll(root);
     setupPrototypeEmbed(root);
+    if (window.setupDuoFold) window.setupDuoFold(root);
   }
 
   /* ---------- Prototype embed: lazy iframe at 768px+ ---------- */
