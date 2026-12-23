@@ -187,13 +187,13 @@
       caption: "**2026 refresh** of my 2019 proof of concept, rebuilt in Carbon v11. Monitor all AHUs on desktop and mobile.",
       desktop: {
         // Same file as UI design step 1, so the page downloads it once.
-        src: "assets/ibm/flow-1-monitor.png",
+        src: "assets/ibm/flow-1-monitor.webp",
         alt: "Monitor all AHUs on desktop: status tiles (1 failure, 2 warnings), a table of air handling units, an isometric site map with the failing zone in red, and active alerts and work orders.",
         width: 2000,
         height: 2475,
       },
       mobile: {
-        src: "assets/ibm/monitor-mobile.png",
+        src: "assets/ibm/monitor-mobile.webp",
         alt: "Monitor all AHUs on mobile: the same status tiles in a two-by-two grid, then a Needs attention list led by AHU 3668 in failure, the site map and active alerts.",
         width: 780,
         height: 4072,
@@ -250,7 +250,7 @@
             figures: [
               {
                 title: "Where root cause analysis fits in the APM journey",
-                src: "assets/ibm/Research/learning-apm-journey.jpg",
+                src: "assets/ibm/Research/learning-apm-journey.webp",
                 alt: "IBM's asset performance management journey: Connect, Monitor, Predict, Recommend, Optimize. Failures from Monitor and prediction failures from Predict feed cause analysis, which links to recommended actions.",
                 width: 1374,
                 height: 716,
@@ -258,7 +258,7 @@
               },
               {
                 title: "Root cause analysis use cases",
-                src: "assets/ibm/Research/learning-rca-use-cases.jpg",
+                src: "assets/ibm/Research/learning-rca-use-cases.webp",
                 alt: "Three use cases for cause analysis: quality, asset and process diagnosis. Asset diagnosis takes IoT, EAM, MES and SFCS data, alarms and diagnosis templates, and outputs the cause, the affected part and linked actions.",
                 width: 1442,
                 height: 712,
@@ -273,7 +273,7 @@
             figures: [
               {
                 title: "Reference: diagnosis tree view",
-                src: "assets/ibm/Research/learning-diagnosis-tree.jpg",
+                src: "assets/ibm/Research/learning-diagnosis-tree.webp",
                 alt: "Existing IBM Watson Equipment Advisor screens: picking an equipment template, a diagnosis tree of failure modes joined by OR nodes, and a table of maintenance actions.",
                 width: 1290,
                 height: 660,
@@ -281,7 +281,7 @@
               },
               {
                 title: "Reference: fishbone view",
-                src: "assets/ibm/Research/learning-fishbone.jpg",
+                src: "assets/ibm/Research/learning-fishbone.webp",
                 alt: "Existing IBM Maximo Production Optimization screens: a fishbone diagram of causes grouped by manpower, machine, environment, measure and materials, and a table of root causes with probability, symptom and solution.",
                 width: 1400,
                 height: 549,
@@ -298,28 +298,28 @@
             // Order matters: 1 = narrow top-left (people), 2 = wide, 3 = wide, 4 = narrow.
             figures: [
               {
-                src: "assets/ibm/Research/design-workshop-1.jpg",
+                src: "assets/ibm/Research/design-workshop-1.webp",
                 alt: "The workshop group in a meeting room, in front of a screen showing the IBM enterprise design thinking workshop title.",
                 width: 928,
                 height: 696,
                 zoom: true,
               },
               {
-                src: "assets/ibm/Research/design-workshop-2.jpg",
+                src: "assets/ibm/Research/design-workshop-2.webp",
                 alt: "Whiteboard sketch of the user flow: asset groups and KPIs leading to anomaly detection, root cause analysis, checks and work orders, with sticky notes.",
                 width: 1040,
                 height: 696,
                 zoom: true,
               },
               {
-                src: "assets/ibm/Research/design-workshop-3.jpg",
+                src: "assets/ibm/Research/design-workshop-3.webp",
                 alt: "Whiteboard map linking AHU units (grilles, dampers, filters, coils, humidifier, pulley, fan, V-belt) to the sensors that monitor them and to support components, with airflow equations.",
                 width: 1312,
                 height: 722,
                 zoom: true,
               },
               {
-                src: "assets/ibm/Research/design-workshop-4.jpg",
+                src: "assets/ibm/Research/design-workshop-4.webp",
                 alt: "Wide whiteboard with a hand-drawn tree diagram of failure events and their causes, with notes in red.",
                 width: 1040,
                 height: 722,
@@ -333,7 +333,7 @@
             // Full width at its own ratio: the labels are small, so it shouldn't be cropped or squeezed.
             type: "figure",
             ratio: "auto",
-            src: "assets/ibm/Research/ahu-diagram.png",
+            src: "assets/ibm/Research/ahu-diagram.webp",
             alt: "Cutaway diagram of an air handling unit: fresh and return air enter through grilles and dampers, pass a panel filter, bag filter, cooling unit, heating unit and humidifier, and leave as supply air driven by a fan with a pulley and V-belt. Coil supply and return pipes and a power distribution box are labelled.",
             width: 1440,
             height: 782,
@@ -373,7 +373,7 @@
             role: "Reliability Engineer",
             age: "38",
             photo: {
-              src: "assets/ibm/Research/persona.jpg",
+              src: "assets/ibm/Research/persona.webp",
               alt: "Illustrative stock photo for the persona: a smiling factory worker in safety glasses and ear defenders.",
               width: 368,
               height: 278,
@@ -488,14 +488,14 @@
             label: "Monitor all AHUs before and after",
             before: {
               title: "2019 · Carbon v9",
-              src: "assets/ibm/carbon9-home.jpg",
+              src: "assets/ibm/carbon9-home.webp",
               alt: "The 2019 IBM Smart Plant home page in Carbon v9: a photo banner reading Empower your productivity, an equipment panel with failure, warning, inactivated and normal counts beside an isometric site map, and an alerts table with severity, type and status.",
               width: 1440,
               height: 1438,
             },
             after: {
               title: "2026 · Carbon v11",
-              src: "assets/ibm/flow-1-monitor.png",
+              src: "assets/ibm/flow-1-monitor.webp",
               alt: "The 2026 refresh of the same screen in Carbon v11: status tiles (1 failure, 2 warnings), a table of air handling units, an isometric site map with the failing zone in red, and active alerts and work orders.",
               width: 2000,
               height: 2475,
@@ -514,7 +514,7 @@
           {
             type: "figure",
             ratio: "auto",
-            src: "assets/ibm/components-diagnosis.png",
+            src: "assets/ibm/components-diagnosis.webp",
             alt: "Four components built for fault diagnosis: status tiles for failure, warning, normal and total units; a fan vibration chart with the 1.5 mm/s limit and a now marker beside a cause card with checks and recommended actions; fault tree event cards for the critical path, the selected cause, a possible cause and an event off the path; and sensor badges for type, abnormal, normal and offline.",
             width: 2192,
             height: 2314,
@@ -525,7 +525,7 @@
           {
             type: "figure",
             ratio: "auto",
-            src: "assets/ibm/components-mobile.png",
+            src: "assets/ibm/components-mobile.webp",
             alt: "Mobile components: a dark shell header, a sticky action bar with View cause analysis and Assign work order, list rows for AHU 3668 and AHU 3669, and an accordion for the abnormal fan vibration cause with three checks.",
             width: 2192,
             height: 948,
@@ -547,7 +547,7 @@
                 title: "Monitor all AHUs",
                 body: "Start with the whole plant: status totals, every unit sorted by severity, a site map and active alerts. AHU 3668 is the one unit in failure.",
                 next: "Select AHU 3668 in the units table.",
-                src: "assets/ibm/flow-1-monitor.png",
+                src: "assets/ibm/flow-1-monitor.webp",
                 alt: "Monitor all AHUs: status tiles (1 failure, 2 warnings, 32 normal), a units table led by AHU 3668 in failure, an isometric site map with the affected zone highlighted, and a table of active alerts and work orders.",
                 width: 2000,
                 height: 2475,
@@ -557,7 +557,7 @@
                 title: "Single AHU 360 view",
                 body: "One unit at a glance: health, IoT sensors, a 3D model, live readings and the maintenance timeline. Supply wind pressure is 7 PSF against a 15 PSF minimum.",
                 next: "Select Fan unit 1 on the unit model.",
-                src: "assets/ibm/flow-2-ahu.png",
+                src: "assets/ibm/flow-2-ahu.webp",
                 alt: "AHU 3668 overview: an alert banner for inadequate wind pressure, unit health figures, a list of IoT sensors with 4 abnormal, a 3D model of the unit, live readings with wind pressure in red, and a July maintenance timeline.",
                 width: 2000,
                 height: 2118,
@@ -567,7 +567,7 @@
                 title: "Fan unit 1",
                 body: "Zoom into the failing component. 4 of 9 sensors report abnormal readings, placed on a model of the belt drive, next to the alert and work order history.",
                 next: "Select Open alert in the banner.",
-                src: "assets/ibm/flow-3-fan-unit.png",
+                src: "assets/ibm/flow-3-fan-unit.webp",
                 alt: "Fan unit 1 of AHU 3668: a banner saying 4 of 9 sensors are abnormal, unit health, the sensor list, a model of the belt drive with abnormal sensors marked, the unit specification, and a table of alerts and work orders.",
                 width: 2000,
                 height: 2278,
@@ -577,7 +577,7 @@
                 title: "Alert detail",
                 body: "The analysis result: predicted failure date, failure probability, the likely root cause (belt slip), checks and recommended actions, and the sensor readings behind the alert.",
                 next: "Switch to the Fault tree tab.",
-                src: "assets/ibm/flow-4-alert.png",
+                src: "assets/ibm/flow-4-alert.webp",
                 alt: "Alert detail for inadequate wind pressure: predicted failure on 8 Aug 2019, 89% failure probability, belt slip as the likely root cause, two key causes with checks and recommended actions, and fan vibration and fan speed charts crossing their safe ranges.",
                 width: 2000,
                 height: 1889,
@@ -587,7 +587,7 @@
                 title: "Fault tree",
                 body: "Shows the reasoning: the critical path from inadequate wind pressure down to belt slip, with the evidence and work orders behind each event.",
                 next: "After the fix, open the Report tab.",
-                src: "assets/ibm/flow-5-fault-tree.png",
+                src: "assets/ibm/flow-5-fault-tree.webp",
                 alt: "Fault tree analysis: 13 events with the critical path from inadequate wind pressure to belt slip highlighted, and a side panel for the selected event showing severity, work orders, what it leads to and its evidence.",
                 width: 2000,
                 height: 1889,
@@ -596,7 +596,7 @@
                 id: "flow-report",
                 title: "Event report",
                 body: "Once the alert is resolved, the report walks through define, evidence, analysis, solutions, verification and review, ready to share with production and quality managers.",
-                src: "assets/ibm/flow-6-report.png",
+                src: "assets/ibm/flow-6-report.webp",
                 alt: "Event report for the resolved alert: a six-step progress bar, a cause summary, a wind pressure evidence chart, analysis and solutions tables, a verification chart showing pressure back to normal, and a review summary.",
                 width: 2000,
                 height: 2971,
@@ -610,34 +610,34 @@
             figures: [
               {
                 title: "Alert detail",
-                src: "assets/ibm/mobile-alert.png",
+                src: "assets/ibm/mobile-alert.webp",
                 alt: "Alert detail on mobile: inadequate wind pressure on AHU 3668, belt slip as the likely root cause, and a checklist of key causes to check, with an Assign work order button pinned to the bottom.",
                 width: 780,
                 height: 3382,
                 fit: "top",
                 zoom: true,
-                stickyBar: { src: "assets/ibm/mobile-alert-bar.png", width: 780, height: 114 },
+                stickyBar: { src: "assets/ibm/mobile-alert-bar.webp", width: 780, height: 114 },
               },
               {
                 title: "Fault tree",
-                src: "assets/ibm/mobile-fault-tree.png",
+                src: "assets/ibm/mobile-fault-tree.webp",
                 alt: "Fault tree on mobile: from inadequate wind pressure down through abnormal fan speed to belt slip, highlighted as the likely root cause, with an Assign work order button pinned to the bottom.",
                 width: 780,
                 height: 2326,
                 fit: "top",
                 zoom: true,
-                stickyBar: { src: "assets/ibm/mobile-fault-tree-bar.png", width: 780, height: 114 },
+                stickyBar: { src: "assets/ibm/mobile-fault-tree-bar.webp", width: 780, height: 114 },
               },
               {
                 title: "Create work order",
-                src: "assets/ibm/mobile-work-order.png",
+                src: "assets/ibm/mobile-work-order.webp",
                 statusBar: "#fbfbfb",
                 alt: "Create work order on mobile, prefilled from the P1 inadequate wind pressure alert, with priority, a likely cause and recommended tasks to check, with Cancel and Create work order pinned to the bottom.",
                 width: 780,
                 height: 2606,
                 fit: "top",
                 zoom: true,
-                stickyBar: { src: "assets/ibm/mobile-work-order-bar.png", width: 780, height: 114 },
+                stickyBar: { src: "assets/ibm/mobile-work-order-bar.webp", width: 780, height: 114 },
               },
             ],
             caption: "The same flow on a phone: open the alert, check the fault tree, assign the work order. Scroll inside a screen, or open it to see the whole page.",
@@ -650,7 +650,7 @@
               {
                 title: "Sensor offline",
                 body: "A camera has been offline for 3 hours. The screen says what isn't being measured, marks diagnosis confidence as Reduced, and offers a way to check the connection.",
-                src: "assets/ibm/edge-sensor-offline.png",
+                src: "assets/ibm/edge-sensor-offline.webp",
                 alt: "Fan unit 1 of AHU 3668 with a warning that high-speed camera 1 has been offline for 3 hours, so the belt-slip diagnosis rests on 3 sensors instead of 4. Diagnosis confidence shows Reduced.",
                 width: 2000,
                 height: 2500,
@@ -660,7 +660,7 @@
               {
                 title: "Root cause unclear",
                 body: "Belt slip and low motor speed both explain the readings. The fault tree shows both possible causes and suggests one check for each before a fix is assigned.",
-                src: "assets/ibm/edge-root-cause-unclear.png",
+                src: "assets/ibm/edge-root-cause-unclear.webp",
                 alt: "Fault tree for inadequate wind pressure with a warning that the root cause is unclear. Two possible causes, belt slip and low motor speed, each list one check to run.",
                 width: 2000,
                 height: 1961,
@@ -689,7 +689,7 @@
             figures: [
               {
                 title: "Spark Design Awards 2021 certificate",
-                src: "assets/ibm/Impact/spark-gold-2021-certificate.jpg",
+                src: "assets/ibm/Impact/spark-gold-2021-certificate.webp",
                 alt: "Spark Design Awards 2021 official certificate: Gold, IBM Maximo Mobile, Digital Design, naming the IBM team including Venus Chai.",
                 width: 1000,
                 height: 1296,
@@ -697,7 +697,7 @@
               },
               {
                 title: "IBM Maximo Mobile, the Gold winner",
-                src: "assets/ibm/Impact/maximo-mobile.jpg",
+                src: "assets/ibm/Impact/maximo-mobile.webp",
                 alt: "IBM Maximo Mobile on tablets and a phone: a list of assigned work orders, and a remote-assist view with step-by-step repair callouts and Watson insights.",
                 width: 1402,
                 height: 702,
@@ -705,7 +705,7 @@
               },
               {
                 title: "IBM Maximo Application Suite",
-                src: "assets/ibm/Impact/maximo-application-suite.jpg",
+                src: "assets/ibm/Impact/maximo-application-suite.webp",
                 alt: "IBM Maximo Application Suite product page: intelligent asset management, monitoring, predictive maintenance and reliability in a single platform.",
                 width: 1344,
                 height: 612,
@@ -1937,7 +1937,7 @@
     // iPhone Duo (design study, Home) and iPhone (launched app, People) in the site's CSS device
     // frames at true relative size, exported as one 16:10 image on VRV's dark green.
     heroImage: {
-      src: "assets/vrv-social/cover.jpg",
+      src: "assets/vrv-social/cover.webp",
       alt: "VRV Social on two devices: an open iPhone Duo showing the week ahead beside a map of nearby meetups, and an iPhone showing a profile of someone who also likes kickball and pickleball.",
       width: 2000,
       height: 1250,
@@ -1971,7 +1971,7 @@
             figures: [
               {
                 title: "VRV Athletics · Explore",
-                src: "assets/vrv-social/athletics-explore.jpg",
+                src: "assets/vrv-social/athletics-explore.webp",
                 alt: "VRV Athletics Explore tab: a feed of club posts. The top post is a flag football open play announcement, with the club name, photo, venue and event link blurred for privacy. Tab bar: Explore, Squad, Clubs, Message, Profile.",
                 width: 1284,
                 height: 2778,
@@ -1982,7 +1982,7 @@
               },
               {
                 title: "VRV Social · Home",
-                src: "assets/vrv-social/live-home.jpg",
+                src: "assets/vrv-social/live-home.webp",
                 alt: "Live VRV Social Home: \"Hey Maya — here's your week.\", a List and Map switch, three clubs to join, and a card inviting you to host the first meetup this week.",
                 width: 924,
                 height: 2000,
@@ -2000,7 +2000,7 @@
             figures: [
               {
                 title: "VRV Athletics · Club",
-                src: "assets/vrv-social/athletics-club.jpg",
+                src: "assets/vrv-social/athletics-club.webp",
                 alt: "VRV Athletics Club Info for a pickleball club: a blurred club banner, tabs for Feed, Events, Members and About, and three topic cards (General, Need a player, Need a squad) with post counts.",
                 width: 1284,
                 height: 2778,
@@ -2011,7 +2011,7 @@
               },
               {
                 title: "VRV Social · Club",
-                src: "assets/vrv-social/live-club.jpg",
+                src: "assets/vrv-social/live-club.webp",
                 alt: "Live VRV Social club page for Winter Park Golf Club: 8 of 10 founding members, a Host a meetup card, and a pinned post from Dana about Saturday tee times.",
                 width: 924,
                 height: 2000,
@@ -2091,7 +2091,7 @@
             figures: [
               {
                 title: "Need 1 more",
-                src: "assets/vrv-social/first-need-one-more.png",
+                src: "assets/vrv-social/first-need-one-more.webp",
                 alt: "First AI version: 'Need 1 more?' form: activity chips, when, level, where, an open-spots stepper, an optional note, a 'Who gets pinged' panel, and a periwinkle 'Fill my 2 spots' button.",
                 width: 780,
                 height: 1688,
@@ -2102,7 +2102,7 @@
               },
               {
                 title: "Alert",
-                src: "assets/vrv-social/first-alert.png",
+                src: "assets/vrv-social/first-alert.webp",
                 alt: "First AI version: lock-screen alert for a golf meetup, and the sheet it opens: tee time, who's going, the host's note, a neon green I'm in button, and Not this time and Fewer golf alerts links.",
                 width: 780,
                 height: 1688,
@@ -2113,7 +2113,7 @@
               },
               {
                 title: "Sign-up",
-                src: "assets/vrv-social/first-onboarding-interests.png",
+                src: "assets/vrv-social/first-onboarding-interests.webp",
                 alt: "First AI version: onboarding step, 'What are you into — or want to try?', with interest chips and a dark green Next button.",
                 width: 780,
                 height: 1688,
@@ -2131,7 +2131,7 @@
             figures: [
               {
                 title: "Mahjong club",
-                src: "assets/vrv-social/first-club.png",
+                src: "assets/vrv-social/first-club.webp",
                 statusBar: false,
                 alt: "First AI version: club page for a mahjong club: a dark green header with an outlined 'Joined ✓' button next to a filled Club chat button, then a welcome card, a pinned meetup, new members, and discussions with a poll and replies.",
                 width: 390,
@@ -2186,7 +2186,7 @@
             figures: [
               {
                 title: "Home",
-                src: "assets/vrv-social/first-home.png",
+                src: "assets/vrv-social/first-home.webp",
                 alt: "First AI version: VRV Social Home: a dark green header greeting the user with a 'Pickleball needs 1 more' banner, event cards for game night, book club and kickball with mixed badges and an outline I'm in button, and a bottom navigation with no active-tab indicator.",
                 width: 390,
                 height: 844,
@@ -2197,7 +2197,7 @@
               },
               {
                 title: "Meet",
-                src: "assets/vrv-social/first-meet.png",
+                src: "assets/vrv-social/first-meet.webp",
                 alt: "First AI version: Meet screen: a profile card with a photo, name, show-up record, reason for joining and shared interests, and below it three buttons: Pass, a refresh icon, and Let's hang.",
                 width: 390,
                 height: 844,
@@ -2227,7 +2227,7 @@
             figures: [
               {
                 title: "Meetup",
-                src: "assets/vrv-social/first-meetup.png",
+                src: "assets/vrv-social/first-meetup.webp",
                 alt: "First AI version: meetup page for a pickleball doubles game tonight at 6:30: who's in (3 of 4), a note from the host, level, cost and after-plans, and an 'I'm in — take the spot' button. No attendance rules are shown.",
                 width: 390,
                 height: 844,
@@ -2238,7 +2238,7 @@
               },
               {
                 title: "Confirmed",
-                src: "assets/vrv-social/first-confirmed.png",
+                src: "assets/vrv-social/first-confirmed.webp",
                 alt: "First AI version: confirmation screen, 'You're in.', with calendar and directions buttons, a message box to the group, and at the bottom a note: reminder at 5:30, release your spot by 4:30.",
                 width: 390,
                 height: 844,
@@ -2270,7 +2270,7 @@
             figures: [
               {
                 title: "Sign-up · Interests",
-                src: "assets/vrv-social/first-onboarding-interests.png",
+                src: "assets/vrv-social/first-onboarding-interests.webp",
                 alt: "First AI version: onboarding step, 'What are you into — or want to try?': a search field and interest chips grouped as sports and fitness, games, food and drink, and books and making. The progress bar shows the first of four segments filled.",
                 width: 780,
                 height: 1688,
@@ -2281,7 +2281,7 @@
               },
               {
                 title: "Sign-up · Level",
-                src: "assets/vrv-social/first-onboarding-level.png",
+                src: "assets/vrv-social/first-onboarding-level.webp",
                 alt: "First AI version: onboarding step, 'How into it are you?': skill levels for pickleball and golf, an Also into field, home city and a distance picker. The progress bar at the top shows segments one and three filled and segment two empty.",
                 width: 390,
                 height: 844,
@@ -2292,7 +2292,7 @@
               },
               {
                 title: "Sign-up · Card",
-                src: "assets/vrv-social/first-onboarding-card.png",
+                src: "assets/vrv-social/first-onboarding-card.webp",
                 alt: "First AI version: 'Make your card' step: profile photos, reasons for joining as chips, and an 'In your words' field whose sentence is cut off at the right edge.",
                 width: 390,
                 height: 844,
@@ -2360,7 +2360,7 @@
             figures: [
               {
                 title: "Home",
-                src: "assets/vrv-social/live-home.jpg",
+                src: "assets/vrv-social/live-home.webp",
                 alt: "Live VRV Social Home: \"Hey Maya — here's your week.\", a List and Map switch, three clubs to join (pickleball, mahjong, kickball), and a card inviting you to host the first meetup this week.",
                 width: 924,
                 height: 2000,
@@ -2371,7 +2371,7 @@
               },
               {
                 title: "People",
-                src: "assets/vrv-social/live-people.jpg",
+                src: "assets/vrv-social/live-people.webp",
                 alt: "Live VRV Social People page: a profile card for Marcus, 31, here to make new friends, with shared interests kickball and pickleball, a Tap for full profile link, and Pass and Let's hang buttons.",
                 width: 924,
                 height: 2000,
@@ -2382,7 +2382,7 @@
               },
               {
                 title: "Clubs · new member",
-                src: "assets/vrv-social/live-discover.jpg",
+                src: "assets/vrv-social/live-discover.webp",
                 alt: "Live VRV Social Clubs page for a new member: filters, four nearby clubs with Join buttons, and a Start a club card.",
                 width: 924,
                 height: 2000,
@@ -2393,7 +2393,7 @@
               },
               {
                 title: "Clubs · after joining",
-                src: "assets/vrv-social/live-clubs.jpg",
+                src: "assets/vrv-social/live-clubs.webp",
                 alt: "Live VRV Social Clubs page after joining three clubs: Your clubs in a row at the top, then more clubs nearby to join or request.",
                 width: 924,
                 height: 2000,
@@ -2404,7 +2404,7 @@
               },
               {
                 title: "Club page",
-                src: "assets/vrv-social/live-club.jpg",
+                src: "assets/vrv-social/live-club.webp",
                 alt: "Live VRV Social club page for Winter Park Golf Club: 8 of 10 founding members, a Host a meetup card, and a pinned post from Dana about Saturday tee times.",
                 width: 924,
                 height: 2000,
@@ -2415,7 +2415,7 @@
               },
               {
                 title: "Club chat",
-                src: "assets/vrv-social/live-chat.jpg",
+                src: "assets/vrv-social/live-chat.webp",
                 alt: "Live VRV Social club chat for a mahjong club: members confirm the time, offer to bring tiles and ask to bring a friend.",
                 width: 924,
                 height: 2000,
@@ -2467,7 +2467,7 @@
             figures: [
               {
                 title: "Tab bar",
-                src: "assets/vrv-social/kit-tab-bar.png",
+                src: "assets/vrv-social/kit-tab-bar.webp",
                 alt: "Floating glass tab bar over the map: Home, People, a dark green plus button, Clubs and You, with Home highlighted.",
                 width: 780,
                 height: 390,
@@ -2475,7 +2475,7 @@
               },
               {
                 title: "Bar buttons",
-                src: "assets/vrv-social/kit-bar-buttons.jpg",
+                src: "assets/vrv-social/kit-bar-buttons.webp",
                 alt: "Round glass back button and a capsule holding share and more, over a pickleball photo.",
                 width: 780,
                 height: 390,
@@ -2483,7 +2483,7 @@
               },
               {
                 title: "Map controls",
-                src: "assets/vrv-social/kit-map-controls.png",
+                src: "assets/vrv-social/kit-map-controls.webp",
                 alt: "A List and Map switch, a round filter button and a glass Search this area pill above map pins.",
                 width: 780,
                 height: 390,
@@ -2491,7 +2491,7 @@
               },
               {
                 title: "Pop-up panel",
-                src: "assets/vrv-social/kit-sheet.jpg",
+                src: "assets/vrv-social/kit-sheet.webp",
                 alt: "Top of the create sheet, inset from the screen edges with large rounded corners, over a dimmed profile photo.",
                 width: 780,
                 height: 390,
@@ -2499,7 +2499,7 @@
               },
               {
                 title: "Scrolled header",
-                src: "assets/vrv-social/kit-scrolled-header.png",
+                src: "assets/vrv-social/kit-scrolled-header.webp",
                 alt: "A club header after scrolling: back, the club name, chat, and share and more, with tabs pinned underneath.",
                 width: 780,
                 height: 390,
@@ -2507,7 +2507,7 @@
               },
               {
                 title: "Action bar",
-                src: "assets/vrv-social/kit-action-bar.png",
+                src: "assets/vrv-social/kit-action-bar.webp",
                 alt: "A solid bar pinned to the bottom of a meetup: 1 spot left, Free, Thu 7:00 PM and a neon I'm in button.",
                 width: 780,
                 height: 390,
@@ -2531,7 +2531,7 @@
             figures: [
               {
                 title: "Sign in",
-                src: "assets/vrv-social/redesign-signin.jpg",
+                src: "assets/vrv-social/redesign-signin.webp",
                 alt: "VRV Social welcome screen on dark green with four activity photos, the line \"Find your people. Then actually show up.\", and buttons to continue with Apple, Google or email.",
                 width: 780,
                 height: 1688,
@@ -2542,7 +2542,7 @@
               },
               {
                 title: "1 · Why you're here",
-                src: "assets/vrv-social/redesign-onboarding-1.png",
+                src: "assets/vrv-social/redesign-onboarding-1.webp",
                 alt: "\"What are you here for?\" with Make new friends and Find people to play with selected, and Join clubs and Start my own thing below.",
                 width: 780,
                 height: 1688,
@@ -2553,7 +2553,7 @@
               },
               {
                 title: "2 · Interests",
-                src: "assets/vrv-social/redesign-onboarding-2.png",
+                src: "assets/vrv-social/redesign-onboarding-2.webp",
                 alt: "\"What are you into?\" with Pickleball and Mahjong selected, a pickleball level control set to 3.5, and a Continue, 2 picked button.",
                 width: 780,
                 height: 1688,
@@ -2564,7 +2564,7 @@
               },
               {
                 title: "3 · Area",
-                src: "assets/vrv-social/redesign-onboarding-3.png",
+                src: "assets/vrv-social/redesign-onboarding-3.webp",
                 alt: "\"Where do you hang out?\" with Winter Park, FL, a map with a circle around the area, and a distance slider at 25 miles.",
                 width: 780,
                 height: 1688,
@@ -2575,7 +2575,7 @@
               },
               {
                 title: "4 · You",
-                src: "assets/vrv-social/redesign-onboarding-4.jpg",
+                src: "assets/vrv-social/redesign-onboarding-4.webp",
                 alt: "\"Put a face to the name.\" with a profile photo, first name and birthday, and a note that the profile shows age, not birthday.",
                 width: 780,
                 height: 1688,
@@ -2586,7 +2586,7 @@
               },
               {
                 title: "Ready",
-                src: "assets/vrv-social/redesign-onboarding-ready.jpg",
+                src: "assets/vrv-social/redesign-onboarding-ready.webp",
                 alt: "\"You're in, Maya\" with a pickleball meetup this Thursday and two clubs that match.",
                 width: 780,
                 height: 1688,
@@ -2613,7 +2613,7 @@
             figures: [
               {
                 title: "List",
-                src: "assets/vrv-social/redesign-explore-list.png",
+                src: "assets/vrv-social/redesign-explore-list.webp",
                 alt: "Home in list view: \"Hey Maya, here's your week.\", a Next up card for pickleball open play with 1 spot left and an I'm in button, then clubs to join or request.",
                 width: 780,
                 height: 1688,
@@ -2624,7 +2624,7 @@
               },
               {
                 title: "Map",
-                src: "assets/vrv-social/redesign-explore-map.png",
+                src: "assets/vrv-social/redesign-explore-map.webp",
                 alt: "Home in map view: pins for golf, kickball, pickleball and mahjong with their days, and a card for the selected pickleball meetup.",
                 width: 780,
                 height: 1688,
@@ -2635,7 +2635,7 @@
               },
               {
                 title: "Search",
-                src: "assets/vrv-social/redesign-explore-search.png",
+                src: "assets/vrv-social/redesign-explore-search.webp",
                 alt: "Search results for \"pickle\": two meetups, one club and one person, with filters for All, Meetups, Clubs and People.",
                 width: 780,
                 height: 1688,
@@ -2662,7 +2662,7 @@
             figures: [
               {
                 title: "Guest",
-                src: "assets/vrv-social/redesign-meetup-guest.jpg",
+                src: "assets/vrv-social/redesign-meetup-guest.webp",
                 alt: "Pickleball open play as a guest: date, level and cost, Who's in 5 of 6 with a Need 1 badge, and a bottom bar with 1 spot left and a neon I'm in button.",
                 width: 780,
                 height: 1688,
@@ -2673,7 +2673,7 @@
               },
               {
                 title: "Joined",
-                src: "assets/vrv-social/redesign-meetup-joined.jpg",
+                src: "assets/vrv-social/redesign-meetup-joined.webp",
                 alt: "The same meetup after joining: a You're in tag, Who's in 6 of 6 and Full, and a bottom bar with Add to calendar.",
                 width: 780,
                 height: 1688,
@@ -2684,7 +2684,7 @@
               },
               {
                 title: "Host",
-                src: "assets/vrv-social/redesign-meetup-host.jpg",
+                src: "assets/vrv-social/redesign-meetup-host.webp",
                 alt: "A pickleball meetup as its host: a You're hosting tag, Who's in 1 of 4 with 3 open, and a bottom bar with a dark green Find 1 more button.",
                 width: 780,
                 height: 1688,
@@ -2711,7 +2711,7 @@
             figures: [
               {
                 title: "Find a club",
-                src: "assets/vrv-social/redesign-clubs.jpg",
+                src: "assets/vrv-social/redesign-clubs.webp",
                 alt: "Clubs tab: your clubs at the top, then clubs near you with a neon Join button for an open club and an outlined Request button for one that needs approval.",
                 width: 780,
                 height: 1688,
@@ -2722,7 +2722,7 @@
               },
               {
                 title: "Ask to join",
-                src: "assets/vrv-social/redesign-club-request.png",
+                src: "assets/vrv-social/redesign-club-request.webp",
                 alt: "Thursday Mahjong before joining: a description, a note that posts and meetups are for members, the organizer's question, and a Request to join button.",
                 width: 780,
                 height: 1688,
@@ -2733,7 +2733,7 @@
               },
               {
                 title: "Feed",
-                src: "assets/vrv-social/redesign-club-feed.png",
+                src: "assets/vrv-social/redesign-club-feed.webp",
                 alt: "Winter Park Golf Club feed: Partner and Joined tags, a Host a meetup card, then discussions: a pinned post from Dana and Sam looking for one more for Saturday foursomes.",
                 width: 780,
                 height: 1688,
@@ -2744,7 +2744,7 @@
               },
               {
                 title: "Meetups",
-                src: "assets/vrv-social/redesign-club-meetups.png",
+                src: "assets/vrv-social/redesign-club-meetups.webp",
                 alt: "Club Meetups tab: Host a meetup, filters for Upcoming, Weekly and Past, and dated meetups with Need 1 and Going labels.",
                 width: 780,
                 height: 1688,
@@ -2755,7 +2755,7 @@
               },
               {
                 title: "Members",
-                src: "assets/vrv-social/redesign-club-members.png",
+                src: "assets/vrv-social/redesign-club-members.webp",
                 alt: "Club Members tab: a search field, two organizers with what they run, then members with when they joined.",
                 width: 780,
                 height: 1688,
@@ -2766,7 +2766,7 @@
               },
               {
                 title: "About",
-                src: "assets/vrv-social/redesign-club-about.png",
+                src: "assets/vrv-social/redesign-club-about.webp",
                 alt: "Club About tab: a short description, Open club and Partner club explained, and three club rules.",
                 width: 780,
                 height: 1688,
@@ -2793,7 +2793,7 @@
             figures: [
               {
                 title: "1 · What",
-                src: "assets/vrv-social/redesign-create-1.png",
+                src: "assets/vrv-social/redesign-create-1.webp",
                 alt: "Step 1 of 4, \"What are you hosting?\": activity chips with Pickleball selected and a More chip, pickleball levels 3.0 to 4.0 selected, and an optional title.",
                 width: 780,
                 height: 1688,
@@ -2804,7 +2804,7 @@
               },
               {
                 title: "2 · When and where",
-                src: "assets/vrv-social/redesign-create-2.png",
+                src: "assets/vrv-social/redesign-create-2.webp",
                 alt: "Step 2 of 4, \"When and where?\": date, time, a 2-hour length, and Lakeside Park courts chosen as the place.",
                 width: 780,
                 height: 1688,
@@ -2815,7 +2815,7 @@
               },
               {
                 title: "3 · Who",
-                src: "assets/vrv-social/redesign-create-3.png",
+                src: "assets/vrv-social/redesign-create-3.webp",
                 alt: "Step 3 of 4, \"Who's it for?\": 4 spots selected, First-timers welcome switched on, 21+ only switched off, and a bring list.",
                 width: 780,
                 height: 1688,
@@ -2826,7 +2826,7 @@
               },
               {
                 title: "4 · Anything else",
-                src: "assets/vrv-social/redesign-create-4.png",
+                src: "assets/vrv-social/redesign-create-4.webp",
                 alt: "Step 4 of 4, \"Anything else?\": optional fields for how to find us, cost, after plans and a ticket link, then a Check it over summary and a Post meetup button.",
                 width: 780,
                 height: 1688,
@@ -2861,10 +2861,10 @@
           {
             type: "fold",
             background: "#dfe8d8",
-            closedScreen: "assets/vrv-social/duo-fold-closed.jpg",
-            openScreen: "assets/vrv-social/duo-fold-open.jpg",
-            closed: { src: "assets/vrv-social/duo-home-closed.jpg", width: 932, height: 1356 },
-            open: { src: "assets/vrv-social/duo-home-open.jpg", width: 1902, height: 1338 },
+            closedScreen: "assets/vrv-social/duo-fold-closed.webp",
+            openScreen: "assets/vrv-social/duo-fold-open.webp",
+            closed: { src: "assets/vrv-social/duo-home-closed.webp", width: 932, height: 1356 },
+            open: { src: "assets/vrv-social/duo-home-open.webp", width: 1902, height: 1338 },
             alt: "Interactive iPhone Duo showing VRV Social Home. As the phone opens, the list slides to the left panel and the map appears on the right, coming from dark and blurred to bright and sharp.",
             caption: "Try it: flip the switch, or drag the slider slowly. This is a web recreation of Apple's fold effect, not Apple's own code, informed by a frame-by-frame study from",
             source: { label: "Empirical Health", href: "https://www.empirical.health/blog/why-iphone-duo-fold-animation-works/" },
@@ -2900,7 +2900,7 @@
             figures: [
               {
                 title: "Closed",
-                src: "assets/vrv-social/duo-home-closed.jpg",
+                src: "assets/vrv-social/duo-home-closed.webp",
                 alt: "VRV Social Home on the closed iPhone Duo: the week's next meetup and clubs to join, with the controls in a strip down the right edge.",
                 width: 932,
                 height: 1356,
@@ -2910,7 +2910,7 @@
               },
               {
                 title: "Open",
-                src: "assets/vrv-social/duo-home-open.jpg",
+                src: "assets/vrv-social/duo-home-open.webp",
                 alt: "VRV Social Home on the open iPhone Duo: the next meetup and suggested clubs on the left, a map of nearby meetups on the right with Saturday foursomes selected.",
                 width: 1902,
                 height: 1338,
@@ -2935,7 +2935,7 @@
             figures: [
               {
                 title: "Your clubs + the club",
-                src: "assets/vrv-social/duo-club-open.jpg",
+                src: "assets/vrv-social/duo-club-open.webp",
                 alt: "Open iPhone Duo with a list of clubs on the left and the Winter Park Golf Club feed on the right.",
                 width: 1902,
                 height: 1338,
@@ -2945,7 +2945,7 @@
               },
               {
                 title: "The club + its chat",
-                src: "assets/vrv-social/duo-club-chat.jpg",
+                src: "assets/vrv-social/duo-club-chat.webp",
                 alt: "Open iPhone Duo with the Winter Park Golf Club feed on the left and the club chat on the right, with a line marking 3 new messages.",
                 width: 1902,
                 height: 1338,
@@ -2971,7 +2971,7 @@
             figures: [
               {
                 title: "Before you join",
-                src: "assets/vrv-social/duo-meetup-open.jpg",
+                src: "assets/vrv-social/duo-meetup-open.webp",
                 alt: "Open iPhone Duo with a pickleball club's upcoming meetups on the left and Pickleball open play on the right, with 5 of 6 going and an I'm in button.",
                 width: 1902,
                 height: 1338,
@@ -2981,7 +2981,7 @@
               },
               {
                 title: "After you join",
-                src: "assets/vrv-social/duo-meetup-joined.jpg",
+                src: "assets/vrv-social/duo-meetup-joined.webp",
                 alt: "Open iPhone Duo after joining: the meetup plan with court, directions and who's in on the left, the group chat on the right.",
                 width: 1902,
                 height: 1338,
@@ -3006,7 +3006,7 @@
             figures: [
               {
                 title: "Folded like a book",
-                src: "assets/vrv-social/duo-fold-book.jpg",
+                src: "assets/vrv-social/duo-fold-book.webp",
                 alt: "iPhone Duo folded like a book: the club list and the club feed in two equal halves on either side of the fold.",
                 width: 1902,
                 height: 1338,
@@ -3016,7 +3016,7 @@
               },
               {
                 title: "Standing on a table",
-                src: "assets/vrv-social/duo-fold-tabletop.jpg",
+                src: "assets/vrv-social/duo-fold-tabletop.webp",
                 alt: "iPhone Duo standing half folded: the pickleball plan on the top half, the group chat and message field on the bottom half.",
                 width: 1338,
                 height: 1902,
