@@ -811,12 +811,13 @@
         title: "What's in the library",
         blocks: [
           {
-            // Loop cut by Bohan (2026-12-07), 0:45, 3.8 MB. Poster = frame at
+            // Loop cut by Bohan (2026-12-07), 0:45; compressed to 2 MB (30 fps, no
+            // audio; 60 fps original in git as _v2). Poster = frame at
             // 0:30 (desktop + mobile, Breakpoint menu open), also the still for
             // reduced motion. Placed first: shows how the Figma library is set up.
             type: "video",
             loop: true,
-            src: "assets/sparklight/drag-and-drop-demo_v2.mp4",
+            src: "assets/sparklight/drag-and-drop-demo_v3.mp4",
             poster: "assets/sparklight/drag-and-drop-loop-poster.jpg",
             width: 1910,
             height: 1000,
