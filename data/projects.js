@@ -1908,10 +1908,9 @@
   };
 
   /* ── VRV Social ─────────────────────────────────────────────────────── */
-  // NARRATIVE OUTLINE, hidden (draft: true) until it's ready to publish.
-  //   Preview: projects/case-study.html?p=vrv-social
+  //   projects/case-study.html?p=vrv-social
   // Story: VRV Athletics (sports matching) → VRV Social (friends + communities),
-  // designed with AI. Every [TODO] needs your facts; nothing here is invented.
+  // designed with AI.
   // Screens come from the "VRV Social — App Design" canvas (iOS · Liquid Glass page).
   const vrv = {
     slug: "vrv-social",
@@ -3075,10 +3074,10 @@
   };
 
   window.PROJECTS = [
-    ibm,
-    sparklight,
-    gamsio,
     vrv,
+    sparklight,
+    ibm,
+    gamsio,
     todoProject("project-5", 5),
     todoProject("project-6", 6),
   ];
