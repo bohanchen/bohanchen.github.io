@@ -26,19 +26,8 @@
     </header>
 
     <main id="main">
-      <!-- About hero: photo left, bio right (bottom-aligned) on desktop; stacked on phones -->
+      <!-- About hero: bio only for now. Add a figure.about-hero__photo first in the section to bring back the photo layout -->
       <section class="about-hero container" aria-labelledby="about-title">
-        <figure class="about-hero__photo">
-          <!-- 3:4 crops of assets/profile/bio.webp; the frame is 240px wide on phones, 360px on desktop -->
-          <img
-            src="assets/profile/bohan-720.webp"
-            srcset="assets/profile/bohan-480.webp 480w, assets/profile/bohan-720.webp 720w"
-            sizes="(min-width: 1024px) 360px, 240px"
-            width="720" height="960"
-            alt="Portrait of Bohan Chen in a navy suit, against a grey studio backdrop"
-            fetchpriority="high"
-          />
-        </figure>
         <div class="about-hero__bio">
           <h1 class="about-hero__intro" id="about-title">
             Hi, I’m Bohan Chen, a senior UX/UI and product designer with a background in human-computer interaction

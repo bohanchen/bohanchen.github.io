@@ -484,7 +484,8 @@ button.text-link { padding: 0; border: 0; background: none; font-family: inherit
 }
 
 /* ---------- 7b. About page ---------- */
-/* Hero: 3:4 photo left, bio right and bottom-aligned on desktop; stacked on phones */
+/* Hero: bio, full width. With an optional 3:4 .about-hero__photo: photo left, bio right
+   and bottom-aligned on desktop; stacked on phones */
 .about-hero { display: grid; gap: var(--space-6); padding-block: var(--space-7) 0; }
 .about-hero__photo { margin: 0; width: 100%; max-width: var(--about-photo-max-sm); }
 .about-hero__photo > img, .about-hero__photo > .pf-ph {
@@ -519,7 +520,7 @@ button.text-link { padding: 0; border: 0; background: none; font-family: inherit
   .about-hero { padding-block-start: var(--space-10); }
 }
 @media (min-width: 1024px) {
-  .about-hero { grid-template-columns: 5fr 7fr; column-gap: var(--space-9); align-items: end; }
+  .about-hero:has(.about-hero__photo) { grid-template-columns: 5fr 7fr; column-gap: var(--space-9); align-items: end; }
   .about-hero__photo { max-width: var(--about-photo-max); }
   .about-history { grid-template-columns: 7fr 5fr; gap: var(--space-9); align-items: start; }
 }
