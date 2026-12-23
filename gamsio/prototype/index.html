@@ -45,7 +45,11 @@
         --top: 12px;
         /* Phone frame: the site's standard .device-phone (CSS/styles.css),
            at a fixed 424px so the screen is exactly 390 x 844. */
-        --bezel: #161616;
+        --glass: #000000;
+        --rim: #b4b4b8;
+        --rim-edge: #96969b;
+        --island-edge: #2c2c2e;
+        --lens: #26304a;
         --scale: 1;
       }
       html.framed { --top: 54px; }
@@ -96,27 +100,43 @@
         flex: none;
         transform: scale(var(--scale));
         transform-origin: top center;
+        isolation: isolate;
         margin-bottom: calc(878px * (var(--scale) - 1));
       }
       html.framed .device__body {
         display: block;
         position: relative;
         height: 100%;
-        padding: 17px;
-        border-radius: 68px;
-        background: var(--bezel);
+        border: 5px solid var(--rim);
+        padding: 12px;
+        border-radius: 76px;
+        background: var(--glass);
       }
-      html.framed .device__body::before { /* camera pill */
+      html.framed .device__body::before { /* Dynamic Island, with the camera lens at its right end */
         content: "";
         position: absolute;
         z-index: 20;
-        top: 30px;
+        top: 24px;
         left: 50%;
-        width: 127px;
-        height: 34px;
-        border-radius: 17px;
+        width: 96px;
+        height: 36px;
+        border-radius: 18px;
         transform: translateX(-50%);
-        background: var(--bezel);
+        border: 1.5px solid var(--island-edge);
+        background: radial-gradient(circle at calc(100% - 16px) 50%, var(--lens) 5.5px, transparent 6px) var(--glass);
+        pointer-events: none;
+      }
+      html.framed .device__body::after { /* side buttons: Action, volume up, volume down | side button */
+        --btn: linear-gradient(var(--rim-edge), var(--rim-edge)) no-repeat;
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0 -8px;
+        background:
+          var(--btn) 0 136px / 6px 34px,
+          var(--btn) 0 199px / 6px 59px,
+          var(--btn) 0 276px / 6px 59px,
+          var(--btn) 100% 225px / 6px 93px;
         pointer-events: none;
       }
       html.framed .device__screen {
@@ -124,7 +144,7 @@
         position: relative;
         width: 390px;
         height: 844px;
-        border-radius: 51px;
+        border-radius: 60px;
         overflow: hidden;
         isolation: isolate;
       }

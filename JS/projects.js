@@ -68,10 +68,15 @@
     return `<div class="device-still">${media(base, { ...still, fit: "top", zoom: false }, "[TODO: add screen]")}${bar}</div>`;
   }
 
-  // The standard phone (390x844 screen). Used by devicePair and by the
+  // The standard phone (iPhone 18 Pro front, 390x844 screen). Used by devicePair and by the
   // "phones" grid, so every phone on the site is the same component.
+  // statusBar: the strip behind the Dynamic Island. A colour paints it to match
+  // the app's top bar; false means the image has its own blank status area.
   function devicePhone(base, image, opts) {
-    return `<div class="device-phone"><div class="device-phone__body"><div class="device-phone__screen">${deviceScreen(base, image, opts)}</div></div></div>`;
+    const bar = image ? image.statusBar : undefined;
+    const cls = bar === false ? " device-phone__screen--flush" : "";
+    const style = typeof bar === "string" ? ` style="--statusbar: ${esc(bar)}"` : "";
+    return `<div class="device-phone"><div class="device-phone__body"><div class="device-phone__screen${cls}"${style}>${deviceScreen(base, image, opts)}</div></div></div>`;
   }
 
   function devicePair(base, d, { interactive = false, extraClass = "" } = {}) {

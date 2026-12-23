@@ -25,7 +25,9 @@ Avoid the "AI-generated template" look at all costs.
   - **Centralized Design Tokens:** Define all colors, spacing steps, radii, and type scales as CSS custom properties (`:root`) first—no magic numbers scattered across components.
   - **Standard Device Mockup (the only one allowed):** When a screen is shown on devices, use the existing CSS laptop + phone pair. Don't build a new frame or use mockup images. A project opts in with a `heroDevices` entry in `data/projects.js`; it renders through `caseHero()` in `JS/projects.js` and the `.device-*` rules in `CSS/styles.css`. Keep these fixed:
     - Laptop screen `1440×960` (3:2), phone screen `390×844`.
-    - Flat black bezels (`--device-bezel`), no shadows or gradients.
+    - Laptop: flat black bezel (`--device-bezel`). Phone: iPhone 18 Pro front, with a thin silver rim (`--device-rim`), black bezel, side buttons and a Dynamic Island (22.6% of the body width). Flat fills only, no shadows or shading.
+    - The strip behind the Dynamic Island matches the app: set `statusBar` on the image to the app's top-bar colour, or to `false` when the image already has its own blank status area.
+    - `gamsio/prototype/index.html` draws its own copy of the phone at a fixed 424px. Change both together.
     - Scrolling inside the screens only on desktop with a mouse (`(min-width: 1024px) and (hover: hover) and (pointer: fine)`, mirrored in `DEVICE_SCROLL_QUERY` in the JS), with the scrollbar hidden. A still, top-cropped image everywhere else.
     - Before use, crop the 16px scrollbar strip off the right edge of desktop canvas exports.
   - **Restrained Motion:** Fast, tactile CSS transitions (`180ms ease-out`) on card hover/focus states (`scale(1.015)` on media frame + subtle border darkening). Respect `prefers-reduced-motion`.

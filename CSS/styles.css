@@ -23,9 +23,14 @@
   --positive-surface: #edf5ef; /* tint behind it */
   --positive-line: #b5d3bf;
   --on-ink: #faf9f6;
-  --device-bezel: #161616;      /* laptop lid and phone body */
+  --device-bezel: #161616;      /* laptop lid */
+  --device-glass: #000000;      /* phone: black bezel and Dynamic Island */
+  --device-rim: #b4b4b8;        /* phone: silver aluminum frame */
+  --device-rim-edge: #96969b;   /* phone: side buttons */
+  --device-island-edge: #2c2c2e; /* keeps the island visible on dark apps */
+  --device-lens: #26304a;       /* front camera */
   --device-camera: #3a3a3a;
-  --device-statusbar: #161616; /* matches the IBM screens' top nav */
+  --device-statusbar: #161616; /* default phone status bar: matches the IBM screens' top nav */
   --device-shell: #d4d4d4;      /* laptop base */
   --device-shell-edge: #b8b8b8;
   /* Carbon v11 palette, IBM case study diagrams only */
@@ -630,27 +635,44 @@ button.text-link { padding: 0; border: 0; background: none; font-family: inherit
   width: 14cqw; height: 0.9cqw; border-radius: 0 0 1cqw 1cqw; background: var(--device-shell-edge);
 }
 
-/* Phone: thick black bezel, rounded corners, camera pill.
+/* Phone: iPhone 18 Pro front, flat. Proportions come from Apple's specs
+   (71.9 x 150.0 mm body, 2622 x 1206 px screen at 460 ppi), as a share of the
+   body width: 3.7% from the edge to the screen = metal rim + black bezel.
    The outer box is the size container; the body inside measures from it. */
-.device-phone { container-type: inline-size; }
+.device-phone { container-type: inline-size; isolation: isolate; }
 .device-phone__body {
   position: relative;
-  padding: 4cqw;
-  background: var(--device-bezel);
-  border-radius: 16cqw;
+  border: 1.2cqw solid var(--device-rim);
+  padding: 2.5cqw;
+  background: var(--device-glass);
+  border-radius: 18cqw;
 }
-.device-phone__body::before { /* camera pill */
-  content: ""; position: absolute; z-index: 1; top: 7cqw; left: 50%; transform: translateX(-50%);
-  width: 30cqw; height: 8cqw; border-radius: 4cqw; background: var(--device-bezel);
+.device-phone__body::before { /* Dynamic Island, with the camera lens at its right end */
+  content: ""; position: absolute; z-index: 1; top: 5.7cqw; left: 50%; transform: translateX(-50%);
+  box-sizing: border-box; width: 22.6cqw; height: 8.4cqw; border-radius: 4.2cqw;
+  border: 0.4cqw solid var(--device-island-edge);
+  background: radial-gradient(circle at calc(100% - 3.8cqw) 50%, var(--device-lens) 1.3cqw, transparent 1.4cqw) var(--device-glass);
   pointer-events: none;
 }
-/* The top inset is the status bar, so the pill never covers app content.
-   It takes the app header colour (Carbon shell, near-black). */
+.device-phone__body::after { /* side buttons: Action, volume up, volume down | side button */
+  content: ""; position: absolute; z-index: -1; inset: 0 -1.9cqw;
+  --btn: linear-gradient(var(--device-rim-edge), var(--device-rim-edge)) no-repeat;
+  background:
+    var(--btn) 0 32cqw / 1.4cqw 8cqw,
+    var(--btn) 0 47cqw / 1.4cqw 14cqw,
+    var(--btn) 0 65cqw / 1.4cqw 14cqw,
+    var(--btn) 100% 53cqw / 1.4cqw 22cqw;
+  pointer-events: none;
+}
+/* The top inset is the status bar, so the island never covers app content.
+   It takes the screen's own top colour: --statusbar, from statusBar in the data. */
 .device-phone__screen {
-  aspect-ratio: 390 / 844; overflow: hidden; border-radius: 12cqw;
-  padding-top: 15cqw; background: var(--device-statusbar);
+  aspect-ratio: 390 / 844; overflow: hidden; border-radius: 14.3cqw;
+  padding-top: 15cqw; background: var(--statusbar, var(--device-statusbar));
 }
 .device-phone__screen > * { height: 100%; background: var(--surface); }
+/* statusBar: false in the data. The image already has its own blank status area. */
+.device-phone__screen--flush { padding-top: 0; }
 
 @media (min-width: 768px) {
   .device-pair { gap: var(--space-7); padding: var(--space-8); }

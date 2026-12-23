@@ -30,6 +30,8 @@
    { src: "assets/…" | null, alt, width, height, placeholder, caption, zoom, fit }
    Paths are relative to the site root. src: null renders a placeholder.
    zoom: true opens it in the lightbox. fit: "top" crops tall screens from the top.
+   statusBar (phones): the strip behind the Dynamic Island. A colour matches it to
+   the app's top bar (default #161616); false = the image has its own blank status area.
 
    ── Blocks ──────────────────────────────────────────────────────────────
    { type: "prose",   paragraphs: [..] }                         **bold** allowed
@@ -611,6 +613,7 @@
               {
                 title: "Create work order",
                 src: "assets/ibm/mobile-work-order.png",
+                statusBar: "#fbfbfb",
                 alt: "Create work order on mobile, prefilled from the P1 inadequate wind pressure alert, with priority, a likely cause and recommended tasks to check, with Cancel and Create work order pinned to the bottom.",
                 width: 780,
                 height: 2606,
@@ -1485,7 +1488,7 @@
             type: "prototype",
             src: "gamsio/prototype/",
             title: "Gamsio clickable prototype",
-            poster: { src: "assets/gamsio/prototype-home.webp", width: 780, height: 1688 },
+            poster: { src: "assets/gamsio/prototype-home.webp", width: 780, height: 1688, statusBar: false },
             caption: "Tap through onboarding, then switch tabs and try the coach summary filters.",
           },
         ],
@@ -1579,6 +1582,7 @@
               {
                 title: "2017 · Player overview",
                 src: "assets/gamsio/2017-overview.webp",
+                statusBar: false,
                 alt: "2017 Gamsio player overview in a dark theme with purple accents: profile card for OG.Ana with eight stat boxes (solo MMR, party MMR, rank, rating, total matches, KDA, total win rate, rank win rate), then a match history list where each row shows a hero, a W or L badge and the skill level Very High, over a tab bar for Player, Hero, Ranking and Events.",
                 width: 375,
                 height: 812,
@@ -1589,6 +1593,7 @@
               {
                 title: "2026 · Profile",
                 src: "assets/gamsio/2026-profile.webp",
+                statusBar: false,
                 alt: "2026 Gamsio profile in the light Black and Gold theme: rank card Legend II, best and average stats for the last 20 games, a grid of the last 20 heroes with win and loss bars and MVP badges, and the coach summary for the last match: a loss on Invoker, what cost the game, what to keep doing, and a Fix next game callout.",
                 width: 706,
                 height: 2504,
@@ -1607,6 +1612,7 @@
               {
                 title: "2017 · Match replay",
                 src: "assets/gamsio/2017-replay.webp",
+                statusBar: false,
                 alt: "2017 match replay: Radiant Victory 51 to 34 at 28:11, a minimap with hero icons and a First Blood marker at 05:11, a timeline of key moments, a net worth graph with the same First Blood tooltip, and both teams listed with net worth and items.",
                 width: 375,
                 height: 1566,
@@ -1617,6 +1623,7 @@
               {
                 title: "2026 · Match detail",
                 src: "assets/gamsio/2026-match.webp",
+                statusBar: false,
                 alt: "2026 match detail: Radiant victory 51 to 34 with both hero lineups, Overview, Replay and Compare tabs, a net worth lead chart with three numbered moments (05:11 first blood, 13:40 smoke, 23:02 Roshan), and the Radiant scoreboard with your row highlighted.",
                 width: 780,
                 height: 1688,
@@ -1635,6 +1642,7 @@
               {
                 title: "2017 · Match statistic",
                 src: "assets/gamsio/2017-statistic.webp",
+                statusBar: false,
                 alt: "2017 match statistics: a donut chart of matches by skill bracket (Very High, High, Normal) with filters for normal, ranked and professional matches, and an in-game activity calendar for December 2019 where days are filled green or red for more wins or more losses.",
                 width: 375,
                 height: 812,
@@ -1645,6 +1653,7 @@
               {
                 title: "2026 · Analysis",
                 src: "assets/gamsio/2026-analysis.webp",
+                statusBar: false,
                 alt: "2026 Analysis: a skill radar with Overall 66, Farm 46, KDA 90, Push 55, Survive 87 and Damage 58 against a dashed Legend average, a Fix next callout saying farm is the weakest skill, four per-minute stats, role bars at 92% core, and an activity heatmap of matches played from June to December.",
                 width: 780,
                 height: 1786,
