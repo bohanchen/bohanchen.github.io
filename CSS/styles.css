@@ -584,8 +584,13 @@ button.text-link { padding: 0; border: 0; background: none; font-family: inherit
 }
 .meta-strip__item { min-width: 0; }
 .meta-strip__line { display: block; }
-.meta-strip .text-link + .text-link { margin-left: var(--space-3); }
 .meta-strip dd { margin-top: var(--space-1); font-size: var(--text-meta); line-height: 1.5; }
+/* Links keep their 44px tap height; the negative margin lines their text up with the other values */
+.meta-strip .meta-strip__links {
+  --tap-inset: calc((var(--tap-target) - 1.5em) / 2);
+  display: flex; flex-wrap: wrap; column-gap: var(--space-4);
+  margin-top: calc(var(--space-1) - var(--tap-inset)); margin-bottom: calc(-1 * var(--tap-inset));
+}
 @media (min-width: 768px) {
   .meta-strip { grid-template-columns: repeat(3, 1fr); }
 }

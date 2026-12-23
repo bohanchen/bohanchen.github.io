@@ -1063,7 +1063,7 @@
         ${p.thesis ? `<p class="case-header__thesis">${rich(p.thesis)}</p>` : ""}
         <dl class="meta-strip">
           ${meta.map(([k, v]) => `<div class="meta-strip__item"><dt class="label">${esc(k)}</dt><dd>${metaValue(v)}</dd></div>`).join("")}
-          ${links ? `<div class="meta-strip__item"><dt class="label">Links</dt><dd>${links}</dd></div>` : ""}
+          ${links ? `<div class="meta-strip__item"><dt class="label">Links</dt><dd class="meta-strip__links">${links}</dd></div>` : ""}
         </dl>
         ${caseHero(base, p)}
       </header>
