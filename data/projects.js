@@ -763,16 +763,16 @@
   const sparklight = {
     slug: "sparklight-design-system",
     title: "Sparklight Design System",
-    headline: "One design system for designers, engineers and Sitecore authors",
+    headline: "A shared design system for Sparklight's designers, engineers and content authors",
     company: "Sparklight",
     year: "2025 – present",
     status: "Shipped",
     oneLineHook:
-      "Rebuilt a scalable design system, the shared set of parts behind sparklight.com, with a small design team while the site was moving to a new platform.",
+      "I reworked Sparklight's design system with a small design team while the site was moving to Sitecore. I still maintain it and design new components for it.",
     thesis:
-      "On a small team, the best design system is the one engineers already use. Ours used shadcn/ui, a free, ready-made set of website parts. I kept its structure, changed only what makes it look like Sparklight, and built new parts only where the ready-made ones fell short.",
+      "We're a small team without a big budget, so building a design system from scratch didn't make sense. shadcn/ui is mature, it runs on Tailwind CSS, and our engineers already knew it. I kept its structure, made it look like Sparklight, and built new components only where it fell short.",
     tags: ["Design systems", "CMS"],
-    role: "Product Designer, design system owner",
+    role: "Senior UX/UI Designer, design system owner",
     timeline: "May 2025 – present",
     teamScope: "3 designers, including the design manager · 5 engineers · 3 content authors",
     meta: [
@@ -794,11 +794,11 @@
     // Bohan + the live sitemap (45 linked pages counted from a screenshot).
     tldr: {
       problem:
-        "We inherited a system from an agency. Marketing couldn't make basic changes to its custom parts, and its files were so tangled that one small fix had to be published several times.",
+        "The system we got from an agency was mostly stock shadcn/ui in Sparklight colors. It hadn't been planned around our campaign offers, so marketing couldn't make basic changes. Components were nested across files, so one small fix had to be published several times.",
       decision:
-        "Match the design files to the code engineers already used, with the same names for the same parts, instead of inventing our own. Plan every custom part for phones and for Sitecore, the tool our content team builds pages in, before it's built.",
+        "Keep the shadcn/ui base and use the same names in Figma as in code. Make the custom components more flexible, such as images authors can swap and a price lockup that fits different offers. Plan each one for phones and for Sitecore before it's built.",
       outcome:
-        "The whole residential site and its online checkout now run on the system: 45 main pages plus 138 location pages. Content authors spend an estimated 70% less time putting a page together.",
+        "The whole residential site and its online checkout now run on the system: 45 main pages plus 138 location pages. Designers and engineers use the same names for the same components. Content authors can publish pages like resource articles without waiting for a designer, and spend an estimated 70% less time assembling a page.",
     },
     sections: [
       /* Library ─ right after the overview so a recruiter sees the
@@ -898,7 +898,7 @@
             type: "prose",
             paragraphs: [
               "An agency had set up the foundation and components before I joined, then handed the system over. I took ownership while sparklight.com and the buyflow (its online checkout) were moving into Sitecore, the tool our content team uses to build pages.",
-              "It covered the basics: mostly stock shadcn components in Sparklight colors. The few custom components were too rigid for marketing, and the file structure behind them made every update expensive. **I rebuilt it rather than patching it.**",
+              "It covered the basics: mostly stock shadcn components in Sparklight colors. But the few custom components were too rigid for marketing, and the file structure made every update slow. The whole design team knew it was a problem. **We had a good base to work from, so I changed how our Figma library worked with shadcn/ui and made it easier to find things.**",
             ],
           },
           {
@@ -912,7 +912,7 @@
                 body: "No rework up front. But every fix would still travel down the chain of libraries, and the rigid components would stay rigid.",
               },
               {
-                title: "Rebuild the foundation",
+                title: "Rework the foundation",
                 chosen: true,
                 body: "A few weeks of upfront work. The Sitecore migration meant every page was being rebuilt anyway, so it was the cheapest moment to change the foundation. **I recommended building it right the first time to avoid rework later.**",
               },
@@ -1024,7 +1024,7 @@
             type: "prose",
             paragraphs: [
               "**In short:** designers and engineers now use the same names for the same things, so nothing gets lost between a design and the finished page. The rest of this section shows how, for readers who want the detail.",
-              "Engineering had already picked shadcn/ui. Rather than design a parallel system, I made Figma a mirror of it: **same token names, same component props, different values.** A designer's choice in Figma maps to exactly one class or prop in code.",
+              "Our engineers already knew shadcn/ui. Rather than design a parallel system, I made Figma a mirror of it: **same token names, same component props, different values.** A designer's choice in Figma maps to exactly one class or prop in code.",
               "shadcn components sit on accessible Radix primitives, so keyboard support and ARIA came built in. Using their props meant engineering didn't rebuild that work, and both teams reviewed builds using the same names.",
             ],
           },
