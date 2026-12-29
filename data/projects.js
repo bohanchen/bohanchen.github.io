@@ -1467,11 +1467,11 @@
   const gamsio = {
     slug: "gamsio",
     title: "Gamsio",
-    headline: "Gamsio: turning game stats into one thing to fix next",
+    headline: "Gamsio: Dota 2 stats that help you play better",
     company: "Concept app",
     year: "2017 · redesigned 2026",
     status: "Exploration",
-    oneLineHook: "Designed a mobile app that uses data visualization and an AI coach summary to help players of the online game Dota 2 improve their next game.",
+    oneLineHook: "Gamsio is a mobile app concept that turns Dota 2 match data into charts and an AI coach summary, so players can see how they're doing and what to improve next game.",
     tags: ["Mobile app", "Data visualization"],
     role: "Sole UX/UI Designer",
     timeline: ["2017: Interface Design class project", "2026: Personal project refresh"],
@@ -1492,11 +1492,11 @@
     },
     tldr: {
       problem:
-        "Dota 2 players who want to improve can find their stats in seconds. Turning those stats into a specific change for the next game is the hard part, especially on a phone.",
+        "I play Dota 2, and the stats sites are hard to read, especially on a phone. They show plenty of numbers, but they don't tell you what to do next to get better.",
       decision:
-        "I built the app around one loop (plan, play, review) and ended the dashboard with a coach summary that names one thing to fix next game.",
+        "I refreshed my 2017 class project and built it around one loop: plan, play, review. The dashboard ends with a coach summary that names one thing to fix next game.",
       outcome:
-        "I playtested the prototype with 5 Dota 2 players. All five found the match data easier to understand than the websites they use now, and the AI coach summary was a favourite across the group.",
+        "I tested the prototype with 5 college classmates who play Dota 2. All five found the match data easier to understand than the sites they use now, and the AI coach summary was a group favorite.",
       measured: true,
     },
     sections: [
@@ -1534,7 +1534,7 @@
             ],
           },
           { type: "note", text: "Sources: Esports Earnings · Esports Charts via Esports Insider · esports.net · Steambase." },
-          { type: "prose", paragraphs: ["**Why I came back.** The problem I picked in 2017 is still there. Players can look up any stat they want and still finish a match without knowing what to change. I wanted to see what the idea looks like with what I've learned since as a working designer, and this time I wanted real players to test it."] },
+          { type: "prose", paragraphs: ["**Why I came back.** The problem I picked in 2017 is still there. I play Dota 2 myself, and the stats sites still don't tell me what to change. It's a complicated game, too: sometimes you lose because of the heroes you picked, not how you played. I wanted to refresh my old work using AI and what I've learned since as a designer, and this time test it with real players."] },
         ],
       },
       {
@@ -1562,7 +1562,7 @@
               },
               {
                 src: "assets/gamsio/sketch-worksheet-2.webp",
-                alt: "Second class worksheet: In the future, esports teams and gamers might have access to players' performance data, resulting in learning game behaviours and decision making. A phone concept sketched in three panels: profile with win rate bar and skill radar, a map with a timeline of items, and GPM and XPM line charts.",
+                alt: "Second class worksheet: In the future, esports teams and gamers might have access to players' performance data, resulting in learning game behaviors and decision making. A phone concept sketched in three panels: profile with win rate bar and skill radar, a map with a timeline of items, and GPM and XPM line charts.",
                 width: 1200,
                 height: 800,
                 ratio: "3/2",
@@ -1579,7 +1579,7 @@
             ],
             figure: {
               src: "assets/gamsio/sketch-notebook.webp",
-              alt: "Notebook page of pen sketches: a log in and sign up flow into a profile with recent matches and a match screen with a map, tabs for profile, heroes, items and esports, a hexagonal skill radar labelled Overall, KDA, Farm, Push, Survive and Damage, and a metric list: skill, MMR, last hit, deny, GPM, XPM.",
+              alt: "Notebook page of pen sketches: a log in and sign up flow into a profile with recent matches and a match screen with a map, tabs for profile, heroes, items and esports, a hexagonal skill radar labeled Overall, KDA, Farm, Push, Survive and Damage, and a metric list: skill, MMR, last hit, deny, GPM, XPM.",
               width: 1200,
               height: 900,
               zoom: true,
@@ -1693,10 +1693,10 @@
             rows: [
               ["Skill radar", "Six axes: Overall, KDA, Farm, Push, Survive, Damage", "The same six axes, plus a Legend average to compare against and a Fix next line"],
               ["Net worth moments", "Replay timeline with keyframes such as First blood and Team kill", "Numbered moments on the net worth chart: first blood, smoke, Roshan"],
-              ["Activity", "Daily calendar, green or red for more wins or more losses", "Heatmap of matches played. Results are always written as Win or Loss, never colour alone"],
+              ["Activity", "Daily calendar, green or red for more wins or more losses", "Heatmap of matches played. Results are always written as Win or Loss, never color alone"],
               ["Roles", "Donut chart: 92% core, with the lane split", "Bars: 92% core, then safe, mid, off lane and support"],
               ["Match header", "Radiant Victory and the score over both hero lineups", "The same header, quieter: Radiant victory 51–34"],
-              ["AI review", "A replay that would use AI to show what went well and what to improve (a concept)", "The coach summary, written by Apple's on-device model"],
+              ["AI review", "A replay that would use AI to show what went well and what to improve (a concept)", "The coach summary, designed for Apple's on-device model"],
             ],
           },
           { type: "step", id: "ia", num: "03", title: "From data types to player tasks" },
@@ -1770,14 +1770,14 @@
           {
             type: "cards",
             items: [
-              { title: "The climber", body: "\"I know my KDA. I don't know what to do differently tomorrow.\"" },
-              { title: "The returning player", body: "\"I took a year off and the map is different. Where do I even start?\"" },
+              { title: "The climber", body: "Knows their KDA, but not what to do differently tomorrow." },
+              { title: "The returning player", body: "Took a year off, and now the map is different. Doesn't know where to start." },
             ],
           },
           {
             type: "prose",
             paragraphs: [
-              "**Problem statement:** Dota 2 players who want to improve can find their stats in seconds, but turning them into a specific change for the next game is hard, especially on a phone.",
+              "**Problem statement:** Dota 2 players can look up their stats in seconds. What's missing is what to change in the next game, especially on a phone.",
             ],
           },
         ],
@@ -1792,7 +1792,7 @@
             type: "prose",
             paragraphs: [
               "My first saved round was dark, with fantasy type and glowing art behind the data, and it put Dota 2 and CS2 side by side. It looked like every other gaming fan app. Splitting each screen between two games also weakened both, so I cut it to Dota 2 and kept game art on the game picker only.",
-              "Next I tried six colour directions, judging each one by whether it looked chosen or looked like a template. Violet came across as the default AI-generated app. Tactical cobalt with mono labels felt like a developer tool.",
+              "Next I tried six color directions, judging each one by whether it looked chosen or looked like a template. Violet came across as the default AI-generated app. Tactical cobalt with mono labels felt like a developer tool.",
               "I went with Black & Gold. Dark surfaces are navy, and each screen gets one gold action with black text on it (10.4:1 contrast; white on gold only reaches 2.0:1). I wrote these rules into a design.md that every later screen, and every AI tool I used, had to follow. I used Claude to summarize research, generate screen variations and build the design system boards, then reviewed every screen and corrected it by hand.",
             ],
           },
@@ -1827,9 +1827,9 @@
           {
             type: "split",
             paragraphs: [
-              "Back in 2017 I sketched a match replay where AI would tell players what they did well and what to improve. The technology wasn't practical then. Now it runs on a phone.",
+              "Back in 2017 I sketched a match replay where AI would tell players what they did well and what to improve. The technology wasn't practical then. Now a model can run on a phone.",
               "The coach summary sits at the end of the dashboard and covers the last match, last 5 or last 20 games. It gives one headline, the evidence behind it, what to keep doing, and one thing to fix next game. After a win, it explains what won the game instead.",
-              "I designed it for Apple's on-device Foundation Models framework. Code calculates every number and the model only writes the text, so the summary stays private, works offline and can't make up stats. Older phones get rule-based text instead.",
+              "I designed it for Apple's on-device Foundation Models framework. Code would calculate every number and the model would only write the text, so the summary stays private, works offline and can't make up stats. Older phones would get rule-based text instead.",
               "The card says plainly that AI wrote it, without sparkle icons or an \"AI\" badge.",
             ],
             figure: {
@@ -1858,7 +1858,7 @@
             type: "figure",
             ratio: "auto",
             src: "assets/gamsio/05-system.webp",
-            alt: "Gamsio design system foundations: colour tokens (bg, surface, well, hairline, text, text-muted, navy, gold) with hex values and contrast notes, result colours for win, loss and MVP, contrast pairs that pass or fail, and the DM Sans display type scale.",
+            alt: "Gamsio design system foundations: color tokens (bg, surface, well, hairline, text, text-muted, navy, gold) with hex values and contrast notes, result colors for win, loss and MVP, contrast pairs that pass or fail, and the DM Sans display type scale.",
             width: 2000,
             height: 2292,
             zoom: true,
@@ -1882,7 +1882,7 @@
           {
             type: "prose",
             paragraphs: [
-              "Players told me Gamsio was very useful in their post-game review, and that the information was much easier to review than on the other websites they use. The AI coach summary was a favourite across the group.",
+              "The five are old college classmates of mine, and they all play Dota 2. They loved the concept. They told me Gamsio was very useful for reviewing a match, and much easier to read than the sites they use now. The AI coach summary was a favorite across the group.",
             ],
           },
         ],
@@ -1900,6 +1900,12 @@
               { title: "Post-match widget", body: "An iOS widget that shows the match summary and how the player performed, soon after each match ends." },
               { title: "From prototype to app", body: "Build Gamsio as a working iOS app instead of a clickable prototype." },
               { title: "More game visualizations", body: "Add more charts for reviewing a match." },
+            ],
+          },
+          {
+            type: "prose",
+            paragraphs: [
+              "**The bigger vision** is to use data visualization to show players' skills in other competitive games too, such as Counter-Strike and StarCraft. For now, Gamsio stays focused on Dota 2.",
             ],
           },
         ],
