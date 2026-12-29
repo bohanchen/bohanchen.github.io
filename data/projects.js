@@ -1916,13 +1916,13 @@
   const vrv = {
     slug: "vrv-social",
     title: "VRV Social",
-    headline: "VRV Social: the designer's job when the whole team builds with AI",
+    headline: "VRV Social: redesigning a social app with a three-person team and AI",
     company: "3-person startup",
     year: "2025 – present",
     status: "Shipped",
     // Meta strip only; the homepage card keeps the short status above.
     statusDetail: ["VRV Social app: Shipped", "iOS Liquid Glass redesign: In progress"],
-    oneLineHook: "An app for making friends nearby through clubs and small meetups. Our 3-person team built it with AI. I led the design, fixing what AI got wrong, and I'm now redesigning the iPhone version.",
+    oneLineHook: "VRV Social helps people meet through the activities they like. I lead design at the startup, and I took the app from VRV Athletics through its rebrand to VRV Social.",
     tags: ["Mobile app", "AI-native team", "Design system"],
     role: "Head of UX",
     timeline: ["May 2025 – present", "Dec 2026: iOS Liquid Glass redesign, in progress"],
@@ -1946,24 +1946,25 @@
     },
     tldr: {
       problem:
-        "Our first app, VRV Athletics, helped people find others nearby to play sports with. It grew to about 500 users, then growth slowed because people weren't coming back.",
+        "VRV Athletics reached about 500 users, then stalled. Outside the Charlotte, North Carolina area, people opened the app to an empty calendar. The ones who did meet often moved to texting, and we gave them little reason to come back. We also had a small marketing budget.",
       decision:
-        "Turn it into VRV Social, an app for making friends through any activity, not only sports. The founder sketched 400+ screens with Claude, an AI assistant, and the developer used it to build the app. My job was quality: I reviewed the screens until they worked as one product, and we ran 123 tests on iPhone and Android before launch.",
+        "We went beyond sports and relaunched as VRV Social. The founder sent me 400+ AI-made screens. It was a lot to take in, and the UI was inconsistent from one screen to the next. I didn't let AI redo everything. I kept the meetups, the clubs and the green from VRV Athletics, and used AI to build on them.",
       outcome:
-        "VRV Social just launched on iPhone and Android with 30+ activities, a map and notifications, so it's too early for results. I'm now redesigning it around Liquid Glass, Apple's design style for iPhone, because about 76% of our users are on iOS.",
+        "VRV Social is live on iPhone and Android. With one Flutter codebase and little time or budget, we launched the rebrand first. I'm now designing the Liquid Glass version so the app feels native on iPhone, where about 76% of our users are.",
     },
     sections: [
       {
         id: "context",
         nav: "Context",
-        title: "From finding a game to finding your people",
+        title: "Why VRV Athletics stalled",
         blocks: [
           {
             type: "prose",
             paragraphs: [
-              "VRV started as VRV Athletics, an app for finding people nearby to play sports with. When I joined in May 2025, I helped rebuild the app, improve its design and ship new features, and we reached about 500 users. Then growth slowed, because people weren't coming back.",
-              "**Why people stopped coming back.** Two things held it back. First, meeting in person only works when enough people live near each other, so new users outside our main areas saw empty calendars. Second, once players had formed a regular group, they planned their games over text and WhatsApp and stopped opening the app.",
-              "**What we changed.** We turned it into VRV Social, an app for making friends through 30+ activities, from pickleball to mahjong and book clubs. People join clubs, and anyone can host a small meetup. We also gave them reasons to plan inside the app: an alert when a meetup needs one more person, a limit on how many can come, club chats sorted by topic, and invites by text link, so friends without the app can join.",
+              "I joined in May 2025 and helped rebuild VRV Athletics, an app for finding people nearby to play sports with. We reached about 500 users, then growth stopped.",
+              "**Going nationwide was hard.** Around Charlotte, North Carolina, there were meetups to join. In other areas, new users found an empty calendar.",
+              "**People met, then left.** Once they knew each other, they moved to texts or other social apps. We didn't give them much reason to come back.",
+              "**What we kept and what we added.** Meetups, clubs and the green brand color stayed. We opened the app up to 30+ activities and added different types of clubs. We also gave people reasons to come back, like an alert when a meetup needs one more person, and club chats sorted by topic.",
             ],
           },
           {
@@ -2029,12 +2030,12 @@
       {
         id: "ai-build",
         nav: "Building with AI",
-        title: "Building with AI, and what that left for the designer",
+        title: "Building with AI on a team of three",
         blocks: [
           {
             type: "prose",
             paragraphs: [
-              "With AI, the founder and the developer could each make screens and features on their own. That changed my job. I spent less time drawing every screen, and more time deciding what was right and catching what wasn't. It happened in three steps.",
+              "With AI, the founder and the developer could each make screens and features on their own. So I spent less time drawing every screen, and more time deciding what was right and catching what wasn't.",
             ],
           },
           {
@@ -2045,12 +2046,12 @@
               { id: "build-launch", label: "Launch" },
             ],
           },
-          { type: "step", id: "build-critique", num: "01", title: "From 400+ AI-made screens to one product" },
+          { type: "step", id: "build-critique", num: "01", title: "Sorting out 400+ AI-made screens" },
           {
             type: "prose",
             paragraphs: [
-              "The founder used Claude to sketch the whole app, more than 400 screens. That gave us a full picture early, but the screens didn't look or work like one app.",
-              "I went through them the way a new member would, and left a comment wherever something could confuse people. Then the founder and I worked through the changes together. Here is the main path a member takes, and where each problem showed up.",
+              "The founder used Claude to sketch the whole app, more than 400 screens. It gave us the full picture early, but it was a lot to take in, and the screens didn't look or work like one app.",
+              "I started with the founder's presentation and worked out the main workflow on my laptop and with pen and pencil, no AI. I left a comment wherever something could confuse people, then the founder and I worked through the changes. Here's the main path a member takes, and where each problem showed up.",
             ],
           },
           {
@@ -2063,18 +2064,18 @@
               { title: "Host", goal: "Bring others in", nodes: [{ label: "Need 1 more form", marks: [1] }, { label: "Nearby alert", marks: [2] }] },
             ],
             loop: "Each new meetup gives the next member something to join.",
-            caption: "The main path through the app. Red numbers are the 14 problems explained below. We built the app on the fly, so I drew this map afterwards.",
+            caption: "The main path through the app. Red numbers are the 14 problems below. We built the app on the fly, so I drew this version of the map afterwards.",
           },
           {
             type: "prose",
             paragraphs: [
-              "The problems fell into four groups. Every screen below is from the first AI version, and the numbers match the map.",
+              "The problems fell into four groups. These screens are all from the first AI version, and the numbers match the map.",
             ],
           },
           {
             type: "prose",
             paragraphs: [
-              "**Too many colors.** The most important button in an app should always look the same, so people know where to tap. Here it came in three colors.",
+              "**Too many colors.** The main button came in three colors, depending on the screen. It should always look the same, so people know where to tap. The club pages didn't match each other either.",
             ],
           },
           {
@@ -2083,7 +2084,7 @@
               { n: 1, text: "Purple-blue on the Need 1 more form." },
               { n: 2, text: "Neon green on the alert." },
               { n: 3, text: "Dark green when you sign up." },
-              { n: 4, text: "A different color at the top of every club page. The purple-blue run club looks like it belongs to another app." },
+              { n: 4, text: "Every club page had its own header color. The purple-blue run club looks like a different app." },
             ],
           },
           {
@@ -2169,16 +2170,16 @@
           {
             type: "prose",
             paragraphs: [
-              "**Buttons that didn't look like buttons.** You should be able to tell what you can tap, and what will happen, before you tap it.",
+              "**Buttons, tags and chips that looked alike.** It was hard to tell what you could tap, and what would happen if you did.",
             ],
           },
           {
             type: "marks",
             items: [
-              { n: 5, text: "On Home, the I'm in button has only an outline, so it looks like a label." },
-              { n: 6, text: "The Public tag beside it really is a label, and the two look almost the same." },
-              { n: 7, text: "On the club pages above, \"Joined ✓\" is shaped like the button next to it. Would tapping it leave the club?" },
-              { n: 8, text: "On Meet, the button that opens the full profile shows a refresh icon." },
+              { n: 5, text: "On Home, the I'm in button is only an outline, so it looks like a tag." },
+              { n: 6, text: "The Public tag on the same card looks almost the same, but it's only a label." },
+              { n: 7, text: "On the club pages above, \"Joined ✓\" is shaped like the button next to it. Would tapping it make you leave the club?" },
+              { n: 8, text: "On Meet, the button that opens the full profile has a refresh icon." },
             ],
           },
           {
@@ -2212,14 +2213,14 @@
           {
             type: "prose",
             paragraphs: [
-              "**Rules that came too late.** If you can't make a meetup, you have to give up your spot by a deadline. People should know that before they say yes.",
+              "**Rules that came too late.** If you can't make a meetup, you have to give up your spot by a deadline. The app didn't tell you that until after you'd joined.",
             ],
           },
           {
             type: "marks",
             items: [
               { n: 9, text: "Nothing near the I'm in button mentions the deadline." },
-              { n: 10, text: "It first appears on the next screen, after you've already joined." },
+              { n: 10, text: "It first shows up on the next screen, once you're already in." },
             ],
           },
           {
@@ -2253,7 +2254,7 @@
           {
             type: "prose",
             paragraphs: [
-              "**Small mistakes.** Each one is easy to miss when AI makes screens one at a time, but together they make an app feel unfinished. The club pages also had no design for what happens when you scroll.",
+              "**Small mistakes.** They're easy to miss when AI makes one screen at a time, but together they make the app feel unfinished. The club pages also had no design for scrolling.",
             ],
           },
           {
@@ -2304,11 +2305,12 @@
               },
             ],
           },
-          { type: "step", id: "build-qa", num: "02", title: "The developer built it with Claude, and we tested it 123 ways" },
+          { type: "step", id: "build-qa", num: "02", title: "Building and testing" },
           {
             type: "prose",
             paragraphs: [
-              "The developer built the app from the corrected designs, using Claude, and checked that the data behind it was set up correctly. Before launch, the three of us wrote a test plan together and ran every test on iPhone and Android, from signing up to running a club. Each test listed the steps a member would take and the exact words they should see on screen.",
+              "The developer built the app from the corrected designs, using Claude, and checked that the data behind it was set up correctly. Before launch, the three of us wrote a test plan and ran all 123 tests on iPhone and Android, from signing up to running a club. Each test listed the steps to take and the exact words you should see on screen.",
+              "**The most important thing I caught was the club page.** The AI-built layout didn't match the design we'd agreed on. I called it out, and we redid it until it did.",
             ],
           },
           {
@@ -2346,11 +2348,11 @@
               },
             ],
           },
-          { type: "step", id: "build-launch", num: "03", title: "The app you can download today" },
+          { type: "step", id: "build-launch", num: "03", title: "What we launched" },
           {
             type: "prose",
             paragraphs: [
-              "You can see the design review in the finished app. Every club page now shares one color. Joined is a small tag, no longer shaped like the button next to it. The profile button with the confusing icon now says Tap for full profile. And the menu always shows which page you're on.",
+              "The fixes are in the app. Every club page now uses one color. \"Joined\" is a small tag that no longer looks like a button. The profile button now says Tap for full profile, and the menu always shows which page you're on.",
             ],
           },
           {
