@@ -16,3 +16,6 @@ assets/gamsio/gamsio-handoff.zip
 assets/gamsio/sketch-2017/
 # Original 2017 UI exports; the site uses WebP copies (assets/gamsio/2017-*.webp).
 assets/gamsio/2017-UI/
+
+# Profile photo: off the site for now. Remove this line to publish it again.
+assets/profile/
